@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.56 (29.11.2026)"
+FASSUNG = "3.136.57 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1010,6 +1010,35 @@ def knopf_text(text, grenze=22):
     return " ".join(woerter[:bester + 1]) + "\n" + " ".join(woerter[bester + 1:])
 
 
+SKALA = 1.0          # wird beim Start aus Bildschirmhöhe und DPI gesetzt
+# Gemessene Höhen des Fensters (29.11.2026, macOS): Skala 1,00 → 803 Punkte,
+# 0,92 → 735, 0,78 → 674, 0,66 → 653. Daraus die Gerade h(s) = 441·s + 362 — sie liegt
+# bewußt über den Meßwerten (bei 0,78 sagt sie 706 statt 674), damit die Rechnung nicht
+# zu optimistisch ist.
+SKALA_STEIGUNG = 441
+SKALA_GRUND = 362
+
+
+def hoehe_bei_skala(skala, steigung=SKALA_STEIGUNG, grund=SKALA_GRUND):
+    """Erwartete Fensterhöhe in Punkten bei einer Skala (aus Messungen, nicht geschätzt)."""
+    return steigung * skala + grund
+
+
+def waehle_skala(dpi, bildschirm_hoehe, rand=90):
+    """Wie stark muß die Oberfläche schrumpfen, damit sie auf den Bildschirm paßt?
+
+    Anlaß 29.11.2026: „win10 vollbild immer noch kaputt". Das Fenster braucht bei Skala 1,0
+    gemessene 803 Punkte; bei 150 % Skalierung sind das über 1200 Pixel — mehr, als ein
+    1080er Bildschirm hergibt. Gesucht ist die größte Skala, deren Höhe mal DPI-Faktor in den
+    Bildschirm paßt; 90 Pixel bleiben für Titelleiste und Taskleiste frei.
+    """
+    faktor = (dpi / 96.0) if dpi else 1.0
+    for skala in (1.0, 0.92, 0.85, 0.78, 0.72, 0.66, 0.6, 0.55, 0.5, 0.45, 0.4):
+        if hoehe_bei_skala(skala) * faktor <= bildschirm_hoehe - rand:
+            return skala
+    return 0.4
+
+
 def schrift(groesse, fest=False, titel=False):
     """Passende Schrift je System.
 
@@ -1022,6 +1051,7 @@ def schrift(groesse, fest=False, titel=False):
         name = "Segoe UI" if titel else "Consolas"
     else:
         name = "DejaVu Sans" if titel else "DejaVu Sans Mono"
+    groesse = max(7, round(groesse * SKALA))
     return (name, groesse, "bold") if fest else (name, groesse)
 
 
@@ -2878,6 +2908,7 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Display:       %dx%d pixels · scaling %s · interface %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Please download the newest version once by hand:',
         'Das Aktualisieren ist gescheitert: %s': 'The update failed: %s',
         'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'Version %s is available — one click in the top bar fetches it.',
@@ -4401,6 +4432,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Affichage :    %dx%d pixels · échelle %s · interface %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Veuillez télécharger une fois la dernière version à la main :',
         'Das Aktualisieren ist gescheitert: %s': 'La mise à jour a échoué : %s',
         'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'La version %s est disponible — un clic dans la barre la récupère.',
@@ -5832,6 +5864,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Pantalla:      %dx%d píxeles · escala %s · interfaz %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Descargue una vez a mano la última versión:',
         'Das Aktualisieren ist gescheitert: %s': 'La actualización ha fallado: %s',
         'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'La versión %s está disponible: un clic en la barra la descarga.',
@@ -7263,6 +7296,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  显示:          %dx%d 像素 · 缩放 %s · 界面 %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': '请手动下载一次最新版本：',
         'Das Aktualisieren ist gescheitert: %s': '更新失败：%s',
         'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': '版本 %s 可用——点击顶部栏即可获取。',
@@ -11150,6 +11184,18 @@ def selbsttest(pfad=None):
         programme = [x for x in ("aplay", "paplay", "mpv", "ffplay", "cvlc")
                      if shutil.which(x)]
         print(T("  Ton:           %s") % (", ".join(programme) or "KEINES gefunden"))
+    # Anzeige-Angaben für die Fehlersuche (29.11.2026: unter Windows war unklar, mit
+    # welcher Skalierung das Fenster gebaut wird).
+    try:
+        import tkinter as _tk
+        _f = _tk.Tk()
+        _h, _b = _f.winfo_screenheight(), _f.winfo_screenwidth()
+        _dpi = windows_dpi_vorbereiten()
+        print(T("  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%")
+              % (_b, _h, (_dpi or "-"), round(waehle_skala(_dpi, _h) * 100)))
+        _f.destroy()
+    except Exception:               # bewusst: die Anzeige-Angabe ist Beiwerk
+        pass
     print(T("  Kartenwurzeln: %s") % ", ".join(karten_wurzeln()))
     print(T("  Einstellungen: %s") % os.path.expanduser(EINSTELLUNG_DATEI))
     ff = werkzeug_pfad("ffmpeg")
@@ -16108,6 +16154,14 @@ def gui(karte):
             fenster.tk.call("tk", "scaling", dpi / 72.0)
         except Exception:
             pass
+    # Oberfläche an den Bildschirm rechnen (nicht raten): Höhe bei Skala 1,0 ist gemessen.
+    global SKALA, HOEHE_MINDEST, HOEHE_BERUEHRUNG
+    try:
+        SKALA = waehle_skala(dpi, fenster.winfo_screenheight())
+    except Exception:
+        SKALA = 1.0
+    HOEHE_MINDEST = max(22, round(28 * SKALA))
+    HOEHE_BERUEHRUNG = max(34, round(44 * SKALA))
     GUI_FENSTER = fenster
     schrift_grundlage(fenster)
     stil_setzen(fenster)
@@ -16692,11 +16746,7 @@ def gui(karte):
         _bildschirm = fenster.winfo_screenheight()
     except Exception:
         _bildschirm = 1000
-    _skalierung = (dpi / 96.0) if dpi else 1.0
-    try:
-        KNAPP = (_bildschirm / _skalierung) < 900
-    except Exception:
-        KNAPP = _bildschirm < 900
+    KNAPP = SKALA < 0.95
     ZEILE_H = 20 if KNAPP else 24
     such_var.trace_add("write", lambda *a: zeilen_anwenden())
     def sortierung_wechseln(*_):

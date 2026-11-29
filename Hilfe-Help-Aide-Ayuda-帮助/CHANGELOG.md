@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.136.57 — 2026-11-29
+
+### Behoben
+
+- **Unter Windows war das Fenster weiterhin zu hoch für den Bildschirm** („vollbild immer
+  noch kaputt"). Bisher wurde die Oberfläche nur bei „knappem Platz" etwas enger gebaut — das
+  war geraten. Jetzt wird sie **gerechnet**: die Höhe bei voller Größe ist gemessen
+  (803 Punkte bei 100 %), daraus ergibt sich die größte Skala, die mit der
+  Bildschirm-Skalierung noch auf den Bildschirm paßt — bei 125 % 92 %, bei 150 % 66 %.
+- **Der Selbsttest zeigt jetzt die Anzeige-Angaben**: Bildschirmgröße, erkannte Skalierung und
+  den gerechneten Prozentwert der Oberfläche. Damit läßt sich ein Größenproblem in einer
+  Zeile klären, statt zu raten.
+
+### Geprüft
+
+- 30 Prüfungen in einem Lauf, alle bestanden. Die Skalen-Rechnung ist für sieben
+  Kombinationen aus Skalierung und Bildschirmhöhe durchgerechnet.
+
 ## 3.136.56 — 2026-11-29
 
 ### Behoben
