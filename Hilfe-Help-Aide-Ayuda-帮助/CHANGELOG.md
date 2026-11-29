@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.136.58 — 2026-11-29
+
+### Geändert
+
+- **Der Ordner im Paket heißt jetzt immer `jamman-card-tool` — ohne Fassungsnummer.**
+  Vorher stand die Fassung im Ordnernamen; nach einer Selbstaktualisierung lag innen die neue
+  Fassung, der Ordner trug aber weiter die alte Zahl. Das war irreführend. Die Fassung steht
+  ohnehin im Fenster (unten rechts) und im Selbsttest.
+
+**Hinweis für ein schon entpacktes Paket:** Der Ordner darf jederzeit umbenannt werden
+(Programm geschlossen) — der Name hat keine Funktion. Nichts verweist darauf.
+
 ## 3.136.57 — 2026-11-29
 
 ### Behoben
