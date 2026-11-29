@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.136.50 — 2026-11-29
+
+### Behoben
+
+- **Das ZIP entpackte unter Windows nicht in einen Ordner.** Die Dateien lagen ohne oberen
+  Ordner im Archiv; der Windows-Explorer legt sie dann **lose** in den Zielordner (der Mac
+  legt von sich aus einen Ordner an — deshalb fiel es hier nie auf). Jetzt liegt alles in
+  `jamman-card-tool-<Fassung>/`, auf jedem System entsteht genau ein Ordner.
+- **Zwei Protokolldateien lagen im Paket** (`Hoerversuch-log.txt` und ähnliche). Sie
+  entstehen beim Betrieb und gehören nicht in die Auslieferung.
+
+### Geprüft
+
+- Entpackt und nachgesehen: ein oberer Ordner, 43 Dateien, keine Protokolle.
+- `bilder_pruefen`, `release_pruefen`, Plattformprüfung: alle bestanden.
+
 ## 3.136.49 — 2026-11-29
 
 ### Behoben
