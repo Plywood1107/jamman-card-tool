@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.142.0 (29.11.2026)"
+FASSUNG = "3.142.1 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -3096,7 +3096,7 @@ TEXTE = {
          '%s   •   %s   •   click on the track to jump there',
         'Per E-Mail senden':
          'Send by e-mail',
-        'Mail im Mailprogramm vorbereitet — abschicken mußt du selbst.':
+        'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.':
          'Mail prepared in your mail program — you have to send it yourself.',
         'Mailprogramm ließ sich nicht öffnen.':
          'The mail program did not open.',
@@ -3110,7 +3110,7 @@ TEXTE = {
          'This version of the tool cannot update itself (new folder layout). Please download it by hand once:\n%s',
         'Als Issue vorbereiten':
          'Prepare as issue',
-        'Issue im Browser vorbereitet — abschicken mußt du selbst.':
+        'Issue im Browser vorbereitet — abschicken musst du selbst.':
          'Issue prepared in the browser — you have to submit it yourself.',
         'Browser ließ sich nicht öffnen.':
          'The browser did not open.',
@@ -4622,7 +4622,7 @@ TEXTE = {
          '%s   •   %s   •   cliquez sur la piste pour y aller',
         'Per E-Mail senden':
          'Envoyer par e-mail',
-        'Mail im Mailprogramm vorbereitet — abschicken mußt du selbst.':
+        'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.':
          "Courriel préparé dans votre logiciel de messagerie — à vous de l'envoyer.",
         'Mailprogramm ließ sich nicht öffnen.':
          "Le logiciel de messagerie ne s'est pas ouvert.",
@@ -4636,7 +4636,7 @@ TEXTE = {
          "Cette version de l'outil ne peut pas se mettre à jour elle-même (nouvelle arborescence). Merci de la télécharger une fois à la main :\n%s",
         'Als Issue vorbereiten':
          'Préparer comme ticket',
-        'Issue im Browser vorbereitet — abschicken mußt du selbst.':
+        'Issue im Browser vorbereitet — abschicken musst du selbst.':
          "Ticket préparé dans le navigateur — à vous de l'envoyer.",
         'Browser ließ sich nicht öffnen.':
          "Le navigateur ne s'est pas ouvert.",
@@ -6056,7 +6056,7 @@ TEXTE = {
          '%s   •   %s   •   haz clic en la pista para saltar allí',
         'Per E-Mail senden':
          'Enviar por correo',
-        'Mail im Mailprogramm vorbereitet — abschicken mußt du selbst.':
+        'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.':
          'Correo preparado en tu programa de correo — envíalo tú mismo.',
         'Mailprogramm ließ sich nicht öffnen.':
          'No se pudo abrir el programa de correo.',
@@ -6070,7 +6070,7 @@ TEXTE = {
          'Esta versión de la herramienta no puede actualizarse sola (nueva estructura de carpetas). Descárgala una vez a mano:\n%s',
         'Als Issue vorbereiten':
          'Preparar como incidencia',
-        'Issue im Browser vorbereitet — abschicken mußt du selbst.':
+        'Issue im Browser vorbereitet — abschicken musst du selbst.':
          'Incidencia preparada en el navegador — envíala tú mismo.',
         'Browser ließ sich nicht öffnen.':
          'No se pudo abrir el navegador.',
@@ -7490,7 +7490,7 @@ TEXTE = {
          '%s   •   %s   •   点击音轨即可跳转',
         'Per E-Mail senden':
          '通过电子邮件发送',
-        'Mail im Mailprogramm vorbereitet — abschicken mußt du selbst.':
+        'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.':
          '已在邮件程序中准备好邮件 —— 需要你自己发送。',
         'Mailprogramm ließ sich nicht öffnen.':
          '无法打开邮件程序。',
@@ -7504,7 +7504,7 @@ TEXTE = {
          '此版本的工具无法自行更新（新的文件夹结构）。请手动下载一次：\n%s',
         'Als Issue vorbereiten':
          '准备为 Issue',
-        'Issue im Browser vorbereitet — abschicken mußt du selbst.':
+        'Issue im Browser vorbereitet — abschicken musst du selbst.':
          '已在浏览器中准备好 Issue —— 需要你自己提交。',
         'Browser ließ sich nicht öffnen.':
          '无法打开浏览器。',
@@ -10555,7 +10555,7 @@ def bericht_fenster(haupfenster, text):
         try:
             webbrowser.open(ziel)
             status.config(text=T("Issue im Browser vorbereitet — abschicken "
-                                 "mußt du selbst."))
+                                 "musst du selbst."))
         except Exception:
             status.config(text=T("Browser ließ sich nicht öffnen."))
 
@@ -10575,7 +10575,7 @@ def bericht_fenster(haupfenster, text):
         try:
             webbrowser.open(ziel)
             status.config(text=T("Mail im Mailprogramm vorbereitet — abschicken "
-                                 "mußt du selbst."))
+                                 "musst du selbst."))
         except Exception:
             status.config(text=T("Mailprogramm ließ sich nicht öffnen."))
 
@@ -19972,7 +19972,7 @@ TEXTE["it"] = {
     'Ins Hauptfenster holen …': 'Porta nella finestra principale …',
     'Interner Speicher': 'Memoria interna',
     'Interpret': 'Artista',
-    'Issue im Browser vorbereitet — abschicken mußt du selbst.': 'Issue preparata nel browser — devi inviarla tu.',
+    'Issue im Browser vorbereitet — abschicken musst du selbst.': 'Issue preparata nel browser — devi inviarla tu.',
     'Ja': 'Sì',
     'JamList %s angelegt (id %d, %d Plätze)': 'JamList %s creata (id %d, %d posizioni)',
     'JamList ablegen': 'Salva JamList',
@@ -20034,7 +20034,7 @@ TEXTE["it"] = {
     'Lücken bei den Plätzen %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.': 'Vuoti nei posti %s%s — «Chiudi i vuoti» sposta in avanti i posti successivi.',
     'Lücken schließen': 'Chiudi i vuoti',
     'MP3 und M4A brauchen ffmpeg -': 'MP3 e M4A richiedono ffmpeg -',
-    'Mail im Mailprogramm vorbereitet — abschicken mußt du selbst.': "Mail preparata nel programma di posta — l'invio spetta a te.",
+    'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.': "Mail preparata nel programma di posta — l'invio spetta a te.",
     'Mailprogramm ließ sich nicht öffnen.': 'Impossibile aprire il programma di posta.',
     'Marke': 'Marker',
     'Marken': 'Marker',
@@ -20966,7 +20966,7 @@ TEXTE["pt"] = {
     'Ins Hauptfenster holen …': 'Trazendo para a janela principal …',
     'Interner Speicher': 'Memória interna',
     'Interpret': 'Artista',
-    'Issue im Browser vorbereitet — abschicken mußt du selbst.': 'Issue preparada no navegador — você mesmo precisa enviá-la.',
+    'Issue im Browser vorbereitet — abschicken musst du selbst.': 'Issue preparada no navegador — você mesmo precisa enviá-la.',
     'Ja': 'Sim',
     'JamList %s angelegt (id %d, %d Plätze)': 'JamList %s criada (id %d, %d posições)',
     'JamList ablegen': 'Guardar JamList',
@@ -21028,7 +21028,7 @@ TEXTE["pt"] = {
     'Lücken bei den Plätzen %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.': 'Lacunas nos slots %s%s — “Fechar lacunas” desloca os slots seguintes para frente.',
     'Lücken schließen': 'Fechar lacunas',
     'MP3 und M4A brauchen ffmpeg -': 'MP3 e M4A precisam do ffmpeg -',
-    'Mail im Mailprogramm vorbereitet — abschicken mußt du selbst.': 'E-mail preparado no programa de e-mail — você mesmo precisa enviar.',
+    'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.': 'E-mail preparado no programa de e-mail — você mesmo precisa enviar.',
     'Mailprogramm ließ sich nicht öffnen.': 'Não foi possível abrir o programa de e-mail.',
     'Marke': 'Marcador',
     'Marken': 'Marcadores',
@@ -21960,7 +21960,7 @@ TEXTE["ja"] = {
     'Ins Hauptfenster holen …': 'メインウィンドウへ読み込み中…',
     'Interner Speicher': '内部メモリ',
     'Interpret': 'アーティスト',
-    'Issue im Browser vorbereitet — abschicken mußt du selbst.': 'ブラウザでIssueを用意しました — 送信はご自身でお願いします。',
+    'Issue im Browser vorbereitet — abschicken musst du selbst.': 'ブラウザでIssueを用意しました — 送信はご自身でお願いします。',
     'Ja': 'はい',
     'JamList %s angelegt (id %d, %d Plätze)': 'JamList %s を作成しました（id %d、%d スロット）',
     'JamList ablegen': 'JamListを保存',
@@ -22022,7 +22022,7 @@ TEXTE["ja"] = {
     'Lücken bei den Plätzen %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.': 'プレイス%s%sに空きがあります — 「空きを詰める」で後続のプレイスが前に詰まります。',
     'Lücken schließen': '空きを詰める',
     'MP3 und M4A brauchen ffmpeg -': 'MP3とM4Aにはffmpegが必要です -',
-    'Mail im Mailprogramm vorbereitet — abschicken mußt du selbst.': 'メールアプリでメールを用意しました — 送信はご自身で行ってください。',
+    'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.': 'メールアプリでメールを用意しました — 送信はご自身で行ってください。',
     'Mailprogramm ließ sich nicht öffnen.': 'メールアプリを開けませんでした。',
     'Marke': 'マーカー',
     'Marken': 'マーカー',

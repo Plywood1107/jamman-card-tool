@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.142.1 — 2026-11-29
+
+### Behoben
+
+- **„mußt" statt „musst"** in vier Meldungen („… abschicken mußt du selbst"). Gefunden beim
+  vollständigen Lauf von LanguageTool über alle 987 deutschen Texte — die vorige Runde hatte
+  „muß" erwischt, die zweite Person aber übersehen.
+
+### Neu
+
+- **`pruefe_sprachstil.py`**: prüft alle Texte mit LanguageTool (Rechtschreibung und Stil).
+  Ergebnis für Deutsch: 408 Hinweise, davon nach Filterung auf vollständige Sätze 35 — und
+  davon sind die meisten Fehlalarme (Spaltenausrichtung, Platzhalterzeilen). Echte Funde:
+  „mußt" (4). Für Englisch: 865 Hinweise, überwiegend auf eingerückten Protokollzeilen — auch
+  Fehlalarme. Chinesisch und Japanisch kann LanguageTool nicht prüfen.
+
 ## 3.142.0 — 2026-11-29
 
 ### Geändert
