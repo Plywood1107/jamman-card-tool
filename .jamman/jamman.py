@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.2 (29.11.2026)"
+FASSUNG = "3.145.3 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -9773,15 +9773,17 @@ class RunderKnopf:
         c.bind("<ButtonRelease-1>", self._hoch)
         c.bind("<Enter>", self._rein)
         c.bind("<Leave>", self._raus)
-        c.bind("<Return>", lambda e: self.invoke())
-        c.bind("<space>", lambda e: self.invoke())
+        # e=None: Der Selbsttest ruft Knöpfe auch ohne Ereignis auf (invoke()).
+        # Am 29.11.2026 meldete Windows dabei „missing 1 required positional argument: 'e'".
+        c.bind("<Return>", lambda e=None: self.invoke())
+        c.bind("<space>", lambda e=None: self.invoke())
         # Tastaturbedienung: der Knopf nimmt den Fokus an (Tab) und zeigt ihn als Ring.
         # Anlaß 29.11.2026 (Lesbarkeitsprüfung): ohne takefocus war er nur mit der Maus
         # erreichbar — das verletzt WCAG 2.1.1.
         try:
             c.configure(takefocus=1)
-            c.bind("<FocusIn>", lambda e: self._zeichne())
-            c.bind("<FocusOut>", lambda e: self._zeichne())
+            c.bind("<FocusIn>", lambda e=None: self._zeichne())
+            c.bind("<FocusOut>", lambda e=None: self._zeichne())
         except Exception:
             pass
 

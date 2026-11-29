@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.145.3 — 2026-11-29
+
+### Behoben
+
+- **Windows-Selbsttest meldete an der Taste für „Datei aufspielen" einen Typfehler**
+  (`lambda() missing 1 required positional argument: 'e'`). Die Tastaturbindungen der runden
+  Knöpfe (Eingabe, Leertaste, Fokus) nehmen jetzt ein fehlendes Ereignis hin. Ursache nicht
+  restlos geklärt — der Fehler trat nur unter Windows auf; die Bindung ist nun unabhängig davon
+  aufrufsicher.
+
 ## 3.145.2 — 2026-11-29
 
 ### Geändert
