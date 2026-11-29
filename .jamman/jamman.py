@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.60 (29.11.2026)"
+FASSUNG = "3.136.61 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -9645,7 +9645,24 @@ class RunderKnopf:
                 "haupt" if getattr(self, "haupt", False) else "neben")
             rand, staerke = _randfarbe(rolle)
         _gerahmt(c, breite, hoehe, flaeche, rand, staerke)
-        c.create_text(breite / 2, hoehe / 2, text=self._text, fill=farbe_text)
+        # Paßt der Text nicht in die Fläche (schmaler Dialog, andere Schrift unter Windows),
+        # wird er EINGEPASST statt abgeschnitten. Anlaß 29.11.2026: Julius sah Klammern am
+        # Rand kleben — auf dem Mac maß ich 0 enge Knöpfe, auf Windows ist die Schrift breiter.
+        groesse = None
+        try:
+            import tkinter.font as _tf
+            _schrift = _tf.nametofont("TkDefaultFont")
+            _breit = max(_schrift.measure(z) for z in str(self._text).split("\n"))
+            if _breit + 12 > breite:
+                faktor = max(0.7, (breite - 12) / float(_breit))
+                groesse = max(7, round(_schrift.cget("size") * faktor))
+        except Exception:          # bewusst: ohne Maße bleibt der Text wie er ist
+            groesse = None
+        if groesse:
+            c.create_text(breite / 2, hoehe / 2, text=self._text, fill=farbe_text,
+                          font=(schrift(10)[0], groesse))
+        else:
+            c.create_text(breite / 2, hoehe / 2, text=self._text, fill=farbe_text)
         # Fokusring: deutlich sichtbar, innen liegend (WCAG 2.4.7)
         try:
             if c.focus_get() is c:
@@ -11588,24 +11605,76 @@ def _alte_aufteilung_wegraeumen(wurzel):
 def starte_neu(fenster=None, verzoegerung=400):
     """Nach einer Aktualisierung selbst neu starten.
 
-    Anlaß 29.11.2026: Julius — „win10 tool startet nach update nicht selbst". Die
-    Aktualisierung setzte die Dateien ein und bat dann, das Fenster zu schließen und neu zu
-    starten. Das soll das Werkzeug selbst tun: neuen Prozeß starten, alten schließen.
+    Anlaß 29.11.2026: Julius — „win10 tool startet nach update nicht selbst". Der erste
+    Versuch startete `sys.executable` (python/pythonw) direkt und hängte ein
+    DETACHED_PROCESS an. Unter Windows blieb der Neustart aus — vermutlich, weil der
+    abgekoppelte Prozeß ohne Konsole und ohne bekanntes Arbeitsverzeichnis startete.
+
+    Jetzt wird der STARTER gestartet (`JamMan-Windows.bat` bzw. `.command`/`.sh`) — derselbe
+    Weg, den der Nutzer geht, und der auf allen drei Systemen erprobt ist. Unter Windows
+    über ein kleines Hilfsskript, das eine Sekunde wartet: unser Fenster ist dann geschlossen
+    und die Programmdateien sind nicht mehr gesperrt.
+
+    Diagnose: `neustart-angefordert.txt` schreibt, WANN und WOMIT neu gestartet wurde;
+    die neue Instanz schreibt `neustart-erreicht.txt`. Fehlt die zweite Datei, ist der
+    Neustart nicht angekommen — das läßt sich dann ohne Raten klären.
     """
     import subprocess as _sp
+    ordner = os.path.dirname(os.path.abspath(sys.argv[0]))
+    try:
+        with open(os.path.join(ordner, "neustart-angefordert.txt"), "w",
+                  encoding="utf-8") as f:
+            f.write("%s · %s · %s\n" % (datetime.now().isoformat(timespec="seconds"),
+                                        sys.platform, sys.executable))
+    except Exception:          # bewusst: Diagnose ist Beiwerk
+        pass
+
+    # 1) Unter Windows: Hilfsskript, das kurz wartet und dann den Starter aufruft.
+    if WINDOWS:
+        for starter in ("JamMan-Windows.bat", "starte-jamman.vbs"):
+            pfad = os.path.join(ordner, starter)
+            if not os.path.exists(pfad):
+                continue
+            helfer = os.path.join(ordner, "neustart.cmd")
+            try:
+                with open(helfer, "w", encoding="utf-8", newline="\r\n") as f:
+                    f.write("@echo off\r\n")
+                    f.write("timeout /t 2 /nobreak >nul\r\n")
+                    f.write('cd /d "%~dp0"\r\n')
+                    f.write('start "" "%~dp0' + starter + '"\r\n')
+                _sp.Popen([helfer], cwd=ordner, close_fds=True,
+                          creationflags=0x00000008 | 0x00000200)   # DETACHED | NEW_GROUP
+            except Exception:      # bewusst: dann greift Weg 2 oder 3
+                helfer = ""
+            if helfer:
+                if fenster is not None:
+                    try:
+                        fenster.after(verzoegerung, fenster.destroy)
+                    except Exception:      # bewusst: Weg 2/3 folgt
+                        pass
+                return True
+
+    # 2) macOS/Linux und Rückfall: den Starter starten (nicht das Python direkt).
+    for starter in ("JamMan-macOS.command", "JamMan-Linux.sh"):
+        pfad = os.path.join(ordner, starter)
+        if os.path.exists(pfad):
+            try:
+                _sp.Popen(["/bin/sh", pfad], cwd=ordner, close_fds=True,
+                          start_new_session=True)
+                if fenster is not None:
+                    try:
+                        fenster.after(verzoegerung, fenster.destroy)
+                    except Exception:      # bewusst: Weg 2/3 folgt
+                        pass
+                return True
+            except Exception:      # bewusst: Weg 2/3 folgt
+                pass
+
+    # 3) Letzter Weg: das Programm selbst, aber als eigener Prozeßverbund.
     try:
         programm = os.path.abspath(sys.argv[0])
-        if not os.path.exists(programm):
-            return False
-        befehl = [sys.executable, programm, *sys.argv[1:]]
-        zusatz = {}
-        if WINDOWS:
-            # Ohne Konsolenfenster starten, wenn möglich (sonst blitzt eine schwarze Konsole).
-            fensterlos = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
-            if os.path.exists(fensterlos):
-                befehl[0] = fensterlos
-            zusatz["creationflags"] = 0x00000008          # DETACHED_PROCESS
-        _sp.Popen(befehl, cwd=os.getcwd(), close_fds=True, **zusatz)
+        _sp.Popen([sys.executable, programm, *sys.argv[1:]], cwd=ordner,
+                  close_fds=True, start_new_session=True)
     except Exception:                  # bewusst: Aufrufer zeigt dann den Hinweis
         return False
     if fenster is not None:
@@ -16179,6 +16248,17 @@ def gui(karte):
 
     global GUI_FENSTER
     # Farbsatz zuerst: die Widgets lesen die Farben beim Bauen.
+    # Wurde dieses Fenster durch einen Neustart nach einer Aktualisierung gestartet?
+    # Dann eine Marke schreiben — so läßt sich ohne Raten prüfen, ob der Neustart ankam.
+    try:
+        _ordner = os.path.dirname(os.path.abspath(sys.argv[0]))
+        if os.path.exists(os.path.join(_ordner, "neustart-angefordert.txt")):
+            with open(os.path.join(_ordner, "neustart-erreicht.txt"), "w",
+                      encoding="utf-8") as _f:
+                _f.write("%s\n" % datetime.now().isoformat(timespec="seconds"))
+    except Exception:          # bewusst: die Marke ist Diagnose, kein Muß
+        pass
+
     farbsatz_anfang()
     # WICHTIG: Bei jedem neuen Hauptfenster ist der Bildspeicher UNGÜLTIG. Beim
     # Sprachenwechsel wird das Fenster zerstört und neu gebaut — dabei entsteht ein neuer

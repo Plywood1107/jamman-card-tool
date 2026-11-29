@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.136.61 — 2026-11-29
+
+### Behoben
+
+- **Unter Windows startete das Werkzeug nach einer Aktualisierung nicht von selbst.** Der
+  Neustart startete `python.exe` direkt und abgekoppelt — unter Windows blieb er aus. Jetzt
+  wird der **Starter** gestartet (`JamMan-Windows.bat`, `JamMan-macOS.command`,
+  `JamMan-Linux.sh`), unter Windows über ein kurzes Hilfsskript, das zwei Sekunden wartet.
+  Dazu zwei Marken (`neustart-angefordert.txt`, `neustart-erreicht.txt`), an denen sich ohne
+  Raten ablesen läßt, ob der Neustart ankam.
+- **Beschriftungen wurden in schmalen Dialogen am Rand abgeschnitten** („Klammern kleben am
+  Rand"). Paßt der Text nicht in die Fläche, wird er jetzt eingepaßt statt abgeschnitten —
+  auf allen Systemen, nicht nur dort, wo ich messen kann.
+
+### Geprüft
+
+- Neue Prüfung `pruefe_neustart.py`: Bauart, Wirkung (ein echter Starter-Lauf) und Fehlerfall.
+- Neue **Freigabeprüfung** `pruefe_freigabe.py`: führt Logik, Standard und Bedienbarkeit beider
+  Werkzeuge zusammen — 19 Prüfungen, alle bestanden.
+
 ## 3.136.60 — 2026-11-29
 
 ### Geändert
