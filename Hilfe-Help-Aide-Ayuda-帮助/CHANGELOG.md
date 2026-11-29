@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.144.0 — 2026-11-29
+
+### Neu
+
+- **Das Werkzeug sagt jetzt, wenn das Pedal einen Ordner übersieht.** An einer Testkarte
+  gemessen: 26 Ordner auf der Karte, der JamMan zeigte **25** — `Patch200` (drei Ziffern) fehlte.
+  Ebenso `Patch1` (eine Ziffer). Das Pedal verlangt offenbar **genau zwei Ziffern**.
+  Jetzt erscheint ein Hinweis unter der Kopfzeile (und in der Listenausgabe), mit Ordnername und
+  Ziffernzahl. Geändert wird dabei **nichts** — umbenannt wird nie von selbst.
+
+### Geprüft
+
+- Neue Prüfung `pruefe_namen.py`: zwei Ziffern gelten als lesbar; eine und drei Ziffern werden
+  gemeldet; fremde Ordner (`JamManSoloXT`, `.Spotlight-V100`) lösen nichts aus. In die Freigabe
+  aufgenommen (29 Prüfungen).
+
 ## 3.143.1 — 2026-11-29
 
 ### Geändert

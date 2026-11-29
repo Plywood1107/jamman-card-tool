@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.143.1 (29.11.2026)"
+FASSUNG = "3.144.0 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1376,6 +1376,32 @@ def karte_lesefehler(basis):
     return fehler
 
 
+def pedal_uebersieht(basis):
+    """Ordner, die das Pedal NICHT als Patch liest — mit Grund.
+
+    Anlaß 29.11.2026, an einer Testkarte gemessen (26 Ordner, das Pedal zeigte 25):
+      Patch01 … Patch25  → erscheinen
+      Patch200           → erscheint NICHT
+      Patch1             → erscheint NICHT
+    Das Pedal verlangt genau ZWEI Ziffern. Solche Ordner sind auf der Karte da, in der Liste
+    des Werkzeugs sichtbar — und auf dem Pedal unsichtbar. Das muß das Werkzeug sagen, sonst
+    sucht der Nutzer den Fehler bei sich.
+    """
+    if not basis or not ist_ordner(basis):
+        return []
+    befunde = []
+    for name in sorted(os.listdir(basis)):
+        pfad = os.path.join(basis, name)
+        if not ist_ordner(pfad) or not re.fullmatch(r"Patch\d+", name, re.IGNORECASE):
+            continue
+        ziffern = re.sub(r"\D", "", name)
+        if len(ziffern) != 2:
+            befunde.append((name, T("%d Ziffern statt zwei") % len(ziffern)))
+        elif not name.startswith("Patch"):
+            befunde.append((name, T("Schreibweise weicht ab")))
+    return befunde
+
+
 def patches(basis):
     """Alle Patch-Ordner, numerisch sortiert."""
     gefunden = []
@@ -1700,6 +1726,8 @@ def befehl_liste(basis):
         print(T("  Keine Patches auf der Karte."))
         return
     print(T("  %-10s %-34s %8s  %s") % (T("Ordner"), T("Name"), T("Dauer"), T("WAV-Format")))
+    for name, grund in pedal_uebersieht(basis):
+        print(T("  Achtung: %s wird vom Pedal nicht gelesen (%s).") % (name, grund))
     for _nummer, name, pfad in alle:
         w = phrase_wav(pfad)
         if w:
@@ -17075,6 +17103,20 @@ def gui(karte):
     fenster.after(50, _kuerzel)
 
     basis_aktuell = basis
+
+    # Ordner, die das Pedal nicht liest (29.11.2026 gemessen: Patch200 fehlte auf dem Pedal).
+    # Der Hinweis steht dauerhaft unter der Kopfzeile, nicht in der Statuszeile — sonst wäre er
+    # nach dem nächsten Klick weg.
+    _uebersehen = pedal_uebersieht(basis)
+    if _uebersehen:
+        _namen = ", ".join(n for n, _ in _uebersehen[:4])
+        if len(_uebersehen) > 4:
+            _namen += " …"
+        tk.Label(rahmen, text=T("Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen "
+                                "brauchen genau zwei Ziffern.") % _namen,
+                 bg=FARBE_HINWEIS_FLAECHE, fg=FARBE_HINWEIS,
+                 font=schrift(9), wraplength=900, justify="left").pack(anchor="w", pady=(0, 6))
+
     zustand = {"basis": basis, "nummern": [], "spieler": None,
                "temp": None, "start": 0.0, "dauer": 0.0,
                "welle": [], "marke": None, "abschnitte": [],
@@ -22378,6 +22420,60 @@ TEXTE["ja"] = {
     '⟨%d Patch nur hier⟩': '⟨%d 個のPatchはここだけ⟩',
 }
 UEBERSETZUNGSHINWEIS["ja"] = '暫定訳です — 訂正を歓迎します。'
+
+# ---------------------------------------------------------------- Namen, die das Pedal nicht liest
+# Anlaß 29.11.2026: Testkarte mit 26 Ordnern, das Pedal zeigte 25 (Patch200 fehlte). Ergänzt hier
+# statt im großen Block, damit dessen Grenzen nicht angefaßt werden müssen.
+_NAMENSTEXTE = {
+    "en": ("  Achtung: %s wird vom Pedal nicht gelesen (%s).",
+           "Warning: %s is not read by the pedal (%s).",
+           "%d digits instead of two"),
+    "fr": ("  Achtung: %s wird vom Pedal nicht gelesen (%s).",
+           "Attention : %s n'est pas lu par la pédale (%s).",
+           "%d chiffres au lieu de deux"),
+    "es": ("  Achtung: %s wird vom Pedal nicht gelesen (%s).",
+           "Atención: la pedalera no lee %s (%s).",
+           "%d dígitos en lugar de dos"),
+    "zh": ("  Achtung: %s wird vom Pedal nicht gelesen (%s).",
+           "注意：踏板不会读取 %s（%s）。",
+           "数字为 %d 位，而不是两位"),
+    "it": ("  Achtung: %s wird vom Pedal nicht gelesen (%s).",
+           "Attenzione: il pedale non legge %s (%s).",
+           "%d cifre invece di due"),
+    "pt": ("  Achtung: %s wird vom Pedal nicht gelesen (%s).",
+           "Atenção: o pedal não lê %s (%s).",
+           "%d dígitos em vez de dois"),
+    "ja": ("  Achtung: %s wird vom Pedal nicht gelesen (%s).",
+           "注意：%s はペダルに読み込まれません（%s）。",
+           "数字が 2 桁ではありません（%d 桁）"),
+}
+_WEICHT_AB = {
+    "en": "spelling differs", "fr": "l'orthographe diffère", "es": "la escritura difiere",
+    "zh": "写法不同", "it": "la grafia è diversa", "pt": "a grafia é diferente",
+    "ja": "表記が異なります",
+}
+for _sprache, (_schluessel, _meldung, _grund) in _NAMENSTEXTE.items():
+    TEXTE[_sprache][_schluessel] = _meldung
+    TEXTE[_sprache]["%d Ziffern statt zwei"] = _grund
+    TEXTE[_sprache]["Schreibweise weicht ab"] = _WEICHT_AB[_sprache]
+
+
+
+TEXTE["en"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen genau zwei Ziffern."] = (
+    "Note: %s is not read by the pedal — folder names need exactly two digits.")
+TEXTE["fr"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen genau zwei Ziffern."] = (
+    "Attention : %s n'est pas lu par la pédale — les noms de dossier doivent avoir deux chiffres.")
+TEXTE["es"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen genau zwei Ziffern."] = (
+    "Atención: la pedalera no lee %s — los nombres de carpeta necesitan dos dígitos.")
+TEXTE["zh"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen genau zwei Ziffern."] = (
+    "注意：踏板不会读取 %s——文件夹名必须正好两位数字。")
+TEXTE["it"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen genau zwei Ziffern."] = (
+    "Attenzione: il pedale non legge %s — i nomi delle cartelle devono avere due cifre.")
+TEXTE["pt"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen genau zwei Ziffern."] = (
+    "Atenção: o pedal não lê %s — os nomes de pasta precisam de dois dígitos.")
+TEXTE["ja"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen genau zwei Ziffern."] = (
+    "注意：%s はペダルに読み込まれません — フォルダ名は 2 桁の数字が必要です。")
+
 
 if __name__ == "__main__":
     # Liegt das Paket noch flach (Fassung 3.120 oder älter), wird es beim
