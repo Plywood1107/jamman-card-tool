@@ -1,5 +1,45 @@
 # Changelog
 
+## 3.136.48 — 2026-11-29
+
+### Neu
+
+- **Runde Knöpfe, Felder und Auswahlfelder** in fünf Farbfassungen (Tag, Abend, Nacht,
+  Kunstlicht neutral und warm). Die Fassung folgt der Uhrzeit (7–18 Tag, 18–22 Abend, sonst
+  Nacht) oder wird von Hand gewählt. Rahmen sind durchgehend geschlossen und je Element
+  abgestuft: die Hauptaktion kräftig, Nebenaktionen dezent.
+- **Die Schrift auf der Auswahl** (markierte Listenzeile) wählt sich selbst: für jeden
+  Farbsatz wird die besser lesbare von zwei Farben genommen (5,0 : 1 bis 6,5 : 1).
+
+### Behoben
+
+- **Das Fenster fror beim Umschalten der Darstellung ein.** Ursache: das Fenster wurde im
+  Menü-Rückruf zerstört und sofort neu gebaut (Reentranz). Jetzt werden die Farben im
+  laufenden Fenster gesetzt — gemessen 175 bis 230 ms, der zweite Wechsel auf denselben
+  Farbsatz 20 ms.
+- **Nach einem Sprachenwechsel blieben Bilder des alten Fensters im Speicher**
+  („image … does not exist"), die Oberfläche konnte stehenbleiben. Der Bildspeicher wird
+  jetzt bei jedem Fensteraufbau geleert.
+- **Die Kopfleiste stand in unlogischer Reihenfolge.** „Sprache" hing weit weg von
+  „Deutsch", weil Beschriftungen und Felder in umgekehrter Folge aufgebaut wurden. Jetzt
+  paarweise, mit Trennlinie vor den Einstellungen; die Funktion („Pedal über USB") steht vorn.
+- **„Struktur melden …" hieß mißverständlich und war dauerhaft grau.** Er heißt jetzt
+  „Bericht erstellen …" und erscheint nur, wenn ein unbekanntes Pedal erkannt wird.
+- **Die Tab-Taste sprang in der Reihenfolge des Aufbaus** statt über den Bildschirm. Sie
+  folgt jetzt der Leserichtung: oben nach unten, links nach rechts.
+- **Unter Windows hatte die Startdatei Unix-Zeilenenden** (`JamMan-Windows.bat`: 95 Zeilen
+  nur mit LF), was `cmd.exe` bei `goto` und mehrzeiligen Blöcken stören kann. Jetzt CRLF.
+- **Unter Linux war die Listenschrift „Consolas"** — eine Windows-Schrift. Die Patch-Spalten
+  wären verrutscht. Jetzt DejaVu Sans Mono (Windows: Consolas, Mac: Menlo).
+
+### Geprüft
+
+- 28 Prüfungen in einem Lauf (`python3 ../werkzeuge/pruefe_jamman.py`): Geometrie, Lesbarkeit
+  (AAA), Farben (WCAG), Umschalten, Knöpfe, Oberfläche, Aktionen, Ton (Pegel, Fade, Teilen,
+  MP3/M4A), Plattformen, Texte, Struktur.
+- Angesehen unter macOS und **Windows 10** (Oberfläche wie erwartet). **Linux ist noch nicht
+  angesehen** — der erste Start dort steht aus.
+
 ## 3.136.19 — 2026-11-28
 
 ### Behoben

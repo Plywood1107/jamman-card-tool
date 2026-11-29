@@ -375,6 +375,22 @@ es dauerhaft per Doppelklick.
 xattr -dr com.apple.quarantine /Pfad/zum/Ordner/jamman-card-tool
 ```
 
+## Barrierefreiheit
+
+Die Fenster des Werkzeugs sind selbst gezeichnet: runde Flächen, eigene Farbsätze für
+Tag, Abend, Nacht und zwei Kunstlicht-Fälle, Kontraste nach WCAG 2.2 AA **und AAA**
+(Text 7:1, gemessen mit `werkzeuge/pruefe_lesbarkeit.py`).
+
+**Grenze, offen gesagt:** Selbstgezeichnete Flächen haben keine Rolle für
+Bildschirmleser (VoiceOver, Narrator). Wer darauf angewiesen ist, nimmt bitte das
+**Textmenü** — es braucht kein Tk, ist tastaturbedient und wird vorgelesen:
+
+```
+python3 .jamman/jamman.py menu
+```
+
+Auf macOS gibt es dafür auch „JamMan-Textmenue-macOS.command" im Hilfeordner.
+
 ## Aufbau der Karte
 
 **Wer hat was belegt?** Diese Tabelle ist der Stand, und sie wird nur ergänzt, wenn

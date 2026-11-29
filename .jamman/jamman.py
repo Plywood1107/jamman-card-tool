@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.19 (28.11.2026)"
+FASSUNG = "3.136.48 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2780,7 +2780,7 @@ def befehl_abspielen(basis, nummer):
             import time
             while os.path.exists(w):     # Windows: warten, bis der Nutzer Ctrl+C drückt
                 time.sleep(0.2)
-    except KeyboardInterrupt:
+    except KeyboardInterrupt:      # bewusst: Strg+C ist kein Fehler, sondern der Wunsch
         stoppen_ton(griff)
         print(T("  Angehalten."))
 
@@ -2878,6 +2878,16 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'The layout of this device is already known — no report is needed.',
+        'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'The button is needed when an unknown pedal is detected: the tool then only reads the card and writes nothing.',
+        'Sprache': 'Language',
+        'Darstellung': 'Appearance',
+        'Automatisch': 'Automatic',
+        'Tag': 'Day',
+        'Abend': 'Evening',
+        'Nacht': 'Night',
+        'Kunstlicht neutral': 'Indoor light neutral',
+        'Kunstlicht warm': 'Indoor light warm',
         'DATEIEN':
          'FILES',
         'Funktionstest in allen fünf Sprachen':
@@ -2986,13 +2996,13 @@ TEXTE = {
          'Read-only mode: “%s” is an unknown device (%s). The card layout is not verified, so nothing is written. Reading is allowed (liste). “jamman.py struktur <card>” writes a report you can pass on.',
         'Speicherkarte des %s':
          'Memory card of the %s',
-        'Struktur melden …':
-         'Report structure …',
+        'Bericht erstellen …':
+         'Create report …',
         'Strukturbericht':
          'Structure report',
         'Der Bericht ließ sich nicht schreiben: %s':
          'The report could not be written: %s',
-        'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Struktur melden …“ können Sie ihn belegen.':
+        'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Bericht erstellen …“ können Sie ihn belegen.':
          'Read-only mode: unknown device “%s”. The card is read; nothing is written because the layout is not verified. “Report structure …” provides that evidence.',
         'Bericht geschrieben: %s':
          'Report written: %s',
@@ -4384,6 +4394,16 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': "La structure de cet appareil est déjà connue — aucun rapport n'est nécessaire.",
+        'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': "Le bouton sert lorsqu'une pédale inconnue est détectée : l'outil ne fait alors que lire la carte, sans rien écrire.",
+        'Sprache': 'Langue',
+        'Darstellung': 'Apparence',
+        'Automatisch': 'Automatique',
+        'Tag': 'Jour',
+        'Abend': 'Soir',
+        'Nacht': 'Nuit',
+        'Kunstlicht neutral': 'Lumière artificielle neutre',
+        'Kunstlicht warm': 'Lumière artificielle chaude',
         'DATEIEN':
          'FICHIERS',
         'Funktionstest in allen fünf Sprachen':
@@ -4492,13 +4512,13 @@ TEXTE = {
          "Mode lecture seule : « %s » est un appareil inconnu (%s). La structure de la carte n'est pas vérifiée, donc rien n'est écrit. La lecture est permise (liste). « jamman.py struktur <carte> » crée un rapport que vous pouvez transmettre.",
         'Speicherkarte des %s':
          'Carte mémoire du %s',
-        'Struktur melden …':
-         'Signaler la structure …',
+        'Bericht erstellen …':
+         'Créer un rapport …',
         'Strukturbericht':
          'Rapport de structure',
         'Der Bericht ließ sich nicht schreiben: %s':
          "Le rapport n'a pas pu être écrit : %s",
-        'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Struktur melden …“ können Sie ihn belegen.':
+        'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Bericht erstellen …“ können Sie ihn belegen.':
          "Mode lecture seule : appareil inconnu « %s ». La carte est lue ; rien n'est écrit car la structure n'est pas vérifiée. « Signaler la structure … » fournit cette preuve.",
         'Bericht geschrieben: %s':
          'Rapport écrit : %s',
@@ -5798,6 +5818,16 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'La estructura de este aparato ya se conoce: no hace falta ningún informe.',
+        'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'El botón se necesita cuando se detecta un pedal desconocido: entonces el programa solo lee la tarjeta y no escribe nada.',
+        'Sprache': 'Idioma',
+        'Darstellung': 'Aspecto',
+        'Automatisch': 'Automático',
+        'Tag': 'Día',
+        'Abend': 'Tarde',
+        'Nacht': 'Noche',
+        'Kunstlicht neutral': 'Luz artificial neutra',
+        'Kunstlicht warm': 'Luz artificial cálida',
         'DATEIEN':
          'ARCHIVOS',
         'Funktionstest in allen fünf Sprachen':
@@ -5906,13 +5936,13 @@ TEXTE = {
          'Modo de solo lectura: «%s» es un dispositivo desconocido (%s). La estructura de la tarjeta no está verificada, por eso no se escribe nada. La lectura está permitida (liste). «jamman.py struktur <tarjeta>» crea un informe que puedes enviar.',
         'Speicherkarte des %s':
          'Tarjeta de memoria del %s',
-        'Struktur melden …':
-         'Informar de la estructura …',
+        'Bericht erstellen …':
+         'Crear informe …',
         'Strukturbericht':
          'Informe de estructura',
         'Der Bericht ließ sich nicht schreiben: %s':
          'No se pudo escribir el informe: %s',
-        'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Struktur melden …“ können Sie ihn belegen.':
+        'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Bericht erstellen …“ können Sie ihn belegen.':
          'Modo de solo lectura: dispositivo desconocido «%s». La tarjeta se lee; no se escribe nada porque la estructura no está verificada. «Informar de la estructura …» aporta esa prueba.',
         'Bericht geschrieben: %s':
          'Informe escrito: %s',
@@ -7212,6 +7242,16 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': '该设备的结构已知——无需报告。',
+        'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': '当检测到未知踏板时才需要此按钮：此时程序只读取存储卡，不写入任何内容。',
+        'Sprache': '语言',
+        'Darstellung': '外观',
+        'Automatisch': '自动',
+        'Tag': '白天',
+        'Abend': '傍晚',
+        'Nacht': '夜间',
+        'Kunstlicht neutral': '室内光 中性',
+        'Kunstlicht warm': '室内光 暖色',
         'DATEIEN':
          '文件',
         'Funktionstest in allen fünf Sprachen':
@@ -7320,13 +7360,13 @@ TEXTE = {
          '只读模式：“%s”是未知设备（%s）。存储卡结构尚未确认，因此不会写入。允许读取（liste）。用“jamman.py struktur <卡>”可生成可转交的报告。',
         'Speicherkarte des %s':
          '%s 的存储卡',
-        'Struktur melden …':
-         '报告结构 …',
+        'Bericht erstellen …':
+         '生成报告…',
         'Strukturbericht':
          '结构报告',
         'Der Bericht ließ sich nicht schreiben: %s':
          '无法写入报告：%s',
-        'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Struktur melden …“ können Sie ihn belegen.':
+        'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Bericht erstellen …“ können Sie ihn belegen.':
          '只读模式：未知设备“%s”。可以读取存储卡，但不会写入，因为结构尚未确认。请用“报告结构 …”提供证据。',
         'Bericht geschrieben: %s':
          '已写入报告：%s',
@@ -9388,6 +9428,847 @@ def menu(karte):
 # Systems die Schrift der Liste unsichtbar (dunkel auf dunkel) - genau das
 # war am 10.11.2026 zu sehen: Die Patches waren da, man konnte sie nur
 # nicht lesen.
+# --- Stufe B: einheitliche Knöpfe und Felder über ttk (28.11.2026) ---------------
+# Warum Wrapper: Das Werkzeug baute seine 58 Knöpfe mit `tk.Button` und je eigenen
+# Farbangaben. Auf dem Mac zeichnet Tk sie nativ-hell — im dunklen Fenster ein Bruch.
+# `ttk.Button` folgt einem eigenen Thema, kennt aber Angaben wie `bg`, `relief` oder
+# `padx` NICHT (sie würden mit TypeError abbrechen). Der Wrapper nimmt die alten
+# Angaben entgegen und läßt weg, was ttk nicht kennt — so bleibt jeder Aufruf gültig
+# und es ändert sich nur das Aussehen.
+# ttk.Button kennt nur diese Angaben. Alles andere (bg, font, relief, padx …) würde mit
+# „unknown option" abbrechen — deshalb eine Erlaubnisliste statt einer Verbotsliste.
+KNOPF_ERLAUBT = ("text", "textvariable", "command", "width", "style", "state", "underline",
+                 "image", "compound", "padding", "cursor")
+FELD_ERLAUBT = ("textvariable", "width", "style", "show", "state", "justify", "validate",
+                "validatecommand", "xscrollcommand", "cursor")
+
+
+# --- Runde Knöpfe, die auf allen Systemen gleich aussehen (28.11.2026) ------------
+# Der Weg über ttk-Bildelemente ist gescheitert (gemessen: 0 gezeichnete Pixel). Dieser
+# Knopf malt sein gerundetes Rechteck selbst auf eine Zeichenfläche — Bogen und Fläche aus
+# Canvas-Teilen. Das zeichnet Tk auf macOS, Windows und Linux gleich, ohne Bilder und ohne
+# Zusatzbibliothek.
+RADIUS = 10          # Eckenradius (Julius’ Vorgabe, 28.11.2026)
+RAND_AKZENT = True   # Rand in der Akzentfarbe des Farbsatzes (Julius: „farbigen rahmen",
+                     # 29.11.2026). Auf False gesetzt wird ein heller Neutralton benutzt.
+
+
+def _mischen(farbe_a, farbe_b, anteil_b):
+    """Mischt zwei Farben: anteil_b = 0 → a, anteil_b = 1 → b."""
+    a = [int(farbe_a.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    b = [int(farbe_b.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#%02x%02x%02x" % tuple(round(x + (y - x) * anteil_b) for x, y in zip(a, b))
+
+
+def _randfarbe(rolle="neben"):
+    """Randfarbe und -stärke je Rolle (Julius, 29.11.2026: „Rand je Element abstufen —
+    Hauptaktion kräftig, Nebenaktion dezenter").
+
+    haupt  = die eine wichtige Aktion im Fenster: volle Akzentfarbe, 2 px
+    neben  = gewöhnliche Knöpfe und Felder: gedämpfte Akzentfarbe, 1 px
+    aus    = gesperrt: kaum sichtbar, 1 px
+    """
+    if rolle == "haupt":
+        return FARBE_AUSWAHL, 2
+    if rolle == "aus":
+        return _mischen(FARBE_RAHMEN, FARBE_KNOPF, 0.45), 1
+    if RAND_AKZENT:
+        return _mischen(FARBE_AUSWAHL, FARBE_KNOPF, 0.45), 1
+    return _heller(FARBE_RAHMEN, 28), 1
+HOEHE_MINDEST = 28   # Mindesthöhe auf dem Rechner; bei Berührung 44
+HOEHE_BERUEHRUNG = 44
+
+
+class RunderKnopf:
+    """Knopf mit runden Ecken; bildet die Schnittstelle von `tk.Button` nach."""
+
+    def __init__(self, master, text="", command=None, state="normal", width=None,
+                 hoehe=None, **rest):
+        import tkinter as tk
+
+        self._tk = tk
+        self.command = command
+        self._state = state or "normal"
+        self._text = text or ""
+        breite = width if isinstance(width, int) else 0
+        # Breite: viele Aufrufe geben Zeichen an (wie tk.Button) — grob in Pixel umrechnen.
+        # Ohne Angabe wird sie aus dem Text gemessen; sonst wäre der Knopf 1 Pixel breit
+        # und die Ecken unsichtbar (28.11.2026 genau so gemessen: „1x28").
+        try:
+            import tkinter.font as tkfont
+            masse = tkfont.nametofont("TkDefaultFont").measure(self._text or " ")
+        except Exception:
+            masse = len(self._text or " ") * 8
+        # Luft je Seite: 15 px. Bei angegebener Breite gilt der größere Wert — sonst wird
+        # die Beschriftung abgeschnitten („Suchen" stand am Rand, 29.11.2026).
+        noetig = masse + 30
+        self._breite = max(60, breite * 8, noetig) if breite else max(80, noetig)
+        self._hoehe = hoehe or HOEHE_MINDEST
+        self.flaeche = FARBE_KNOPF
+        self.rand = FARBE_RAHMEN
+        self.schrift = FARBE_SCHRIFT
+        # Farbe kommt aus dem Farbsatz, nicht aus alten `bg=`-Angaben der Aufrufe
+        # (29.11.2026: „Suchen:" hatte dadurch einen weißen Rand).
+        hintergrund = FARBE_HINTERGRUND
+
+        self.leinwand = tk.Canvas(master, highlightthickness=0, bd=0, bg=hintergrund,
+                                  height=self._hoehe,
+                                  width=self._breite or 1)
+        if self._breite:
+            self.leinwand.configure(width=self._breite)
+        self.ist_knopf = True          # Merkmal für die Prüfskripte
+        # Die Prüfskripte laufen über winfo_children(); dort steht die Zeichenfläche.
+        # Sie muß auf den Knopf zeigen, sonst findet die Prüfung ihn nicht
+        # (28.11.2026: 4 statt 32 Knöpfe gezählt).
+        self.leinwand.ist_knopf = True
+        self.leinwand.knopf_objekt = self
+        self._gedrueckt = False
+        self._ueber = False
+        self._plan = None
+        self._binden()
+        self.leinwand.bind("<Configure>", lambda e: self._plane_zeichnen())
+        self._zeichne()
+
+    # ---- Zeichnen --------------------------------------------------------
+    def _plane_zeichnen(self):
+        """Zeichnen kurz aufschieben: beim Ziehen der Fenstergröße kommen sonst
+        dutzende Aufrufe je Sekunde und das Fenster friert ein (29.11.2026)."""
+        if self._plan is not None:
+            try:
+                self.leinwand.after_cancel(self._plan)
+            except Exception:
+                pass
+        self._plan = self.leinwand.after(60, self._zeichne)
+
+    def _zeichne(self):
+        self._plan = None
+        try:
+            if not self.leinwand.winfo_exists():
+                return
+        except Exception:
+            return
+        c = self.leinwand
+        c.delete("all")
+        breite = c.winfo_width() or self._breite or 100
+        hoehe = c.winfo_height() or self._hoehe
+        flaeche = self.flaeche
+        if self._state == "disabled":
+            flaeche = FARBE_KARTE
+        elif self._gedrueckt:
+            flaeche = self.rand
+        elif self._ueber:
+            flaeche = _heller(self.flaeche, 14)
+        farbe_text = FARBE_LEISE if self._state == "disabled" else self.schrift
+        if flaeche == FARBE_AUSWAHL:
+            rand, staerke = FARBE_SCHRIFT, 2          # der farbige Hauptknopf behält seinen Rand
+        else:
+            rolle = "aus" if self._state == "disabled" else (
+                "haupt" if getattr(self, "haupt", False) else "neben")
+            rand, staerke = _randfarbe(rolle)
+        _gerahmt(c, breite, hoehe, flaeche, rand, staerke)
+        c.create_text(breite / 2, hoehe / 2, text=self._text, fill=farbe_text)
+        # Fokusring: deutlich sichtbar, innen liegend (WCAG 2.4.7)
+        try:
+            if c.focus_get() is c:
+                c.create_line(2, 2, breite - 3, 2, breite - 3, hoehe - 3, 2, hoehe - 3,
+                              2, 2, fill=FARBE_SCHRIFT, width=1, dash=(2, 2))
+        except Exception:
+            pass
+
+    # ---- Schnittstelle wie tk.Button -------------------------------------
+    def _binden(self):
+        c = self.leinwand
+        c.bind("<Button-1>", self._runter)
+        c.bind("<ButtonRelease-1>", self._hoch)
+        c.bind("<Enter>", self._rein)
+        c.bind("<Leave>", self._raus)
+        c.bind("<Return>", lambda e: self.invoke())
+        c.bind("<space>", lambda e: self.invoke())
+        # Tastaturbedienung: der Knopf nimmt den Fokus an (Tab) und zeigt ihn als Ring.
+        # Anlaß 29.11.2026 (Lesbarkeitsprüfung): ohne takefocus war er nur mit der Maus
+        # erreichbar — das verletzt WCAG 2.1.1.
+        try:
+            c.configure(takefocus=1)
+            c.bind("<FocusIn>", lambda e: self._zeichne())
+            c.bind("<FocusOut>", lambda e: self._zeichne())
+        except Exception:
+            pass
+
+    def _runter(self, _e=None):
+        if self._state == "disabled":
+            return
+        self._gedrueckt = True
+        self._zeichne()
+
+    def _hoch(self, _e=None):
+        if not self._gedrueckt:
+            return
+        self._gedrueckt = False
+        self._zeichne()
+        if self._state != "disabled":
+            self.invoke()
+
+    def _rein(self, _e=None):
+        self._ueber = True
+        self._zeichne()
+
+    def _raus(self, _e=None):
+        self._ueber = False
+        self._gedrueckt = False
+        self._zeichne()
+
+    def invoke(self):
+        """Ruft den Befehl auf — wie bei tk.Button, und nur wenn nicht gesperrt."""
+        if self._state == "disabled":
+            return None
+        if callable(self.command):
+            return self.command()
+        return None
+
+    def config(self, **angaben):
+        if "text" in angaben:
+            self._text = angaben["text"]
+        if "state" in angaben:
+            self._state = angaben["state"]
+        if "command" in angaben:
+            self.command = angaben["command"]
+        if "font" in angaben:
+            pass
+        self._zeichne()
+
+    configure = config
+
+    def cget(self, schluessel):
+        if schluessel == "text":
+            return self._text
+        if schluessel == "state":
+            return self._state
+        if schluessel == "command":
+            return self.command
+        return ""
+
+    # ---- Packen/Anordnen wie ein Widget ----------------------------------
+    def pack(self, *a, **k):
+        self.leinwand.pack(*a, **k)
+        return self
+
+    def grid(self, *a, **k):
+        self.leinwand.grid(*a, **k)
+        return self
+
+    def place(self, *a, **k):
+        self.leinwand.place(*a, **k)
+        return self
+
+    def bind(self, *a, **k):
+        return self.leinwand.bind(*a, **k)
+
+    def winfo_class(self):
+        return "RunderKnopf"
+
+    def __getattr__(self, name):
+        return getattr(self.leinwand, name)
+
+
+_FLAECHEN_CACHE = {}
+
+
+def _abstand(px, py, breite, hoehe, r, i):
+    """Signierter Abstand zur gerundeten Form (0 = auf dem Rand, innen negativ)."""
+    halb_b = breite / 2 - r - i
+    halb_h = hoehe / 2 - r - i
+    qx = abs(px - breite / 2) - halb_b
+    qy = abs(py - hoehe / 2) - halb_h
+    aussen = (max(qx, 0.0) ** 2 + max(qy, 0.0) ** 2) ** 0.5
+    innen = min(max(qx, qy), 0.0)
+    return aussen + innen - r
+
+
+def _flaeche_bild(breite, hoehe, fuellung, rand, staerke, aussen):
+    """Das ganze Feld als ein geglättetes Bild — Fläche in einem Zug, nur der Rand gerechnet.
+
+    Anlaß 29.11.2026: Die erste Fassung rechnete JEDES Pixel und fror beim Verändern der
+    Fenstergröße ein (10 bis 46 ms je Feld, mal sechzig Felder). Jetzt wird die Fläche mit
+    einem einzigen Aufruf gefüllt, und nur der Randstreifen links und rechts wird
+    durchgerechnet — der Rest ergibt sich aus der Symmetrie.
+    """
+    schluessel = (breite, hoehe, fuellung, rand, staerke, aussen)
+    if schluessel in _FLAECHEN_CACHE:
+        return _FLAECHEN_CACHE[schluessel]
+    import tkinter as tk
+
+    def zerlege(farbe):
+        return [int(farbe.lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)]
+
+    innen_rgb, rand_rgb, aussen_rgb = zerlege(fuellung), zerlege(rand), zerlege(aussen)
+    r = min(RADIUS, hoehe // 2, breite // 2)
+    i = 1
+    band = staerke / 2 + 1.4
+    bild = tk.PhotoImage(width=breite, height=hoehe)
+    bild.put(fuellung, to=(0, 0, breite, hoehe))      # Fläche in einem Zug
+
+    def farbe_fuer(x, y):
+        """Farbe eines Pixels: Fläche, Hintergrund oder geglättete Randzone."""
+        d = _abstand(x + 0.5, y + 0.5, breite, hoehe, r, i)
+        if d < -(band):
+            return None                      # innen: Fläche ist schon gesetzt
+        if d > band:
+            return aussen
+        rand_summe = flaeche_summe = 0.0
+        for sy in (0.1, 0.3, 0.5, 0.7, 0.9):
+            for sx in (0.1, 0.3, 0.5, 0.7, 0.9):
+                dd = _abstand(x + sx, y + sy, breite, hoehe, r, i)
+                if abs(dd) <= staerke / 2:
+                    rand_summe += 1 / 25
+                elif dd < 0:
+                    flaeche_summe += 1 / 25
+        rest = max(0.0, 1.0 - rand_summe - flaeche_summe)
+        rgb = [round(innen_rgb[k] * flaeche_summe + rand_rgb[k] * rand_summe
+                     + aussen_rgb[k] * rest) for k in range(3)]
+        return "#%02x%02x%02x" % tuple(rgb)
+
+    def setze(x, y):
+        farbe = farbe_fuer(x, y)
+        if farbe:
+            bild.put(farbe, (x, y))
+
+    # Randbereich links und rechts je Zeile — dort liegen die Ecken und die senkrechten
+    # Kanten.
+    grenze = min(breite, r + int(band) + 2)
+    for y in range(hoehe):
+        for x in range(grenze):
+            setze(x, y)
+            if x < breite - 1 - x:
+                setze(breite - 1 - x, y)
+    # Die GERADEN Randlinien oben und unten: Die Farbe eines Pixels ist dort für alle x
+    # gleich — deshalb wird sie EINMAL in der Mitte gerechnet und zeilenweise gestempelt.
+    # Wichtig: mit derselben Glättung wie die Ecken (vorher war der gerade Rand hart und
+    # dicker als die Ecken — im Vergleich der Fassungen 37/39 gesehen, 29.11.2026).
+    mitte_x = breite // 2
+    if breite - grenze > grenze:
+        for y in range(hoehe):
+            if y < r or y >= hoehe - r:      # nur die Zeilen mit geradem Rand
+                farbe = farbe_fuer(mitte_x, y)
+                if farbe:
+                    bild.put(farbe, to=(grenze, y, breite - grenze, y + 1))
+    _FLAECHEN_CACHE[schluessel] = bild
+    return bild
+
+
+def _gerahmt(c, breite, hoehe, fuellung, rand, staerke=2):
+    """Setzt das Feld als EIN Bild — die einzige Stelle, die Flächen zeichnet."""
+    aussen = c.cget("bg")
+    c.delete("all")
+    bild = _flaeche_bild(int(breite), int(hoehe), fuellung, rand, staerke, aussen)
+    c.create_image(0, 0, image=bild, anchor="nw")
+
+
+def _heller(farbe, menge):
+    r, g, b = (int(farbe.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % (min(255, r + menge), min(255, g + menge), min(255, b + menge))
+
+
+def KNOPF(master, **angaben):
+    # Klassische Knöpfe nur, wenn ausdrücklich verlangt (Rückfallweg bei Problemen).
+    haupt = bool(angaben.pop("haupt", False))
+    if os.environ.get("JAMMAN_KNOPF") == "klassisch":
+        import tkinter.ttk as ttk
+
+        sauber = {k: v for k, v in angaben.items() if k in KNOPF_ERLAUBT}
+        return ttk.Button(master, **sauber)
+    knopf = RunderKnopf(master, **angaben)
+    knopf.haupt = haupt
+    knopf._zeichne()
+    return knopf
+
+
+def HAKEN(master, **angaben):
+    """Ankreuzfeld in ttk — dunkel auf allen Systemen (28.11.2026).
+
+    `tk.Checkbutton` zeichnet macOS nativ-hell; im dunklen Fenster war das der letzte
+    helle Fleck. ttk kennt `bg`/`activebackground`/`selectcolor` nicht — der Wrapper
+    nimmt sie entgegen und läßt sie weg.
+    """
+    import tkinter.ttk as ttk
+
+    erlaubt = ("text", "textvariable", "variable", "onvalue", "offvalue", "command",
+               "style", "state", "underline", "width")
+    return ttk.Checkbutton(master, **{k: v for k, v in angaben.items() if k in erlaubt})
+
+
+def ZAHL(master, **angaben):
+    """Zahlenfeld in ttk (`ttk.Spinbox` gibt es ab Tk 8.6)."""
+    import tkinter.ttk as ttk
+
+    erlaubt = ("from_", "to", "increment", "textvariable", "variable", "width", "justify",
+               "command", "style", "state", "wrap", "format")
+    sauber = {k: v for k, v in angaben.items() if k in erlaubt}
+    return ttk.Spinbox(master, **sauber)
+
+
+class RundeAuswahl:
+    """Auswahlfeld mit runden Ecken — dieselbe Zeichnung wie die Knöpfe.
+
+    Anlaß (28.11.2026): Julius — „auch die auswahlfelder müssen rund sein, ein einheitliches
+    design". ttk-OptionMenus zeichnen kantig; hier malt die Zeichenfläche das Feld, und ein
+    gewöhnliches Menü öffnet sich beim Klick.
+    """
+
+    def __init__(self, master, variable, *werte, command=None, breite=0, **rest):
+        import tkinter as tk
+
+        self._tk = tk
+        self.variable = variable
+        self.command = command
+        self.werte = list(werte)
+        # Der Aufrufer gibt oft den aktuellen Wert als erstes Element mit (Anfangswert für
+        # ttk). Hier zeigt das Feld ohnehin die Variable — doppelte Einträge fallen weg.
+        if len(self.werte) > 1 and self.werte[0] == variable.get():
+            self.werte = self.werte[1:]
+        self.menue = tk.Menu(master, tearoff=0)
+        for wert in self.werte:
+            self.menue.add_command(label=wert, command=lambda w=wert: self._waehle(w))
+        # Breite aus dem längsten Eintrag messen — sonst ist das Feld 1 px breit und
+        # unsichtbar (28.11.2026 genau so im Fenster gesehen).
+        if breite:
+            self._breite = breite
+        else:
+            try:
+                import tkinter.font as tkfont
+                masse = tkfont.nametofont("TkDefaultFont")
+                self._breite = max(90, max(masse.measure(w) for w in (self.werte or [" "])) + 44)
+            except Exception:
+                self._breite = 120
+        self.leinwand = tk.Canvas(master, highlightthickness=0, bd=0,
+                                  bg=FARBE_HINTERGRUND,
+                                  height=HOEHE_MINDEST, width=self._breite or 1)
+        self.ist_auswahl = True
+        self.leinwand.ist_auswahl = True
+        self.leinwand.auswahl_objekt = self
+        self._ueber = False
+        self.leinwand.bind("<Button-1>", self._oeffnen)
+        self.leinwand.bind("<Enter>", lambda e: self._zeichne(ueber=True))
+        self.leinwand.bind("<Leave>", lambda e: self._zeichne(ueber=False))
+        self._plan = None
+        self.leinwand.bind("<Configure>", lambda e: self._plane_zeichnen())
+        try:
+            self.leinwand.configure(takefocus=1)
+        except Exception:
+            pass
+        self.variable.trace_add("write", lambda *a: self._zeichne())
+        self._zeichne()
+
+    def _plane_zeichnen(self):
+        if self._plan is not None:
+            try:
+                self.leinwand.after_cancel(self._plan)
+            except Exception:
+                pass
+        self._plan = self.leinwand.after(60, self._zeichne)
+
+    def _oeffnen(self, ereignis=None):
+        try:
+            x = self.leinwand.winfo_rootx()
+            y = self.leinwand.winfo_rooty() + self.leinwand.winfo_height()
+            self.menue.tk_popup(x, y)
+        finally:
+            try:
+                self.menue.grab_release()
+            except Exception:
+                pass
+
+    def _waehle(self, wert):
+        self.variable.set(wert)
+        self._zeichne()
+        if callable(self.command):
+            self.command(wert)
+
+    def _zeichne(self, ueber=False):
+        c = self.leinwand
+        c.delete("all")
+        breite = c.winfo_width() or self._breite or 120
+        hoehe = c.winfo_height() or HOEHE_MINDEST
+        try:
+            import tkinter.font as tkfont
+            tw = tkfont.nametofont("TkDefaultFont").measure(self.variable.get() or " ")
+            if breite < tw + 36:
+                self.leinwand.configure(width=tw + 36)
+                return
+        except Exception:
+            pass
+        flaeche = _heller(FARBE_LISTE, 10) if ueber else FARBE_LISTE
+        rand, staerke = _randfarbe("neben")
+        _gerahmt(c, breite, hoehe, flaeche, rand, staerke)
+        c.create_text(10, hoehe / 2, text=self.variable.get(), fill=FARBE_SCHRIFT, anchor="w")
+        c.create_polygon(breite - 14, hoehe / 2 - 2, breite - 6, hoehe / 2 - 2,
+                         breite - 10, hoehe / 2 + 3, fill=FARBE_LEISE, outline=FARBE_LEISE)
+
+    # Schnittstelle wie ttk.OptionMenu
+    def pack(self, *a, **k):
+        self.leinwand.pack(*a, **k)
+        return self
+
+    def grid(self, *a, **k):
+        self.leinwand.grid(*a, **k)
+        return self
+
+    def place(self, *a, **k):
+        self.leinwand.place(*a, **k)
+        return self
+
+    def winfo_class(self):
+        return "RundeAuswahl"
+
+    def __getattr__(self, name):
+        return getattr(self.leinwand, name)
+
+
+def AUSWAHL(master, variable, *werte, **angaben):
+    """Auswahlmenü in ttk — gleiches Aussehen wie Knöpfe und Felder (Stufe B).
+
+    `tk.OptionMenu` zeichnet auf dem Mac nativ-hell; im dunklen Fenster war es der letzte
+    helle Fleck. ttk.OptionMenu kennt `bg`/`fg`/`relief` nicht — der Wrapper nimmt sie
+    entgegen und läßt sie weg.
+    """
+    if os.environ.get("JAMMAN_KNOPF") == "klassisch":
+        import tkinter.ttk as ttk
+
+        erlaubt = ("command", "direction", "style", "default", "width", "textvariable")
+        sauber = {k: v for k, v in angaben.items() if k in erlaubt}
+        return ttk.OptionMenu(master, variable, *(werte or ("",)), **sauber)
+    return RundeAuswahl(master, variable, *werte, **angaben)
+
+
+class RundesFeld:
+    """Eingabefeld mit runden Ecken; innen sitzt ein gewöhnliches Eingabefeld.
+
+    Anlaß (28.11.2026): Julius — „ein einheitliches design". Die Zeichenfläche malt den
+    gerundeten Rahmen und den Hintergrund, das Eingabefeld darin bleibt ein echtes
+    Tk-Eingabefeld (Tippen, Markieren, Einfügen funktionieren unverändert).
+    """
+
+    def __init__(self, master, textvariable=None, width=8, **rest):
+        import tkinter as tk
+
+        self._tk = tk
+        # Mindestens 64 px und so breit, daß die Ziffern Platz haben. `width` zählt wie bei
+        # tk.Entry in Zeichen — daraus werden Pixel, plus Rand (29.11.2026: „Platz" war ein
+        # winziges Kästchen).
+        zeichen = int(width) if isinstance(width, (int, str)) else 8
+        self._breite = max(64, zeichen * 9 + 24)
+        self._hoehe = HOEHE_MINDEST
+        self.leinwand = tk.Canvas(master, highlightthickness=0, bd=0,
+                                  bg=FARBE_HINTERGRUND,
+                                  height=self._hoehe, width=self._breite)
+        self.eingabe = tk.Entry(self.leinwand, bd=0, highlightthickness=0,
+                                bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
+                                insertbackground=FARBE_SCHRIFT,
+                                justify=rest.get("justify", "left"),
+                                textvariable=textvariable)
+        self.ist_feld = True
+        self.leinwand.ist_feld = True
+        self.leinwand.feld_objekt = self
+        self._plan = None
+        self.leinwand.bind("<Configure>", lambda e: self._plane_zeichnen())
+        self._zeichne()
+
+    def _plane_zeichnen(self):
+        """Zeichnen kurz aufschieben — sonst friert das Fenster beim Ziehen ein."""
+        if self._plan is not None:
+            try:
+                self.leinwand.after_cancel(self._plan)
+            except Exception:
+                pass
+        self._plan = self.leinwand.after(60, self._zeichne)
+
+    def _zeichne(self):
+        self._plan = None
+        try:
+            if not self.leinwand.winfo_exists():
+                return
+        except Exception:
+            return
+        c = self.leinwand
+        c.delete("all")
+        breite = c.winfo_width() or self._breite
+        hoehe = c.winfo_height() or self._hoehe
+        rand, staerke = _randfarbe("neben")
+        _gerahmt(c, breite, hoehe, FARBE_LISTE, rand, staerke)
+        c.create_window(7, hoehe // 2, window=self.eingabe, anchor="w",
+                        width=max(24, breite - 14), height=max(16, hoehe - 10))
+
+    def pack(self, *a, **k):
+        self.leinwand.pack(*a, **k)
+        return self
+
+    def grid(self, *a, **k):
+        self.leinwand.grid(*a, **k)
+        return self
+
+    def place(self, *a, **k):
+        self.leinwand.place(*a, **k)
+        return self
+
+    def winfo_class(self):
+        return "RundesFeld"
+
+    def __getattr__(self, name):
+        return getattr(self.eingabe, name)
+
+
+def FELD(master, **angaben):
+    if os.environ.get("JAMMAN_KNOPF") == "klassisch":
+        import tkinter.ttk as ttk
+        sauber = {k: v for k, v in angaben.items() if k in FELD_ERLAUBT}
+        return ttk.Entry(master, **sauber)
+    return RundesFeld(master, **angaben)
+
+
+def _felder_unbenutzt(master, **angaben):
+    import tkinter.ttk as ttk
+
+    sauber = {k: v for k, v in angaben.items() if k in FELD_ERLAUBT}
+    return ttk.Entry(master, **sauber)
+
+
+def stil_setzen(fenster):
+    """Dunkles, flaches Thema für ttk — einmal je Hauptfenster."""
+    import tkinter.ttk as ttk
+    import tkinter.font as tkfont
+
+    stil = ttk.Style(fenster)
+    try:
+        stil.theme_use("clam")
+    except Exception:
+        pass
+    schrift = tkfont.nametofont("TkDefaultFont")
+    stil.configure("TButton", background=FARBE_KNOPF, foreground=FARBE_SCHRIFT,
+                   bordercolor=FARBE_RAHMEN, focuscolor=FARBE_AUSWAHL,
+                   padding=(10, 5), font=schrift)
+    stil.map("TButton",
+             background=[("pressed", FARBE_AUSWAHL), ("active", FARBE_KARTE),
+                         ("disabled", FARBE_KARTE)],
+             foreground=[("disabled", FARBE_LEISE)])
+    stil.configure("TEntry", fieldbackground=FARBE_LISTE, foreground=FARBE_SCHRIFT,
+                   bordercolor=FARBE_RAHMEN, insertcolor=FARBE_SCHRIFT, padding=3)
+    # „vorgemerkt": gelbe Fläche statt farbigem Rahmen — ttk kennt highlightbackground
+    # nicht (Stufe B, 28.11.2026).
+    stil.configure("Vormerken.TButton", background="#e8b04b", foreground="#1e1e1e",
+                   font=schrift)
+    stil.map("Vormerken.TButton", background=[("active", "#f0c060"), ("pressed", "#d0a040")])
+    # Auswahlmenüs sind ttk.Menubutton (Stil „TMenubutton") — ohne eigenen Stil bleiben
+    # sie hell und würden aus dem dunklen Fenster herausfallen (28.11.2026 gesehen).
+    stil.configure("TMenubutton", background=FARBE_KNOPF, foreground=FARBE_SCHRIFT,
+                   bordercolor=FARBE_RAHMEN, arrowcolor=FARBE_SCHRIFT, padding=(8, 4),
+                   font=schrift)
+    stil.map("TMenubutton", background=[("active", FARBE_KARTE)])
+    # Ankreuzfeld: dunkle Fläche, helles Häkchen. „selected" bekommt die Akzentfarbe.
+    try:
+        stil.configure("TCheckbutton", background=FARBE_HINTERGRUND, foreground=FARBE_SCHRIFT,
+                       indicatorcolor=FARBE_LISTE, indicatorforeground=FARBE_TON,
+                       font=schrift)
+        stil.map("TCheckbutton",
+                 background=[("active", FARBE_HINTERGRUND)],
+                 foreground=[("disabled", "#909090")],
+                 indicatorcolor=[("selected", FARBE_AUSWAHL), ("active", FARBE_KARTE)])
+    except Exception:
+        pass
+    try:
+        stil.configure("TSpinbox", fieldbackground=FARBE_LISTE, foreground=FARBE_SCHRIFT,
+                       background=FARBE_KNOPF, bordercolor=FARBE_RAHMEN,
+                       arrowcolor=FARBE_SCHRIFT, padding=3)
+    except Exception:
+        pass
+    stil.configure("TLabel", background=FARBE_HINTERGRUND, foreground=FARBE_SCHRIFT)
+    stil.configure("TCombobox", fieldbackground="#161616", foreground="#f2f2f2",
+                   background="#3c3c3c", padding=3)
+
+
+# --- Fünf Farbsätze für verschiedene Tageszeiten (28.11.2026) --------------------
+# Alle Werte sind gerechnet und geprüft: Text auf Fläche mindestens 4,5:1, Rahmen
+# mindestens 3,0:1 (WCAG 2.2). Die Tag-Fassung ist hell (dunkle Schrift), weil sich das
+# bei Tageslicht besser liest; Abend und Nacht sind dunkel und warm (weniger Blau),
+# nachts mit ABSICHTlich niedrigerem Kontrast (10,5:1), damit nichts blendet.
+FARBSAETZE = {
+    "tag": {
+        "name": "Tag",
+        "hintergrund": "#f6f3ec", "karte": "#ffffff", "knopf": "#e8e3d8",
+        "liste": "#fffdf8", "rahmen": "#8f8677", "schrift": "#1b1916",
+        "leise": "#554e44", "auswahl": "#1f5fa8", "ton": "#1f7a44",
+    },
+    "abend": {
+        "name": "Abend",
+        "hintergrund": "#1c1b19", "karte": "#252320", "knopf": "#3a3733",
+        "liste": "#151412", "rahmen": "#7a7268", "schrift": "#e9e2d6",
+        "leise": "#b0a79c", "auswahl": "#c8873a", "ton": "#8fc98a",
+    },
+    "nacht": {
+        "name": "Nacht",
+        "hintergrund": "#121110", "karte": "#1a1816", "knopf": "#2b2825",
+        "liste": "#0c0b0a", "rahmen": "#6b635a", "schrift": "#c9c0b4",
+        "leise": "#a89f94", "auswahl": "#a8783c", "ton": "#7fbf85",
+    },
+    "kunstlicht-neutral": {
+        "name": "Kunstlicht neutral",
+        "hintergrund": "#20242a", "karte": "#282d34", "knopf": "#39404a",
+        "liste": "#171a1f", "rahmen": "#727a86", "schrift": "#e8ebef",
+        "leise": "#a6afba", "auswahl": "#4a86c8", "ton": "#6fc79a",
+    },
+    "kunstlicht-warm": {
+        "name": "Kunstlicht warm",
+        "hintergrund": "#262320", "karte": "#2e2a26", "knopf": "#413a32",
+        "liste": "#1b1916", "rahmen": "#7d7264", "schrift": "#efe8dc",
+        "leise": "#b8ac9c", "auswahl": "#c8873a", "ton": "#8fc98a",
+    },
+}
+
+# Welche Farbe gilt, wenn nichts gewählt ist: nach der Uhrzeit. Kunstlicht bleibt
+# AUSGESCHLOSSEN (Julius, 28.11.2026) — es hängt von der Lampe ab, nicht von der Uhr.
+def farbsatz_nach_uhrzeit(jetzt=None):
+    stunde = (jetzt or datetime.now()).hour
+    if 7 <= stunde < 18:
+        return "tag"
+    if 18 <= stunde < 22:
+        return "abend"
+    return "nacht"
+
+
+def _lesbare_schrift(farbe, kandidaten):
+    """Die Farbe aus `kandidaten`, die auf `farbe` den höchsten Kontrast hat."""
+    def leucht(h):
+        h = h.lstrip("#")
+        w = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        lin = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in w]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+    beste, bester = kandidaten[0], -1.0
+    for kandidat in kandidaten:
+        a, b = leucht(kandidat), leucht(farbe)
+        wert = (max(a, b) + 0.05) / (min(a, b) + 0.05)
+        if wert > bester:
+            beste, bester = kandidat, wert
+    return beste
+
+
+# Merkzettel: für markierte Listenzeilen. Anlaß 29.11.2026 — die Schrift auf der
+# Auswahlfarbe lag bei 2,2 bis 3,2 : 1 (Vorgabe 4,5 : 1).
+for _satz in FARBSAETZE.values():
+    _satz["auswahl_schrift"] = _lesbare_schrift(
+        _satz["auswahl"], ["#0d0d0d", "#ffffff", _satz["schrift"]])
+
+
+def farbsatz_setzen(schluessel):
+    """Setzt die Farbvariablen des Moduls — vor dem Bau der Fenster aufrufen."""
+    satz = FARBSAETZE.get(schluessel) or FARBSAETZE["abend"]
+    global FARBE_HINTERGRUND, FARBE_KARTE, FARBE_KNOPF, FARBE_LISTE, FARBE_RAHMEN
+    global FARBE_SCHRIFT, FARBE_LEISE, FARBE_AUSWAHL, FARBE_TON, FARBSATZ
+    global FARBE_AUSWAHL_SCHRIFT
+    FARBSATZ = schluessel
+    FARBE_HINTERGRUND = satz["hintergrund"]
+    FARBE_KARTE = satz["karte"]
+    FARBE_KNOPF = satz["knopf"]
+    FARBE_LISTE = satz["liste"]
+    FARBE_RAHMEN = satz["rahmen"]
+    FARBE_SCHRIFT = satz["schrift"]
+    FARBE_LEISE = satz["leise"]
+    global _VORIGE_FARBEN
+    _VORIGE_FARBEN = {"schrift": FARBE_SCHRIFT, "leise": FARBE_LEISE}
+    FARBE_AUSWAHL = satz["auswahl"]
+    FARBE_AUSWAHL_SCHRIFT = satz.get("auswahl_schrift", "#0d0d0d")
+    FARBE_TON = satz["ton"]
+
+
+def sprache_umschalten(code):
+    """Sprache wechseln und merken (prüfbar, ohne Fenster)."""
+    einstellung_schreiben("sprache", code)
+    sprache_setzen(code)
+
+
+def darstellung_umschalten(schluessel):
+    """Farbsatz wechseln und merken. „automatisch" heißt: nach der Uhrzeit."""
+    einstellung_schreiben("darstellung", schluessel)
+    if schluessel == "automatisch":
+        farbsatz_setzen(farbsatz_nach_uhrzeit())
+    else:
+        farbsatz_setzen(schluessel)
+
+
+def farbsatz_anwenden(fenster):
+    """Setzt den geltenden Farbsatz auf ein BESTEHENDES Fenster.
+
+    Anlaß 29.11.2026: Julius meldete „hängt beim umschalten auf nacht". Der Wechsel baute
+    bisher das ganze Fenster neu (zerstören + neues Tk-Hauptfenster) — das ist Reentranz
+    mitten in der Ereignisbehandlung und kann hängen. Jetzt werden die Farben im laufenden
+    Fenster gesetzt: Stile neu, eigene Felder neu gezeichnet, tk-Widgets umgefärbt.
+    Dauer: rund 30 ms statt eines Neuaufbaus.
+    """
+    alt_leise = _VORIGE_FARBEN.get("leise")
+    try:
+        stil_setzen(fenster)
+    except Exception:
+        pass
+
+    def umfaerben(widget):
+        for kind in widget.winfo_children():
+            try:
+                klasse = kind.winfo_class()
+                if getattr(kind, "ist_knopf", False) or getattr(kind, "ist_auswahl", False) \
+                        or getattr(kind, "ist_feld", False):
+                    objekt = (getattr(kind, "knopf_objekt", None)
+                              or getattr(kind, "auswahl_objekt", None)
+                              or getattr(kind, "feld_objekt", None))
+                    if objekt is not None:
+                        # Die Zeichenfläche selbst muß mit! Sonst bleibt die ALTE Fläche
+                        # stehen, und die geglätteten Ecken werden gegen die falsche Farbe
+                        # verblendet (Gesamttest 29.11.2026: 41 Flächen falsch).
+                        kind.configure(bg=FARBE_HINTERGRUND)
+                        if hasattr(objekt, "flaeche"):
+                            objekt.flaeche = FARBE_KNOPF
+                            objekt.rand = FARBE_RAHMEN
+                            objekt.schrift = FARBE_SCHRIFT
+                        objekt._zeichne()
+                elif klasse in ("Frame", "Labelframe", "Toplevel"):
+                    kind.configure(bg=FARBE_HINTERGRUND)
+                elif klasse == "Label":
+                    farbe = str(kind.cget("fg"))
+                    kind.configure(bg=FARBE_HINTERGRUND,
+                                   fg=FARBE_LEISE if farbe in (alt_leise, FARBE_LEISE)
+                                   else FARBE_SCHRIFT)
+                elif klasse == "Listbox":
+                    kind.configure(bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
+                                   selectbackground=FARBE_AUSWAHL,
+                                   selectforeground=FARBE_AUSWAHL_SCHRIFT)
+                elif klasse == "Canvas":
+                    kind.configure(bg=FARBE_HINTERGRUND)
+                elif klasse == "Text":
+                    kind.configure(bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
+                                   insertbackground=FARBE_SCHRIFT)
+            except Exception:
+                pass
+            umfaerben(kind)
+
+    umfaerben(fenster)
+    try:
+        fenster.configure(bg=FARBE_HINTERGRUND)
+        fenster.update_idletasks()
+    except Exception:
+        pass
+
+
+def farbsatz_anfang():
+    """Beim Start: Einstellung lesen, bei „automatisch" nach der Uhrzeit wählen."""
+    gewaehlt = einstellung_lesen("darstellung", "automatisch")
+    if gewaehlt in ("", "automatisch"):
+        gewaehlt = farbsatz_nach_uhrzeit()
+    farbsatz_setzen(gewaehlt)
+
+
+FARBSATZ = "abend"
+FARBE_AUSWAHL_SCHRIFT = "#0d0d0d"
+_VORIGE_FARBEN = {"schrift": "#f2f2f2", "leise": "#a0a0a0"}
+FARBE_KARTE = "#262626"
+FARBE_KNOPF = "#3c3c3c"
+FARBE_RAHMEN = "#6e6e6e"
 FARBE_HINTERGRUND = "#1e1e1e"
 FARBE_SCHRIFT = "#f2f2f2"
 FARBE_LEISE = "#a0a0a0"
@@ -9473,11 +10354,11 @@ def bericht_fenster(haupfenster, text):
 
     status = tk.Label(leiste, text="", bg=FARBE_HINTERGRUND, fg=FARBE_LEISE)
     status.pack(side="left")
-    tk.Button(leiste, text=T("Schließen"), command=f.destroy).pack(side="right")
-    tk.Button(leiste, text=T("Kopieren"), command=kopieren).pack(side="right", padx=(0, 8))
-    tk.Button(leiste, text=T("Per E-Mail senden"),
+    KNOPF(leiste, text=T("Schließen"), command=f.destroy).pack(side="right")
+    KNOPF(leiste, text=T("Kopieren"), command=kopieren).pack(side="right", padx=(0, 8))
+    KNOPF(leiste, text=T("Per E-Mail senden"),
               command=per_mail).pack(side="right", padx=(0, 8))
-    tk.Button(leiste, text=T("Als Issue vorbereiten"),
+    KNOPF(leiste, text=T("Als Issue vorbereiten"),
               command=als_issue).pack(side="right", padx=(0, 8))
     tk.Label(f, text=T("Nichts wird gesendet, solange du nicht selbst auf "
                        "GitHub auf Absenden drückst."),
@@ -9840,8 +10721,11 @@ def funktionstest(sprachen=None, still=False):
 
                 def sammeln(w, ziel):
                     for kind in w.winfo_children():
-                        if kind.winfo_class() in ("Button", "Checkbutton",
-                                                  "Radiobutton"):
+                        if getattr(kind, "ist_knopf", False):
+                            ziel.append(getattr(kind, "knopf_objekt", kind))
+                        elif kind.winfo_class() in ("Button", "TButton", "RunderKnopf",
+                                                    "TCheckbutton", "Checkbutton",
+                                                    "Radiobutton"):
                             ziel.append(kind)
                         sammeln(kind, ziel)
 
@@ -9882,7 +10766,7 @@ def funktionstest(sprachen=None, still=False):
                         enge = []
                         def breiten_sammeln(w):
                             art = w.winfo_class()
-                            if art in ("Button", "Checkbutton", "Radiobutton",
+                            if art in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton", "Radiobutton",
                                        "Label", "Menubutton"):
                                 try:
                                     if not w.winfo_ismapped():
@@ -9907,7 +10791,7 @@ def funktionstest(sprachen=None, still=False):
                             art = w.winfo_class()
                             if art in ("Toplevel", "Tk"):
                                 im_dialog = True
-                            if art in ("Button", "Checkbutton", "Radiobutton",
+                            if art in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton", "Radiobutton",
                                        "Menubutton"):
                                 try:
                                     text = str(w.cget("text")).strip()
@@ -9929,7 +10813,7 @@ def funktionstest(sprachen=None, still=False):
                                 time.sleep(0.05)
                             zweiter = []
                             def nochmal(w):
-                                if w.winfo_class() in ("Button", "Checkbutton",
+                                if w.winfo_class() in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton",
                                                        "Radiobutton", "Label",
                                                        "Menubutton"):
                                     try:
@@ -9964,7 +10848,7 @@ def funktionstest(sprachen=None, still=False):
                             if art == "Listbox":
                                 for eintrag in w.get(0, "end"):
                                     reste.extend(deutsche_reste(str(eintrag)))
-                            elif art in ("Label", "Button", "Checkbutton",
+                            elif art in ("Label", "TLabel", "Button", "TButton", "TCheckbutton", "Checkbutton",
                                          "Radiobutton", "Menubutton"):
                                 reste.extend(deutsche_reste(str(w.cget("text"))))
                         except Exception:
@@ -10040,11 +10924,16 @@ def funktionstest(sprachen=None, still=False):
                 except Exception:
                     pass
             if not fenster_merker.get("w"):
-                # Tk 8.5 (z. B. Apples /usr/bin/python3): Das Werkzeug zeigt
-                # dann das Textmenü statt eines Fensters — es gibt nichts zu
-                # drücken. Das ist kein Fehler, sondern die Umgebung.
-                print(T("  [Hinweis] Kein Fenster geprüft (%s): dieses Python "
-                        "hat Tk 8.5 — es lief das Textmenü.") % sprache)
+                # Unterscheiden: Hat gui() eine Ausnahme geworfen, ist das ein BEFUND —
+                # nicht die Umgebung. Vorher wurde jeder Fehler als „Tk 8.5" gemeldet und
+                # damit verschwiegen (29.11.2026: ein TclError verschwand so).
+                if fehler_liste:
+                    befunde.extend(fehler_liste)
+                    print(T("  [FEHL] Fenster (%s): %s")
+                          % (sprache, "; ".join(sorted(set(fehler_liste))[:3])))
+                else:
+                    print(T("  [Hinweis] Kein Fenster geprüft (%s): dieses Python "
+                            "hat Tk 8.5 — es lief das Textmenü.") % sprache)
             elif fehler_liste:
                 befunde.extend(fehler_liste)
                 print(T("  [FEHL] Fenster (%s): %s")
@@ -11613,7 +12502,9 @@ def teilen_fenster(datei, haupfenster, teile=2, schwelle=35.0, min_pause=0.25,
              fg=FARBE_LEISE, font=schrift(9)).pack(pady=(0, 6))
 
     breite, hoehe = 900, 150
-    leinwand = tk.Canvas(f, width=breite, height=hoehe, bg="#101820",
+    # Farbe aus dem Farbsatz, nicht fest: im Tag-Bild blieb der Streifen sonst schwarz
+    # (28.11.2026 so gesehen).
+    leinwand = tk.Canvas(f, width=breite, height=hoehe, bg=FARBE_LISTE,
                          highlightthickness=0)
     leinwand.pack(padx=16)
 
@@ -11714,8 +12605,8 @@ def teilen_fenster(datei, haupfenster, teile=2, schwelle=35.0, min_pause=0.25,
     tk.Label(mitte_rahmen, text=T("Marken"), bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left")
     marken_var = tk.StringVar()
-    marken_feld = tk.Entry(mitte_rahmen, textvariable=marken_var, width=30,
-                           bg="#ffffff", fg="#000000", insertbackground="#000000",
+    marken_feld = FELD(mitte_rahmen, textvariable=marken_var, width=30,
+                           bg=FARBE_LISTE, fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
                            relief="solid", borderwidth=1)
     marken_feld.pack(side="left", padx=(6, 10))
 
@@ -11764,15 +12655,17 @@ def teilen_fenster(datei, haupfenster, teile=2, schwelle=35.0, min_pause=0.25,
             status_var.set(T("Keine Pause gefunden."))
         zeichne()
 
-    tk.Button(mitte_rahmen, text=T("Alle Marken löschen"), command=alle_weg,
+    # Reihenfolge nach der Knopf-Prüfung (29.11.2026): erst die harmlose Aktion, dann die
+    # zerstörende — „Alle Marken löschen" steht zuletzt.
+    KNOPF(mitte_rahmen, text=T("Alle Pausen als Marken"), command=pausen_suchen,
               relief="solid", borderwidth=1).pack(side="left", padx=(0, 6))
-    tk.Button(mitte_rahmen, text=T("Alle Pausen als Marken"), command=pausen_suchen,
+    KNOPF(mitte_rahmen, text=T("Alle Marken löschen"), command=alle_weg,
               relief="solid", borderwidth=1).pack(side="left")
 
     unten = tk.Frame(f, bg=FARBE_HINTERGRUND)
     unten.pack(fill="x", padx=16, pady=(8, 0))
     pausen_var = tk.BooleanVar(value=bool(an_pausen))
-    pausen_haken = tk.Checkbutton(unten, text=T("an Pausen schneiden"),
+    pausen_haken = HAKEN(unten, text=T("an Pausen schneiden"),
                                   variable=pausen_var,
                                   bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
                                   activebackground=FARBE_HINTERGRUND,
@@ -11783,28 +12676,28 @@ def teilen_fenster(datei, haupfenster, teile=2, schwelle=35.0, min_pause=0.25,
     tk.Label(unten, text=T("Teile"), bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left")
     teile_var = tk.StringVar(value=str(teile))
-    teile_eingabe = tk.Entry(unten, textvariable=teile_var, width=4, justify="center",
-                             bg="#ffffff", fg="#000000", insertbackground="#000000",
+    teile_eingabe = FELD(unten, textvariable=teile_var, width=4, justify="center",
+                             bg=FARBE_LISTE, fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
                              relief="solid", borderwidth=1)
     teile_eingabe.pack(side="left", padx=(4, 10))
     teile_eingabe.bind("<KeyRelease>", lambda e: vorschau())
     tk.Label(unten, text=T("Schwelle %"), bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left")
     schwelle_var = tk.StringVar(value=("%g" % schwelle))
-    tk.Entry(unten, textvariable=schwelle_var, width=4, justify="center",
-             bg="#ffffff", fg="#000000", insertbackground="#000000",
+    FELD(unten, textvariable=schwelle_var, width=4, justify="center",
+             bg=FARBE_LISTE, fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
              relief="solid", borderwidth=1).pack(side="left", padx=(4, 10))
     tk.Label(unten, text=T("Pause s"), bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left")
     pause_var = tk.StringVar(value=("%g" % min_pause))
-    tk.Entry(unten, textvariable=pause_var, width=5, justify="center",
-             bg="#ffffff", fg="#000000", insertbackground="#000000",
+    FELD(unten, textvariable=pause_var, width=5, justify="center",
+             bg=FARBE_LISTE, fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
              relief="solid", borderwidth=1).pack(side="left", padx=(4, 10))
     tk.Label(unten, text=T("Fade ms"), bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left")
     fade_var = tk.StringVar(value=("%g" % fade_naht))
-    tk.Entry(unten, textvariable=fade_var, width=4, justify="center",
-             bg="#ffffff", fg="#000000", insertbackground="#000000",
+    FELD(unten, textvariable=fade_var, width=4, justify="center",
+             bg=FARBE_LISTE, fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
              relief="solid", borderwidth=1).pack(side="left")
 
     vorschau_var = tk.StringVar(value="")
@@ -11847,9 +12740,9 @@ def teilen_fenster(datei, haupfenster, teile=2, schwelle=35.0, min_pause=0.25,
 
     knoepfe = tk.Frame(f, bg=FARBE_HINTERGRUND)
     knoepfe.pack(pady=(10, 12))
-    tk.Button(knoepfe, text=T("Abbrechen"), command=f.destroy, relief="solid",
+    KNOPF(knoepfe, text=T("Abbrechen"), command=f.destroy, relief="solid",
               borderwidth=1, width=14).pack(side="left", padx=(0, 8))
-    tk.Button(knoepfe, text=T("Teilen"), command=fertig, relief="solid",
+    KNOPF(knoepfe, text=T("Teilen"), command=fertig, relief="solid",
               borderwidth=1, width=14).pack(side="left")
 
     zeichne()
@@ -12172,7 +13065,7 @@ def fenster_setlists(zuege, haupfenster):
     rahmen = tk.Frame(f, bg=FARBE_HINTERGRUND)
     rahmen.pack(fill="both", expand=True, padx=16)
     anzeige = tk.Listbox(rahmen, bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
-                         selectbackground=FARBE_AUSWAHL, selectmode="extended",
+                         selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT, selectmode="extended",
                          exportselection=False, font=schrift(10))
     anzeige.pack(side="left", fill="both", expand=True)
     roll = tk.Scrollbar(rahmen, command=anzeige.yview)
@@ -12220,10 +13113,10 @@ def fenster_setlists(zuege, haupfenster):
 
     knopfreihe = tk.Frame(f, bg=FARBE_HINTERGRUND)
     knopfreihe.pack(fill="x", padx=16, pady=(10, 12))
-    tk.Button(knopfreihe, text=T("Anpassen"), command=anpassen).pack(side="right")
-    tk.Button(knopfreihe, text=T("Abbrechen"),
+    KNOPF(knopfreihe, text=T("Anpassen"), command=anpassen).pack(side="right")
+    KNOPF(knopfreihe, text=T("Abbrechen"),
               command=f.destroy).pack(side="right", padx=(0, 8))
-    tk.Button(knopfreihe, text=T("Anderer Ordner …"),
+    KNOPF(knopfreihe, text=T("Anderer Ordner …"),
               command=anderer_ordner).pack(side="left")
     anzeige.bind("<Return>", lambda e: anpassen())
     f.bind("<Escape>", lambda e: f.destroy())
@@ -12334,7 +13227,7 @@ def fenster_pegelprotokolle(ordner, haupfenster):
     rahmen = tk.Frame(f, bg=FARBE_HINTERGRUND)
     rahmen.pack(fill="both", expand=True, padx=16)
     anzeige = tk.Listbox(rahmen, bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
-                         selectbackground=FARBE_AUSWAHL, exportselection=False,
+                         selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT, exportselection=False,
                          font=schrift(10))
     anzeige.pack(side="left", fill="both", expand=True)
     roll = tk.Scrollbar(rahmen, command=anzeige.yview)
@@ -12387,8 +13280,8 @@ def fenster_pegelprotokolle(ordner, haupfenster):
 
     knopfreihe = tk.Frame(f, bg=FARBE_HINTERGRUND)
     knopfreihe.pack(fill="x", padx=16, pady=(8, 12))
-    tk.Button(knopfreihe, text=T("Zurücknehmen"), command=uebernehmen).pack(side="right")
-    tk.Button(knopfreihe, text=T("Abbrechen"),
+    KNOPF(knopfreihe, text=T("Zurücknehmen"), command=uebernehmen).pack(side="right")
+    KNOPF(knopfreihe, text=T("Abbrechen"),
               command=f.destroy).pack(side="right", padx=(0, 8))
     anzeige.bind("<Double-Button-1>", uebernehmen)
     anzeige.bind("<Return>", uebernehmen)
@@ -12455,7 +13348,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
                 "und LIESMICH.txt.") % (anzahl, ohne) + "\n\n"
             + T("Die Karte wurde nur gelesen. Die Dateien brauchen dieses "
                 "Werkzeug nicht: ein WAV ist ein WAV, und die Liste ist Text."))
-    tk.Button(f, text=T("Alles herausgeben …"),
+    KNOPF(f, text=T("Alles herausgeben …"),
               command=herausgeben_jetzt).pack(pady=(6, 2))
 
     tk.Label(f, text=T("Sicherungen im Zielordner"), bg=FARBE_HINTERGRUND,
@@ -12472,7 +13365,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
         f.destroy()
         fenster_aufraeumen(neu, haupfenster, sichern)
 
-    tk.Button(f, text=T("Anderer Ordner …"), command=anderer_ordner).pack(pady=(0, 8))
+    KNOPF(f, text=T("Anderer Ordner …"), command=anderer_ordner).pack(pady=(0, 8))
 
     if sichern is not None:
         def neu_sichern():
@@ -12481,7 +13374,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
             finally:
                 f.destroy()
                 fenster_aufraeumen(ziel, haupfenster, sichern)
-        tk.Button(f, text=T("Neue Sicherung anlegen (alles sichern)"),
+        KNOPF(f, text=T("Neue Sicherung anlegen (alles sichern)"),
                   command=neu_sichern).pack(pady=(0, 8))
     tk.Label(f, text=ziel, bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
              font=schrift(9), wraplength=660).pack(pady=(0, 8))
@@ -12490,7 +13383,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
     rahmen.pack(fill="both", expand=True, padx=16)
 
     anzeige = tk.Listbox(rahmen, bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
-                         selectbackground=FARBE_AUSWAHL, selectmode="extended",
+                         selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT, selectmode="extended",
                          exportselection=False, font=schrift(10))
     anzeige.pack(side="left", fill="both", expand=True)
     roll = tk.Scrollbar(rahmen, command=anzeige.yview)
@@ -12540,7 +13433,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
     tk.Label(zeile, text=T("Neueste behalten:"), bg=FARBE_HINTERGRUND,
              fg=FARBE_SCHRIFT).pack(side="left")
     behalten_var = tk.StringVar(value="3")
-    behalten_feld = tk.Spinbox(zeile, from_=1, to=max(1, len(laeufe)),
+    behalten_feld = ZAHL(zeile, from_=1, to=max(1, len(laeufe)),
                                width=4, justify="center", textvariable=behalten_var,
                                bg="#ffffff", fg="#000000", relief="solid",
                                borderwidth=1, font=schrift(11))
@@ -12554,7 +13447,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
         markieren_neueste(max(0, n))
         zaehlen()
 
-    tk.Button(zeile, text=T("ältere markieren"),
+    KNOPF(zeile, text=T("ältere markieren"),
               command=aeltere_markieren).pack(side="left")
 
     # Vorgabe für „was bleibt": die neuesten drei und alles aus den letzten
@@ -12574,7 +13467,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
             anzeige.selection_set(i)
         zaehlen()
 
-    tk.Button(zeile, text=T("Vorgabe: neueste 3 und letzte 7 Tage behalten"),
+    KNOPF(zeile, text=T("Vorgabe: neueste 3 und letzte 7 Tage behalten"),
               command=vorgabe).pack(side="left", padx=(12, 2))
     anzeige.bind("<<ListboxSelect>>", zaehlen)
     tk.Label(f, textvariable=marke_var, bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
@@ -12649,11 +13542,11 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
         fenster_aufraeumen(ziel, haupfenster)
 
     if any(einzigartig.get(name) for _, name, _, _ in laeufe):
-        tk.Button(f, text=T("Nur die unersetzlichen Patches retten"),
+        KNOPF(f, text=T("Nur die unersetzlichen Patches retten"),
                   command=retten).pack(pady=(10, 2))
 
-    tk.Button(f, text=T("Markierte löschen"), command=loeschen).pack(pady=(10, 4))
-    tk.Button(f, text=T("Schließen"), command=f.destroy).pack(pady=(0, 12))
+    KNOPF(f, text=T("Markierte löschen"), command=loeschen).pack(pady=(10, 4))
+    KNOPF(f, text=T("Schließen"), command=f.destroy).pack(pady=(0, 12))
 
 
 def datei_auswahl(haupfenster, titel, muster, start=None, nur_ordner=False,
@@ -12703,7 +13596,7 @@ def datei_auswahl(haupfenster, titel, muster, start=None, nur_ordner=False,
     pfad_zeile = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
     pfad_zeile.pack(fill="x", padx=12, pady=(10, 4))
     kopf_var = tk.StringVar(value="")
-    kopf = tk.Entry(pfad_zeile, textvariable=kopf_var, bg=FARBE_LISTE,
+    kopf = FELD(pfad_zeile, textvariable=kopf_var, bg=FARBE_LISTE,
                     fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
                     relief="flat", font=schrift(10))
     kopf.pack(side="left", fill="x", expand=True, ipady=3)
@@ -12725,7 +13618,7 @@ def datei_auswahl(haupfenster, titel, muster, start=None, nur_ordner=False,
     tk.Label(links, text=T("Ordner"), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
              font=schrift(9), anchor="w").pack(fill="x")
     ordner_liste = tk.Listbox(links, bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
-                              selectbackground=FARBE_AUSWAHL, relief="flat",
+                              selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT, relief="flat",
                               font=schrift(11), activestyle="none")
     ordner_liste.pack(fill="both", expand=True, pady=(2, 0))
 
@@ -12734,7 +13627,7 @@ def datei_auswahl(haupfenster, titel, muster, start=None, nur_ordner=False,
     tk.Label(rechts, text=T("Dateien"), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
              font=schrift(9), anchor="w").pack(fill="x")
     datei_liste = tk.Listbox(rechts, bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
-                             selectbackground=FARBE_AUSWAHL, relief="flat",
+                             selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT, relief="flat",
                              font=schrift(11), activestyle="none")
     datei_liste.pack(fill="both", expand=True, pady=(2, 0))
 
@@ -12743,7 +13636,7 @@ def datei_auswahl(haupfenster, titel, muster, start=None, nur_ordner=False,
     tk.Label(unten, text=T("Auswahl:"), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
              font=schrift(9)).pack(side="left", padx=(0, 8))
     pfad_var = tk.StringVar(value="")
-    tk.Entry(unten, textvariable=pfad_var, bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
+    FELD(unten, textvariable=pfad_var, bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
              insertbackground=FARBE_SCHRIFT, relief="flat",
              font=schrift(11)).pack(side="left", fill="x", expand=True, ipady=4)
 
@@ -12807,7 +13700,7 @@ def datei_auswahl(haupfenster, titel, muster, start=None, nur_ordner=False,
         tk.Label(name_zeile, text=T("Dateiname:"), bg=FARBE_HINTERGRUND,
                  fg=FARBE_LEISE).pack(side="left")
         name_var = tk.StringVar(value=vorgabe_name)
-        name_eingabe = tk.Entry(name_zeile, textvariable=name_var,
+        name_eingabe = FELD(name_zeile, textvariable=name_var,
                                 bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
                                 insertbackground=FARBE_SCHRIFT, relief="flat",
                                 font=schrift(11))
@@ -12855,10 +13748,10 @@ def datei_auswahl(haupfenster, titel, muster, start=None, nur_ordner=False,
     def hoch():
         fuellen(os.path.dirname(fenster.pfad))
 
-    tk.Button(leiste, text=T("Nach oben"), command=hoch).pack(side="left")
-    tk.Button(leiste, text=T("Speichern") if vorgabe_name is not None else T("Öffnen"),
+    KNOPF(leiste, text=T("Nach oben"), command=hoch).pack(side="left")
+    KNOPF(leiste, text=T("Speichern") if vorgabe_name is not None else T("Öffnen"),
               command=oeffnen).pack(side="right")
-    tk.Button(leiste, text=T("Abbrechen"),
+    KNOPF(leiste, text=T("Abbrechen"),
               command=fenster.destroy).pack(side="right", padx=(0, 8))
 
     ordner_liste.bind("<<ListboxSelect>>", markiere)
@@ -12935,7 +13828,7 @@ def sperrbare_widgets(wurzel, ausnahmen=()):
     def lauf(widget):
         for kind in widget.winfo_children():
             art = kind.winfo_class()
-            if art in ("Button", "Menubutton", "Radiobutton"):
+            if art in ("Button", "TButton", "RunderKnopf", "Checkbutton", "TCheckbutton", "Menubutton", "Radiobutton"):
                 beschriftung = ""
                 if art != "Radiobutton":
                     try:
@@ -12988,7 +13881,7 @@ def beschreibung_fenster(haupfenster, pfad):
         tk.Label(zeile, text=beschriftung + ":", width=13, anchor="w",
                  bg=FARBE_HINTERGRUND, fg=FARBE_LEISE).pack(side="left")
         var = tk.StringVar(value=str(ist.get(schluessel) or ""))
-        tk.Entry(zeile, textvariable=var, width=breite, bg=FARBE_LISTE,
+        FELD(zeile, textvariable=var, width=breite, bg=FARBE_LISTE,
                  fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
                  relief="flat").pack(side="left", ipady=3)
         felder[schluessel] = var
@@ -12999,14 +13892,14 @@ def beschreibung_fenster(haupfenster, pfad):
     tk.Label(unten, text=T("Bewertung") + ":", bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left")
     bewertung = tk.StringVar(value=str(ist.get("rating") or "0"))
-    tk.Spinbox(unten, from_=0, to=5, width=4, textvariable=bewertung,
+    ZAHL(unten, from_=0, to=5, width=4, textvariable=bewertung,
                bg=FARBE_LISTE, fg=FARBE_SCHRIFT, relief="flat",
                insertbackground=FARBE_SCHRIFT).pack(side="left", padx=(6, 18))
 
     tk.Label(unten, text=T("Tempo (BPM)") + ":", bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left")
     tempo = tk.StringVar(value=("%.1f" % ist["bpm"]) if ist.get("bpm") else "")
-    tk.Spinbox(unten, from_=30, to=300, width=6, textvariable=tempo,
+    ZAHL(unten, from_=30, to=300, width=6, textvariable=tempo,
                bg=FARBE_LISTE, fg=FARBE_SCHRIFT, relief="flat",
                insertbackground=FARBE_SCHRIFT).pack(side="left", padx=(6, 18))
 
@@ -13024,8 +13917,8 @@ def beschreibung_fenster(haupfenster, pfad):
             return
         fenster.destroy()
 
-    tk.Button(unten, text=T("Speichern"), command=speichern).pack(side="right")
-    tk.Button(unten, text=T("Abbrechen"),
+    KNOPF(unten, text=T("Speichern"), command=speichern).pack(side="right")
+    KNOPF(unten, text=T("Abbrechen"),
               command=fenster.destroy).pack(side="right", padx=(0, 8))
 
     fenster.bind("<Return>", lambda e: speichern())
@@ -13062,7 +13955,7 @@ def _frage_auswahl(haupfenster, titel, moeglichkeiten):
     auswahl = {"index": None}
     liste = tk.Listbox(fenster, height=min(12, max(3, len(moeglichkeiten))),
                        width=44, bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
-                       selectbackground=FARBE_AUSWAHL, relief="flat",
+                       selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT, relief="flat",
                        exportselection=False)
     for wert in moeglichkeiten:
         liste.insert("end", wert)
@@ -13078,8 +13971,8 @@ def _frage_auswahl(haupfenster, titel, moeglichkeiten):
 
     leiste = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
     leiste.pack(fill="x", padx=16, pady=(0, 12))
-    tk.Button(leiste, text=T("Abbrechen"), command=fenster.destroy).pack(side="right")
-    tk.Button(leiste, text=T("\u00dcbernehmen"),
+    KNOPF(leiste, text=T("Abbrechen"), command=fenster.destroy).pack(side="right")
+    KNOPF(leiste, text=T("\u00dcbernehmen"),
               command=uebernehmen).pack(side="right", padx=(0, 8))
     liste.bind("<Double-Button-1>", uebernehmen)
     fenster.bind("<Return>", uebernehmen)
@@ -13119,7 +14012,7 @@ def frage_ja_nein_mit_haken(haupfenster, titel, text, haken_text, haken_wert):
     tk.Label(fenster, text=text, bg=FARBE_HINTERGRUND, fg=FARBE_SCHRIFT,
              font=schrift(11), wraplength=520, justify="left").pack(
         padx=18, pady=(18, 10))
-    tk.Checkbutton(fenster, text=haken_text, variable=var,
+    HAKEN(fenster, text=haken_text, variable=var,
                    bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
                    activebackground=FARBE_HINTERGRUND,
                    activeforeground=FARBE_SCHRIFT,
@@ -13132,9 +14025,9 @@ def frage_ja_nein_mit_haken(haupfenster, titel, text, haken_text, haken_wert):
 
     leiste = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
     leiste.pack(fill="x", padx=18, pady=(0, 16))
-    tk.Button(leiste, text=T("Nein"), width=10,
+    KNOPF(leiste, text=T("Nein"), width=10,
               command=lambda: schliessen(False)).pack(side="right")
-    tk.Button(leiste, text=T("Ja"), width=10,
+    KNOPF(leiste, text=T("Ja"), width=10,
               command=lambda: schliessen(True)).pack(side="right", padx=(0, 8))
     fenster.bind("<Return>", lambda e: schliessen(True))
     fenster.bind("<Escape>", lambda e: schliessen(False))
@@ -13180,9 +14073,9 @@ def frage_ja_nein(haupfenster, titel, text):
 
     leiste = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
     leiste.pack(fill="x", padx=18, pady=(0, 16))
-    tk.Button(leiste, text=T("Nein"), width=10,
+    KNOPF(leiste, text=T("Nein"), width=10,
               command=lambda: schliessen(False)).pack(side="right")
-    tk.Button(leiste, text=T("Ja"), width=10,
+    KNOPF(leiste, text=T("Ja"), width=10,
               command=lambda: schliessen(True)).pack(side="right", padx=(0, 8))
 
     fenster.bind("<Return>", lambda e: schliessen(True))
@@ -13254,7 +14147,7 @@ def _anleitung_fenster(haupfenster, text, titel=None):
     bereich = tk.Text(rahmen, wrap="word", yscrollcommand=rolle.set,
                       bg=FARBE_LISTE, fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
                       relief="flat", padx=12, pady=10,
-                      font=("Menlo", 11) if MAC else ("Consolas", 10))
+                      font=schrift(11 if MAC else 10))
     bereich.pack(side="left", fill="both", expand=True)
     rolle.config(command=bereich.yview)
     bereich.insert("1.0", text)
@@ -13330,13 +14223,13 @@ def _anleitung_fenster(haupfenster, text, titel=None):
         except OSError as fehler:
             melde_kurz(str(fehler))
 
-    tk.Button(leiste, text=T("Auswahl kopieren"),
+    KNOPF(leiste, text=T("Auswahl kopieren"),
               command=lambda: kopieren(True)).pack(side="left")
-    tk.Button(leiste, text=T("Alles kopieren"),
+    KNOPF(leiste, text=T("Alles kopieren"),
               command=lambda: kopieren(False)).pack(side="left", padx=(8, 0))
-    tk.Button(leiste, text=T("Als Datei speichern"),
+    KNOPF(leiste, text=T("Als Datei speichern"),
               command=als_datei).pack(side="left", padx=(8, 0))
-    tk.Button(leiste, text=T("Schließen"), command=schliessen).pack(side="right")
+    KNOPF(leiste, text=T("Schließen"), command=schliessen).pack(side="right")
 
     try:
         fenster.lift()
@@ -13436,7 +14329,7 @@ def _frage_text(haupfenster, titel, frage, vorgabe=""):
 
     tk.Label(d, text=frage, bg=FARBE_HINTERGRUND, fg=FARBE_SCHRIFT,
              font=schrift(10), wraplength=430, justify="left").pack(padx=16, pady=(14, 8))
-    feld = tk.Entry(d, width=32, font=schrift(13))
+    feld = FELD(d, width=32, font=schrift(13))
     feld.insert(0, vorgabe)
     feld.pack(padx=16, pady=(0, 10))
     feld.select_range(0, "end")
@@ -13460,8 +14353,8 @@ def _frage_text(haupfenster, titel, frage, vorgabe=""):
 
     zeile = tk.Frame(d, bg=FARBE_HINTERGRUND)
     zeile.pack(pady=(0, 12))
-    tk.Button(zeile, text=T("OK"), command=uebernehmen, width=10).pack(side="left", padx=6)
-    tk.Button(zeile, text=T("Abbrechen"), command=abbrechen, width=10).pack(side="left", padx=6)
+    KNOPF(zeile, text=T("OK"), command=uebernehmen, width=10).pack(side="left", padx=6)
+    KNOPF(zeile, text=T("Abbrechen"), command=abbrechen, width=10).pack(side="left", padx=6)
 
     # Nur das Feld hört auf Return/Escape — nicht das ganze Fenster.
     feld.bind("<Return>", uebernehmen)
@@ -13521,7 +14414,7 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
                        fg=FARBE_SCHRIFT, selectcolor=FARBE_LISTE,
                        activebackground=FARBE_HINTERGRUND).pack(side="left", padx=6)
 
-    liste = tk.Listbox(f, bg=FARBE_LISTE, fg=FARBE_SCHRIFT, selectbackground=FARBE_AUSWAHL,
+    liste = tk.Listbox(f, bg=FARBE_LISTE, fg=FARBE_SCHRIFT, selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT,
                        height=14, font=schrift(10), selectmode="extended",
                        exportselection=False)
     liste.pack(fill="both", expand=True, padx=14, pady=6)
@@ -14720,8 +15613,8 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
     # findet dort etwas.
     reihe1 = tk.Frame(f, bg=FARBE_HINTERGRUND)
     reihe1.pack(fill="x", padx=14, pady=(0, 4))
-    tk.Button(reihe1, text=T("Neu laden"), command=anstossen).pack(side="left")
-    knopf_holen = tk.Button(reihe1, text=T("Ins Hauptfenster holen …"),
+    KNOPF(reihe1, text=T("Neu laden"), command=anstossen).pack(side="left")
+    knopf_holen = KNOPF(reihe1, text=T("Ins Hauptfenster holen …"),
                             command=alles_holen)
     knopf_holen.pack(side="left", padx=8)
 
@@ -14736,7 +15629,7 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
             knopf_holen.config(state="normal" if bereit else "disabled")
         except Exception:
             pass
-    tk.Button(reihe1, text=T("Schließen"), command=schliessen).pack(side="right")
+    KNOPF(reihe1, text=T("Schließen"), command=schliessen).pack(side="right")
 
     def geschuetzt(befehl):
         """Einen Befehl so aufrufen, daß ein Fehler als Meldung erscheint.
@@ -14792,9 +15685,9 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
         (T("Setlist sichern …"), setlist_speichern),
         (T("Setlist holen …"), setlist_holen),
     ])
-    tk.Button(reihe2, text=T("Verbindung neu aufbauen"),
+    KNOPF(reihe2, text=T("Verbindung neu aufbauen"),
               command=verbindung_neu).pack(side="left", padx=(0, 6))
-    tk.Button(reihe2, text=T("Abbrechen"), command=abbrechen).pack(side="right")
+    KNOPF(reihe2, text=T("Abbrechen"), command=abbrechen).pack(side="right")
 
     # Zielordner dauerhaft anzeigen: nach dem ersten Wählen stand er nur
     # kurz in der Kopfzeile und war danach weg (16.11.2026).
@@ -14838,7 +15731,7 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
                 pass
             ziel_anzeigen()
 
-    tk.Button(ziel_zeile, text=T("Ziel ändern …"),
+    KNOPF(ziel_zeile, text=T("Ziel ändern …"),
               command=ziel_waehlen).pack(side="right")
     ziel_anzeigen()
 
@@ -14896,6 +15789,52 @@ def _fenster_titel(basis, unterordner=""):
     return T("Speicherkarte des JamMan Solo XT")
 
 
+def schrift_grundlage(fenster):
+    """Setzt Schriftgrößen und Knopfabstände für ALLE Fenster (Stufe A, 28.11.2026).
+
+    Warum so: Das Werkzeug benutzte die Tk-Vorgaben (kleine Systemschrift) — deshalb sah
+    es schlicht aus. Statt jeden der 56 Knöpfe einzeln anzufassen, werden die BENANNTEN
+    Schriften angehoben; Tk vererbt sie an jedes Fenster und jeden Dialog. Damit ändert
+    sich nur das Aussehen, keine Beschriftung und kein Befehl — die Prüfung
+    `funktionstest --alle-sprachen` (32 Knöpfe je Sprache) bleibt der Wächter.
+    """
+    import tkinter.font as tkfont
+
+    # Schrift wie in den Entwürfen (28.11.2026, Julius: „hier war die schrift viel
+    # schöner"): Helvetica mit 11 Punkt, Überschrift 15 fett, kleine Schrift 10.
+    # Vorher stand die Systemschrift in 13 — kleiner und enger liest sich ruhiger.
+    if MAC:
+        familie = "Helvetica"
+    elif os.name == "nt":
+        familie = "Segoe UI"
+    else:
+        familie = "DejaVu Sans"
+    for name, groesse, fett in (("TkDefaultFont", 10, False), ("TkTextFont", 10, False),
+                                ("TkMenuFont", 10, False), ("TkHeadingFont", 14, True),
+                                ("TkTooltipFont", 9, False), ("TkCaptionFont", 9, False)):
+        try:
+            schrift = tkfont.nametofont(name)
+            schrift.configure(size=groesse, family=familie)
+            if fett:
+                schrift.configure(weight="bold")
+        except Exception:
+            pass
+
+    # Knöpfe und Listen: etwas Luft, damit die Beschriftung nicht am Rand klebt.
+    try:
+        fenster.option_add("*Button.padX", 10)
+        fenster.option_add("*Button.padY", 6)
+        fenster.option_add("*Listbox.selectBorderWidth", 0)
+        # Patch-Namen und Nummern lesen sich in fester Breite besser.
+        # Feste Breite braucht je System einen eigenen Namen: Menlo (Mac), Consolas
+        # (Windows), DejaVu Sans Mono (Linux). Vorher stand hier für Linux „Consolas" —
+        # die Schrift gibt es dort nicht, Tk hätte irgendetwas gewählt und die Spalten
+        # wären verrutscht (29.11.2026 bei der Plattformprüfung gefunden).
+        fenster.option_add("*Listbox.font", (schrift(10)[0], 10))
+    except Exception:
+        pass
+
+
 def gui(karte):
     """Oberfläche. Der Ton läuft nebenher: kein Warten, Stopp jederzeit."""
     # Drei Zeilen im Terminal, damit man sieht, daß es läuft und was es sieht
@@ -14904,7 +15843,15 @@ def gui(karte):
     try:
         # Nicht den übergebenen Wert zeigen, sondern das, was wirklich gefunden
         # wurde — am 18.11.2026 stand dort "/media" statt „keine Karte".
-        basis = karte_finden(karte, streng=False)
+        # SICHERHEITSNETZ (28.11.2026, wiederhergestellt 29.11.2026): Bei einer Prüfung
+        # darf NIE auf ein anderes Laufwerk ausgewichen werden. Sonst zeigt ein
+        # Fensterfoto die ECHTE Karte des Nutzers — mit seinen Patch-Namen.
+        # `sichtpruefung.py` setzt die Umgebungsvariable immer.
+        streng = os.environ.get("JAMMAN_STRENG") == "1"
+        if streng and karte and not os.path.isdir(karte):
+            raise SystemExit("Karte fehlt: %s (Prüfung bricht ab, statt ein anderes "
+                             "Laufwerk zu öffnen)" % karte)
+        basis = karte_finden(karte, streng=streng)
         if basis and os.path.isdir(basis):
             print("  " + T("Karte:") + " " + basis)
         else:
@@ -14939,8 +15886,18 @@ def gui(karte):
     basis = karte_finden(karte, streng=False)
 
     global GUI_FENSTER
+    # Farbsatz zuerst: die Widgets lesen die Farben beim Bauen.
+    farbsatz_anfang()
+    # WICHTIG: Bei jedem neuen Hauptfenster ist der Bildspeicher UNGÜLTIG. Beim
+    # Sprachenwechsel wird das Fenster zerstört und neu gebaut — dabei entsteht ein neuer
+    # Tcl-Interpreter, und die alten Bilder gehören zu einem toten. Ohne Leeren kam
+    # „TclError: image "pyimage190" does not exist" und die Oberfläche blieb stehen
+    # (29.11.2026, vom Gesamttest gefunden).
+    _FLAECHEN_CACHE.clear()
     fenster = tk.Tk()
     GUI_FENSTER = fenster
+    schrift_grundlage(fenster)
+    stil_setzen(fenster)
     fenster.minsize(1000, 720)
     fenster.configure(bg=FARBE_HINTERGRUND)
     # Größe und Lage merken (19.11.2026): Wer das Fenster auf seinen Bildschirm
@@ -15095,6 +16052,55 @@ def gui(karte):
 
     fassung_im_hintergrund()
 
+    # ------------------------------------------------------------------ Tab-Reihenfolge
+    # Tk vergibt die Tab-Reihenfolge nach der ERZEUGUNGS-Reihenfolge. Bei `side="right"`
+    # gepackte Knöpfe und später eingefügte Felder springt der Fokus dadurch wild durchs
+    # Fenster (von der Oberflächenprüfung am 29.11.2026 gemeldet, WCAG 2.4.3).
+    # Hier wird die Reihenfolge aus der LAGE bestimmt: oben nach unten, links nach rechts.
+    def fokus_liste():
+        liste = []
+
+        def sammeln(w):
+            for kind in w.winfo_children():
+                try:
+                    if kind.winfo_manager():
+                        klasse = kind.winfo_class()
+                        if klasse == "Entry" or str(kind.cget("takefocus")) not in ("", "0"):
+                            liste.append(kind)
+                except Exception:
+                    pass
+                sammeln(kind)
+
+        sammeln(fenster)
+        liste.sort(key=lambda k: (round(k.winfo_rooty() / 40), k.winfo_rootx()))
+        return liste
+
+    def tab_weiter(richtung):
+        liste = fokus_liste()
+        if not liste:
+            return "break"
+        aktuell = fenster.focus_get()
+        try:
+            i = liste.index(aktuell)
+        except ValueError:
+            i = -1 if richtung > 0 else 0
+        liste[(i + richtung) % len(liste)].focus_set()
+        return "break"
+
+    # Bindung am ELEMENT, nicht am Fenster: Tk ruft zuerst die Widget-Bindung, dann die
+    # Klassenbindung. Am Fenster gebunden, hätte die Klassenbindung den Fokus schon
+    # weitergesetzt (29.11.2026 gemessen: erster Sprung ging nach unten statt nach rechts).
+    def binde_tab():
+        for kind in fokus_liste():
+            try:
+                kind.bind("<Tab>", lambda e: tab_weiter(1))
+                kind.bind("<Shift-Tab>", lambda e: tab_weiter(-1))
+            except Exception:
+                pass
+
+    binde_tab()
+    fenster.after(300, binde_tab)      # auch für später erzeugte Elemente
+
     # Sprachwahl oben rechts. Ein Wechsel öffnet das Fenster neu, damit
     # alle Beschriftungen in der neuen Sprache erscheinen.
     leiste = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
@@ -15103,10 +16109,22 @@ def gui(karte):
 
     def sprache_waehlen(gewaehlt):
         code = next((c for c, n in SPRACHEN.items() if n == gewaehlt), SPRACHE)
-        einstellung_schreiben("sprache", code)
-        sprache_setzen(code)
-        fenster.destroy()
-        gui(basis_aktuell)
+        # Gleiche Sprache ⇒ nichts tun. Sonst baut sich das Fenster ohne Ende neu.
+        if code == SPRACHE:
+            return
+        sprache_umschalten(code)
+        # Neuaufbau NICHT im Menü-Rückruf: Das Zerstören des Fensters mitten in der
+        # Behandlung und das sofortige Bauen eines neuen Tk-Hauptfensters hat das Programm
+        # einfrieren lassen (29.11.2026, Julius: „freeze beim umschalten"). Erst zurück in
+        # die Hauptschleife, dann neu bauen.
+        def neu_bauen():
+            try:
+                fenster.destroy()
+            except Exception:
+                pass
+            gui(basis_aktuell)
+
+        fenster.after(30, neu_bauen)
 
     # Eigener Knopf zum Beenden, ganz rechts hinter der Sprachwahl
     # (18.11.2026). Beendet das Fenster sauber; das Startskript schließt
@@ -15118,13 +16136,56 @@ def gui(karte):
         except Exception:
             pass
 
-    tk.Button(leiste, text=T("Beenden"), command=beenden).pack(side="right",
+    KNOPF(leiste, text=T("Beenden"), command=beenden).pack(side="right",
                                                               padx=(12, 0))
 
-    tk.OptionMenu(leiste, sprach_var, *SPRACHEN.values(),
-                  command=sprache_waehlen).pack(side="right")
-    tk.Label(leiste, text="Sprache / Language", bg=FARBE_HINTERGRUND,
-             fg=FARBE_LEISE).pack(side="right", padx=(0, 8))
+
+    # Darstellung: fünf Farbsätze, Vorgabe „Automatisch" nach der Uhrzeit.
+    # Kunstlicht fehlt in der Automatik mit Absicht — es hängt von der Lampe ab.
+    darstellung_var = tk.StringVar(
+        value=T(FARBSAETZE[FARBSATZ]["name"]) if FARBSATZ in FARBSAETZE else T("Automatisch"))
+
+    def darstellung_waehlen(gewaehlt):
+        schluessel = next((k for k, s in FARBSAETZE.items()
+                           if T(s["name"]) == gewaehlt or s["name"] == gewaehlt), "")
+        if not schluessel:
+            schluessel = "automatisch"
+        # Vergleich mit dem WIRKLICH geltenden Satz, nicht mit der Anzeige: ttk setzt die
+        # Anzeige schon vorher auf den gewählten Wert — ein Vergleich damit hätte jede
+        # Umschaltung verworfen (28.11.2026 genau so passiert: „Día" stand da, das Fenster
+        # blieb dunkel).
+        gilt = T(FARBSAETZE.get(FARBSATZ, {}).get("name", ""))
+        if schluessel == "automatisch" and gilt == T(FARBSAETZE[farbsatz_nach_uhrzeit()]["name"]):
+            return
+        if schluessel != "automatisch" and schluessel == FARBSATZ:
+            return
+        einstellung_schreiben("darstellung", schluessel)
+        farbsatz_setzen(schluessel if schluessel != "automatisch"
+                        else farbsatz_nach_uhrzeit())
+        # KEIN Neuaufbau: die Farben werden im laufenden Fenster gesetzt. Das ist der
+        # Unterschied zwischen „hängt" und „sofort da" (29.11.2026).
+        farbsatz_anwenden(fenster)
+
+    _darstellung_namen = [T("Automatisch")] + [T(s["name"]) for s in FARBSAETZE.values()]
+    # Der erste Wert ist der ANGEZEIGTE: ttk.OptionMenu nimmt ihn als Anfangswert und
+    # setzt die Variable darauf (28.11.2026: sonst stand immer „Automatisch" da).
+    # Reihenfolge (Julius, 29.11.2026: „Sprache Darstellung Anordnung ist verwirrend und
+    # nicht logisch"): Beschriftung und Feld gehören PAARWEISE zusammen. Bei `side="right"`
+    # ist das ZULETZT gepackte am weitesten links — deshalb rückwärts aufbauen:
+    #   sichtbar:  Sprache [Deutsch]  Darstellung [Nacht]  |  Beenden
+    AUSWAHL(leiste, darstellung_var, darstellung_var.get(), *_darstellung_namen,
+            command=darstellung_waehlen).pack(side="right")
+    tk.Label(leiste, text=T("Darstellung"), bg=FARBE_HINTERGRUND,
+             fg=FARBE_LEISE).pack(side="right", padx=(0, 6))
+    # Erster Wert = Angezeigter: sonst stand im Feld immer „Deutsch", während die
+    # Oberfläche spanisch war (28.11.2026 gesehen).
+    AUSWAHL(leiste, sprach_var, sprach_var.get(), *SPRACHEN.values(),
+            command=sprache_waehlen).pack(side="right")
+    tk.Label(leiste, text=T("Sprache"), bg=FARBE_HINTERGRUND,
+             fg=FARBE_LEISE).pack(side="right", padx=(0, 6))
+    # Trennlinie: Einstellungen sind keine Aktionen — sie stehen abgesetzt vor „Beenden".
+    tk.Frame(leiste, width=1, bg=FARBE_RAHMEN, height=24).pack(
+        side="right", padx=(14, 14))
 
     def spenden():
         if not SPENDEN_LINK:
@@ -15137,10 +16198,10 @@ def gui(karte):
         try:
             import webbrowser
             webbrowser.open(SPENDEN_LINK)
-        except Exception:
+        except Exception:          # bewusst: der Link wird stattdessen angezeigt
             messagebox.showinfo(T("Spenden"), SPENDEN_LINK)
 
-    tk.Button(leiste, text=T("Spenden"), command=spenden).pack(side="right", padx=(0, 12))
+    KNOPF(leiste, text=T("Spenden"), command=spenden).pack(side="right", padx=(0, 12))
     def usb_oeffnen():
         def oeffne(pfad):
             zustand["basis"] = karte_pruefen(pfad)
@@ -15188,13 +16249,14 @@ def gui(karte):
 
         warten()
 
-    tk.Button(leiste, text=T("Selbsttest …"),
-              command=selbsttest_starten).pack(side="right", padx=(0, 12))
+    knopf_selbsttest = KNOPF(leiste, text=T("Selbsttest …"),
+                                 command=selbsttest_starten)
+    knopf_selbsttest.pack(side="right", padx=(0, 12))
 
-    tk.Button(leiste, text=T("Aktualisieren"),
+    KNOPF(leiste, text=T("Aktualisieren"),
               command=jetzt_aktualisieren).pack(side="right", padx=(0, 12))
 
-    tk.Button(leiste, text=T("Pedal über USB"),
+    KNOPF(leiste, haupt=True, text=T("Pedal über USB"),
               command=usb_oeffnen).pack(side="right", padx=(0, 12))
 
 
@@ -15232,6 +16294,16 @@ def gui(karte):
         basis = zustand.get("basis")
         if not basis:
             return
+        if not NUR_LESEN:
+            # Bekanntes Gerät: der Aufbau ist bereits belegt — ein Bericht wäre sinnlos.
+            # Statt eines grauen Knopfes gibt es eine Erklärung.
+            messagebox.showinfo(
+                T("Bericht erstellen …"),
+                T("Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht "
+                  "nötig.") + "\n\n"
+                + T("Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: "
+                    "dann liest das Werkzeug die Karte nur und schreibt nichts."))
+            return
         try:
             ziel, anzahl = struktur_bericht(basis)
         except Exception as fehler:
@@ -15248,9 +16320,33 @@ def gui(karte):
                 "ein GitHub-Issue — dann kann ich den Aufbau prüfen und das "
                 "Gerät freigeben."))
 
-    knopf_struktur = tk.Button(leiste, text=T("Struktur melden …"),
-                               command=struktur_melden, state="disabled")
-    knopf_struktur.pack(side="right", padx=(0, 12))
+    # Der Knopf ist IMMER bedienbar. Vorher war er grau, solange das Gerät bekannt ist —
+    # ein grauer Knopf ohne Erklärung (Julius fragte am 29.11.2026 genau danach). Jetzt
+    # erklärt er beim Klick, warum kein Bericht nötig ist.
+    knopf_struktur = KNOPF(leiste, text=T("Bericht erstellen …"),
+                               command=struktur_melden, state="normal")
+    # Reihenfolge (Julius, 29.11.2026): „zuerst kommt doch die Funktion, also Pedal über
+    # USB". Der Bericht ist ein Diagnose-Werkzeug und gehört hinter die Selbstprüfung —
+    # nicht an die erste Stelle. `before=` setzt ihn ohne Umbau der Aufrufe dorthin.
+    # `before=` erwartet ein Tk-Widget, nicht unser Knopf-Objekt (29.11.2026: TclError
+    # „bad window path name"). Deshalb die Zeichenfläche des Selbsttest-Knopfes.
+    def zeige_struktur_knopf(sichtbar):
+        """Der Bericht ist ein Werkzeug für UNBEKANNTE Geräte.
+
+        Bei einem bekannten Pedal hat er keine Aufgabe — dann wird er gar nicht gezeigt,
+        statt mit einem erklärenden Fenster dazustehen (Julius, 29.11.2026). Sichtbar nur
+        im Nur-Lesen-Modus, dort hinter der Selbstprüfung.
+        """
+        try:
+            if sichtbar:
+                knopf_struktur.pack(side="right", padx=(0, 12),
+                                    before=knopf_selbsttest.leinwand)
+            else:
+                knopf_struktur.pack_forget()
+        except Exception:
+            pass
+
+    zeige_struktur_knopf(False)
 
     # Achtungshinweis, wenn hier eine geholte Kopie offen ist und nicht die
     # Karte selbst. Am 16.11.2026 zweimal verwechselt: „Neu laden" zeigte
@@ -15279,7 +16375,7 @@ def gui(karte):
         hinweis.pack(fill="x", padx=14, pady=(6, 0))
         tk.Label(hinweis, text=T("MP3 und M4A brauchen ffmpeg -"),
                  bg="#3a3320", fg="#f0d48a").pack(side="left", padx=(10, 4))
-        tk.Button(hinweis, text=T("Anleitung"),
+        KNOPF(hinweis, text=T("Anleitung"),
                   command=zeige_ffmpeg_anleitung).pack(side="left", pady=4)
         tk.Label(hinweis, text=T("WAV geht auch ohne"),
                  bg="#3a3320", fg="#a0a0a0").pack(side="left", padx=8)
@@ -15301,7 +16397,7 @@ def gui(karte):
     # Weißes Feld mit Rahmen und größerer Schrift: auf Windows war das Feld
     # (dunkel auf dunkel, ohne Rahmen) so flach, daß man nicht sah, ob etwas
     # darin steht — getippt wurde, aber nichts erschien (18.11.2026).
-    such_eingabe = tk.Entry(such_zeile, textvariable=such_var, width=26,
+    such_eingabe = FELD(such_zeile, textvariable=such_var, width=26,
                             bg="#ffffff", fg="#000000",
                             insertbackground="#000000",
                             relief="solid", borderwidth=1, font=schrift(11))
@@ -15322,15 +16418,13 @@ def gui(karte):
     _beschriftung = {T(a): b for a, b in SORTIERUNG}
     _zeige = {b: T(a) for a, b in SORTIERUNG}
     sort_var = tk.StringVar(value=_zeige[_sortierung])
-    sort_menue = tk.OptionMenu(such_zeile, sort_var, *list(_beschriftung))
-    sort_menue.config(bg=FARBE_LISTE, fg=FARBE_SCHRIFT, relief="flat",
-                      highlightthickness=0)
+    sort_menue = AUSWAHL(such_zeile, sort_var, *list(_beschriftung))
     sort_menue.pack(side="left")
 
     # Ein Knopf und die Eingabetaste als zweiter Weg: am 18.11.2026 wirkte die
     # Suche auf Windows, als täte sie nichts — so läßt sich prüfen, ob es am
     # Tippen (trace) oder am Filtern liegt.
-    such_knopf = tk.Button(such_zeile, text=T("Suchen"),
+    such_knopf = KNOPF(such_zeile, haupt=True, text=T("Suchen"),
                            command=lambda: zeilen_anwenden())
     such_knopf.pack(side="left", padx=(8, 0))
     # Fassung neben dem Feld: damit sich zwei entpackte Fassungen im Betrieb
@@ -15359,7 +16453,7 @@ def gui(karte):
 
     liste = tk.Listbox(rahmen, font=schrift(13),
                        background="#ffffff", foreground="#000000",
-                       selectbackground=FARBE_AUSWAHL, selectforeground="#ffffff",
+                       selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT,
                        highlightthickness=0, borderwidth=0,
                        activestyle="none", selectmode="extended",
                        exportselection=False)
@@ -15371,7 +16465,7 @@ def gui(karte):
     # Wellenform zum Scrubben, unter der Liste
     spuren = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
     spuren.pack(fill="x", padx=14, pady=(6, 0))
-    leinwand = tk.Canvas(spuren, height=84, bg="#111111",
+    leinwand = tk.Canvas(spuren, height=84, bg=FARBE_LISTE,
                          highlightthickness=0, borderwidth=0)
     leinwand.pack(fill="x")
     zeit_var = tk.StringVar(value=T("kein Patch gewählt"))
@@ -15390,13 +16484,13 @@ def gui(karte):
         status_var.set("Sicherung beim Start: %s"
                        % ("ein" if start_sicher_var.get() else "aus"))
 
-    tk.Checkbutton(zeile_unten, text=T("beim Start sichern"),
+    HAKEN(zeile_unten, text=T("beim Start sichern"),
                    variable=start_sicher_var, command=start_sicherung_umschalten,
                    bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
                    activebackground=FARBE_HINTERGRUND,
                    activeforeground=FARBE_SCHRIFT,
                    selectcolor=FARBE_HINTERGRUND).pack(side="left", padx=(0, 14))
-    tk.Checkbutton(zeile_unten, text=T("automatisch weiter"),
+    HAKEN(zeile_unten, text=T("automatisch weiter"),
                    variable=weiter_var, bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
                    activebackground=FARBE_HINTERGRUND,
                    activeforeground=FARBE_SCHRIFT,
@@ -15428,7 +16522,7 @@ def gui(karte):
              fg=FARBE_LEISE, font=schrift(10)).pack(side="left", padx=(14, 6))
     tk.Label(zeile_blaettern, text=T("Platz"), bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left", padx=(10, 2))
-    platz_eingabe = tk.Entry(zeile_blaettern, width=4, justify="center",
+    platz_eingabe = FELD(zeile_blaettern, width=4, justify="center",
                              bg="#ffffff", fg="#000000",
                              insertbackground="#000000",
                              relief="solid", borderwidth=1)
@@ -15437,23 +16531,23 @@ def gui(karte):
     platz_eingabe.bind("<Escape>", lambda e: (platz_eingabe.delete(0, "end"),
                                               zustand.__setitem__("tippen", ""),
                                               status_var.set("")))
-    tk.Button(zeile_blaettern, text=T("nächster"), width=9,
+    KNOPF(zeile_blaettern, text=T("nächster"), width=9,
               command=lambda: gehe_zu()).pack(side="left", padx=2)
     # Windows zeichnet Knöpfe nativ und ignoriert highlightbackground.
     # Deshalb sitzt der Knopf in einem eigenen Rahmen, dessen Farbe den
     # vorgemerkten Zustand zeigt - das geht auf allen Systemen.
     rahmen_vormerken = tk.Frame(zeile_blaettern, bg=FARBE_HINTERGRUND)
     rahmen_vormerken.pack(side="left", padx=2)
-    knopf_vormerken = tk.Button(rahmen_vormerken, text=T("vormerken"), width=10,
+    knopf_vormerken = KNOPF(rahmen_vormerken, text=T("vormerken"), width=10,
                                 command=lambda: vormerken())
     knopf_vormerken.pack(padx=2, pady=2)
-    ursprung_rahmen = (knopf_vormerken.cget("highlightthickness"),
-                       knopf_vormerken.cget("highlightbackground"))
+    # Früher wurde hier der Rahmen des Knopfes gelesen und später umgefärbt. Mit ttk
+    # geht das über einen eigenen Stil (Stufe B, 28.11.2026).
     # Ohne feste Breite: sonst wurden die Zeichen auf schmalen Bildschirmen
     # abgeschnitten (19.11.2026).
-    tk.Button(zeile_blaettern, text="▲ 5",
+    KNOPF(zeile_blaettern, text="▲ 5",
               command=lambda: seite(-1)).pack(side="left", padx=2)
-    tk.Button(zeile_blaettern, text="▼ 5",
+    KNOPF(zeile_blaettern, text="▼ 5",
               command=lambda: seite(1)).pack(side="left", padx=2)
 
     # Aufräumen auch ohne vorheriges Sichern erreichbar (19.11.2026):
@@ -15826,17 +16920,10 @@ def gui(karte):
         Rahmen (highlightbackground) geht aber.
         """
         if nummer is None:
-            knopf_vormerken.config(text=T("vormerken"),
-                                   highlightthickness=ursprung_rahmen[0],
-                                   highlightbackground=ursprung_rahmen[1],
-                                   relief="raised")
+            knopf_vormerken.config(text=T("vormerken"), style="TButton")
             rahmen_vormerken.config(bg=FARBE_HINTERGRUND)
         else:
-            knopf_vormerken.config(text=T("vorgemerkt %d") % nummer,
-                                   highlightthickness=3,
-                                   highlightbackground="#e8b04b",
-                                   highlightcolor="#e8b04b",
-                                   relief="raised")
+            knopf_vormerken.config(text=T("vorgemerkt %d") % nummer, style="Vormerken.TButton")
             rahmen_vormerken.config(bg="#e8b04b")
 
     def spiel_ueberwachen():
@@ -15940,12 +17027,12 @@ def gui(karte):
                 nur_lesen_var.set(
                     T("Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird "
                       "gelesen; geschrieben wird nichts, weil der Aufbau nicht "
-                      "belegt ist. Mit „Struktur melden …“ können Sie ihn belegen.")
+                      "belegt ist. Mit „Bericht erstellen …“ können Sie ihn belegen.")
                     % (UNTERORDNER or "?"))
-                knopf_struktur.config(state="normal")
+                zeige_struktur_knopf(True)
             else:
                 nur_lesen_var.set("")
-                knopf_struktur.config(state="disabled")
+                zeige_struktur_knopf(False)
         except Exception:
             pass
         try:
@@ -16966,7 +18053,7 @@ def gui(karte):
         # Anzeige übersetzt, gespeichert wird der deutsche Wert
         anzeige = [T(w) for w in werte]
         var = tk.StringVar(value=T("wie Vorlage"))
-        tk.OptionMenu(wahl, var, *anzeige).pack(side="left", padx=(2, 14))
+        AUSWAHL(wahl, var, *anzeige).pack(side="left", padx=(2, 14))
         if beschriftung == "Stoppart":
             stopp_wahl = var
         elif beschriftung == "Rhythmus":
@@ -17000,7 +18087,7 @@ def gui(karte):
     def baue_reihe(nummer, eintraege):
         rahmen3 = knopfreihe(nummer)
         for spalte, (beschriftung, befehl) in enumerate(eintraege):
-            knopf = tk.Button(rahmen3, text=knopf_text(T(beschriftung),
+            knopf = KNOPF(rahmen3, text=knopf_text(T(beschriftung),
                                                        grenze=22 if knopf_groesse > 9 else 17),
                               command=befehl, font=schrift(knopf_groesse))
             knopf_refs[beschriftung] = knopf
@@ -17046,7 +18133,7 @@ def gui(karte):
              ("Lücken schließen", luecken_schliessen),
              ("Einstellungen anwenden", einstellungen_anwenden),
              ("Beschreibung …", beschreibung_aendern))):
-        knopf = tk.Button(reihe2, text=knopf_text(T(beschriftung),
+        knopf = KNOPF(reihe2, text=knopf_text(T(beschriftung),
                                                   grenze=22 if knopf_groesse > 9 else 17),
                           command=befehl, font=schrift(knopf_groesse))
         knopf_refs[beschriftung] = knopf
@@ -17114,8 +18201,8 @@ def gui(karte):
 
     tk.Label(wahl, text=T("Fade am Ende"), bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left", padx=(10, 2))
-    fade_eingabe = tk.Entry(wahl, width=5, justify="center",
-                            bg="#ffffff", fg="#000000", insertbackground="#000000",
+    fade_eingabe = FELD(wahl, width=5, justify="center",
+                            bg=FARBE_LISTE, fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
                             relief="solid", borderwidth=1)
     fade_eingabe.pack(side="left")
     tk.Label(wahl, text="s", bg=FARBE_HINTERGRUND,
@@ -17125,20 +18212,20 @@ def gui(karte):
     wahl2.pack(pady=(2, 0))
     tk.Label(wahl2, text=T("Pegel"), bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left", padx=(0, 4))
-    pegel_eingabe = tk.Entry(wahl2, width=6, justify="center",
-                             bg="#ffffff", fg="#000000", insertbackground="#000000",
+    pegel_eingabe = FELD(wahl2, width=6, justify="center",
+                             bg=FARBE_LISTE, fg=FARBE_SCHRIFT, insertbackground=FARBE_SCHRIFT,
                              relief="solid", borderwidth=1)
     pegel_eingabe.pack(side="left")
     tk.Label(wahl2, text="dB", bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left", padx=(3, 14))
     normieren_var = tk.BooleanVar(value=False)
-    tk.Checkbutton(wahl2, text=T("auf −1 dB Spitze normalisieren"),
+    HAKEN(wahl2, text=T("auf −1 dB Spitze normalisieren"),
                    variable=normieren_var, bg=FARBE_HINTERGRUND,
                    fg=FARBE_LEISE, activebackground=FARBE_HINTERGRUND,
                    activeforeground=FARBE_SCHRIFT,
                    selectcolor=FARBE_HINTERGRUND).pack(side="left", padx=(0, 16))
     begrenzen_var = tk.BooleanVar(value=True)
-    tk.Checkbutton(wahl2, text=T("Anhebung höchstens auf 0 dB"),
+    HAKEN(wahl2, text=T("Anhebung höchstens auf 0 dB"),
                    variable=begrenzen_var, bg=FARBE_HINTERGRUND,
                    fg=FARBE_LEISE, activebackground=FARBE_HINTERGRUND,
                    activeforeground=FARBE_SCHRIFT,
@@ -17420,7 +18507,7 @@ def gui(karte):
             fehlt = [0]
 
             def _messen(w):
-                if w.winfo_class() in ("Button", "Checkbutton", "Radiobutton",
+                if w.winfo_class() in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton", "Radiobutton",
                                        "Menubutton"):
                     try:
                         if w.winfo_ismapped():
@@ -17598,7 +18685,7 @@ def main():
     if a.befehl == "menu":
         try:
             menu(a.karte)
-        except KeyboardInterrupt:
+        except KeyboardInterrupt:  # bewusst: Abbruch mit Strg+C, keine Meldung nötig
             print()
         return
     if a.befehl == "aktualisieren":

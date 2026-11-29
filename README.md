@@ -372,6 +372,22 @@ with Apple. Two ways:
 xattr -dr com.apple.quarantine /path/to/jamman-card-tool
 ```
 
+## Accessibility
+
+The tool's windows are drawn by hand: rounded shapes, its own colour sets for day,
+evening, night and two indoor-light cases, with WCAG 2.2 AA **and AAA** contrast
+(text 7:1, measured by `werkzeuge/pruefe_lesbarkeit.py`).
+
+**Stated openly:** hand-drawn surfaces have no role for screen readers (VoiceOver,
+Narrator). If you rely on one, please use the **text menu** — it needs no Tk, is
+keyboard-driven and is read aloud:
+
+```
+python3 .jamman/jamman.py menu
+```
+
+On macOS there is also “JamMan-Textmenue-macOS.command” in the help folder.
+
 ## Card layout
 
 **Who proved what?** This table is the record, and it only grows when evidence
