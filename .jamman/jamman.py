@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.144.0 (29.11.2026)"
+FASSUNG = "3.144.1 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1384,7 +1384,7 @@ def pedal_uebersieht(basis):
       Patch200           → erscheint NICHT
       Patch1             → erscheint NICHT
     Das Pedal verlangt genau ZWEI Ziffern. Solche Ordner sind auf der Karte da, in der Liste
-    des Werkzeugs sichtbar — und auf dem Pedal unsichtbar. Das muß das Werkzeug sagen, sonst
+    des Werkzeugs sichtbar — und auf dem Pedal unsichtbar. Das muss das Werkzeug sagen, sonst
     sucht der Nutzer den Fehler bei sich.
     """
     if not basis or not ist_ordner(basis):

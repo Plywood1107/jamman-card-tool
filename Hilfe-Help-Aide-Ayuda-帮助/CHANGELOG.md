@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.144.1 — 2026-11-29
+
+### Behoben
+
+- **Eine alte Schreibweise in einem Kommentar** („muß" → „muss") — keine Wirkung im Programm,
+  aber die Rechtschreibprüfung zählt Kommentare mit. Gefunden von der Freigabeprüfung, nicht
+  von mir.
+
 ## 3.144.0 — 2026-11-29
 
 ### Neu
