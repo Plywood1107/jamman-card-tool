@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.136.63 — 2026-11-29
+
+### Geändert
+
+- **Bei unbekannter Systemsprache startet das Werkzeug englisch** (vorher deutsch). Julius:
+  „bei unbekannter systemsprache immer englisch" — wer etwa türkisch eingestellt hat, kommt mit
+  Englisch weiter. Deutsch wird weiterhin **erkannt**, nicht vorausgesetzt; das Textwerkzeug
+  hält es seit jeher so.
+
+### Geprüft
+
+- Neue Prüfung `pruefe_sprache_start.py`: für de, en, fr, es, zh wird die Sprache gesetzt
+  (Umgebung **und** macOS-Systemeinstellung) und der **Fenstertitel des gestarteten Fensters**
+  geprüft — dazu der Rückfall bei Türkisch. 20 Prüfungen, alle bestanden.
+
 ## 3.136.62 — 2026-11-29
 
 ### Behoben

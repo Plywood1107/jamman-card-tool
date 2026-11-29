@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.62 (29.11.2026)"
+FASSUNG = "3.136.63 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -8737,7 +8737,9 @@ TEXTE = {
     },
 }
 
-SPRACHE = "de"
+# Vorgabe, bis die Systemsprache erkannt ist. Englisch, weil eine NICHT erkannte Sprache
+# nach Julius' Entscheidung (29.11.2026) englisch startet — erkannt wird Deutsch trotzdem.
+SPRACHE = "en"
 
 # Hinweis zur Übersetzung - erscheint im Fenster, wenn die Sprache nicht
 # Deutsch oder Englisch ist. Diese Fassungen sind vorläufig; Korrekturen
@@ -8750,10 +8752,16 @@ UEBERSETZUNGSHINWEIS = {
 
 
 def sprache_setzen(code):
-    """Sprache wählen; unbekannte Angaben fallen auf Deutsch zurück."""
+    """Sprache wählen; unbekannte Angaben fallen auf ENGLISCH zurück.
+
+    Julius am 29.11.2026: „bei unbekannter systemsprache immer englisch". Wer etwa türkisch
+    eingestellt hat, kommt mit Englisch weiter als mit Deutsch; das Textwerkzeug macht es
+    genauso. Deutsch bleibt die Sprache für Julius' eigenes System — sie wird ERKANNT, nicht
+    vorausgesetzt.
+    """
     global SPRACHE
     code = (code or "").strip().lower()[:2]
-    SPRACHE = code if code in TEXTE else "de"
+    SPRACHE = code if code in TEXTE else "en"
 
 
 def sprache_aus_system():
@@ -8771,7 +8779,8 @@ def sprache_aus_system():
     """
     eigene = os.environ.get("JAMMAN_SPRACHE")
     if eigene:
-        return eigene[:2]
+        # Auch hier gilt: nur unterstützte Sprachen; alles andere englisch.
+        return eigene[:2] if eigene[:2] in TEXTE else "en"
 
     if sys.platform == "darwin":
         try:
@@ -8779,15 +8788,19 @@ def sprache_aus_system():
                                  capture_output=True, text=True, timeout=5).stdout
             treffer = re.findall(r'"([a-zA-Z]{2})', roh)
             if treffer:
-                return treffer[0].lower()
+                gefunden = treffer[0].lower()
+                # Nicht unterstützt (etwa türkisch) ⇒ Englisch, nicht Deutsch.
+                return gefunden if gefunden in TEXTE else "en"
         except Exception:
             pass
 
     for name in ("LC_ALL", "LC_MESSAGES", "LANG"):
         wert = os.environ.get(name)
         if wert and wert[:2].lower() not in ("c.", "c ", "po"):
-            return wert[:2]
-    return "de"
+            gefunden = wert[:2].lower()
+            return gefunden if gefunden in TEXTE else "en"
+    # Nichts erkannt ⇒ Englisch (Julius, 29.11.2026) — nicht Deutsch.
+    return "en"
 
 
 def uebersetzt_mb(mb):
