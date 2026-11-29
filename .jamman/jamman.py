@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.55 (29.11.2026)"
+FASSUNG = "3.136.56 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10305,6 +10305,29 @@ def farbsatz_anwenden(fenster):
         pass
 
 
+def sortiere_nach_lage(elemente, x_von, y_von, toleranz=12):
+    """Sortiert Elemente in Leserichtung: zeilenweise von oben, in der Zeile von links.
+
+    Anlaß 29.11.2026: Vorher wurde die Zeile mit `round(y / 40)` geraten. Seit die Knöpfe
+    für zweizeilige Beschriftungen höher sind, liegen Zeilen 24 bis 30 px auseinander — und
+    Elemente derselben Zeile fielen in verschiedene Rasterzeilen. Jetzt werden Zeilen
+    anhand ihres tatsächlichen Abstands gebildet (Toleranz 12 px).
+    """
+    sortiert = sorted(elemente, key=lambda e: (y_von(e), x_von(e)))
+    ergebnis, zeile, zeilen_y = [], [], None
+    for e in sortiert:
+        y = y_von(e)
+        if zeilen_y is None:
+            zeilen_y = y
+        if y - zeilen_y <= toleranz:
+            zeile.append(e)
+        else:
+            ergebnis.extend(sorted(zeile, key=x_von))
+            zeile, zeilen_y = [e], y
+    ergebnis.extend(sorted(zeile, key=x_von))
+    return ergebnis
+
+
 def windows_dpi_vorbereiten():
     """Windows soll das Fenster NICHT selbst skalieren — und die DPI zurückgeben.
 
@@ -11564,6 +11587,22 @@ def aktualisieren(melden=None):
                        + "https://github.com/Suilui1/jamman-card-tool/releases/latest")
 
 
+def entpacke_datei(archiv, stamm, name, ziel):
+    """Eine Datei aus dem Paket schreiben — der Name im Archiv trägt den oberen Ordner.
+
+    Anlaß 29.11.2026: Genau hier scheiterte jede Aktualisierung mit
+    „There is no item named '.jamman/jamman.py' in the archive", weil gelesen wurde, was
+    geschrieben werden sollte. Ausgelagert, damit `pruefe_aktualisierung.py` es prüfen kann.
+    """
+    import shutil as _sh
+    voll = (stamm + "/" + name) if stamm else name
+    os.makedirs(os.path.dirname(ziel) or ".", exist_ok=True)
+    with archiv.open(voll) as quelle:
+        with open(ziel, "wb") as ziel_datei:
+            _sh.copyfileobj(quelle, ziel_datei)
+    return True
+
+
 def _aktualisieren(melden=None):
     """Holt die neueste Fassung und ersetzt die Programmdateien.
 
@@ -11734,16 +11773,17 @@ def _aktualisieren(melden=None):
                 if _ist_versteckt(name):
                     continue
                 ziel = os.path.join(ziel_ordner, _ziel_fuer(name, ziel_ordner))
+                # Im Archiv steht der VOLLE Name (mit oberem Ordner) — gelesen werden muß
+                # er, geschrieben wird der abgeschnittene. Anlaß 29.11.2026: hier scheiterte
+                # jede Aktualisierung mit „There is no item named '.jamman/jamman.py'".
+                voll = (stamm + "/" + name) if stamm else name
                 try:
-                    os.makedirs(os.path.dirname(ziel), exist_ok=True)
-                    with archiv.open(name) as quelle_datei:
-                        with open(ziel, "wb") as ziel_datei:
-                            shutil.copyfileobj(quelle_datei, ziel_datei)
+                    entpacke_datei(archiv, stamm, name, ziel)
                     # Rechte aus dem ZIP übernehmen (19.11.2026): Vorher
                     # entstanden Dateien ohne Ausführbar-Recht — unter Linux
                     # ließ sich JamMan-Linux.sh danach nicht mehr starten.
                     try:
-                        modus = (archiv.getinfo(name).external_attr >> 16) & 0o777
+                        modus = (archiv.getinfo(voll).external_attr >> 16) & 0o777
                         if modus:
                             os.chmod(ziel, modus)
                         elif name.endswith((".sh", ".command")):
@@ -16276,8 +16316,8 @@ def gui(karte):
                 sammeln(kind)
 
         sammeln(fenster)
-        liste.sort(key=lambda k: (round(k.winfo_rooty() / 40), k.winfo_rootx()))
-        return liste
+        return sortiere_nach_lage(liste, lambda k: k.winfo_rootx(),
+                                  lambda k: k.winfo_rooty())
 
     def tab_weiter(richtung):
         liste = fokus_liste()

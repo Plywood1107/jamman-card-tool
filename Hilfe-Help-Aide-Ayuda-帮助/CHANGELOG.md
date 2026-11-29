@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.136.56 — 2026-11-29
+
+### Behoben
+
+- **Die Selbstaktualisierung scheiterte mit „There is no item named '.jamman/jamman.py'"**
+  (nachgestellt und behoben): beim Schreiben wurde der Name OHNE den oberen Ordner gesucht,
+  obwohl er im Paket MIT Ordner steht.
+- **Die Tab-Reihenfolge wurde mit einem festen Zeilenraster geschätzt** (`y / 40`). Seit die
+  Knöpfe für zweizeilige Beschriftungen höher sind, fiel dieselbe Zeile in zwei Rasterzeilen.
+  Jetzt werden Zeilen anhand ihres tatsächlichen Abstands erkannt (12 px Toleranz).
+
+### Geprüft
+
+- **Ende-zu-Ende:** eine Kopie auf 3.136.50 gesetzt, dann `aktualisieren()` gegen die echte
+  Veröffentlichung — 24 Dateien ersetzt, Fassung 3.136.56, Sicherung `sicherung-vor-3.136.50`
+  angelegt. Vorher scheiterte derselbe Lauf mit dem KeyError.
+- 30 Prüfungen in einem Lauf, alle bestanden.
+
 ## 3.136.55 — 2026-11-29
 
 ### Behoben
