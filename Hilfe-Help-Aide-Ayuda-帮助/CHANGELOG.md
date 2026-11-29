@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.143.1 — 2026-11-29
+
+### Geändert
+
+- **Glossarprüfung arbeitet jetzt je Schlüssel** statt Wörter über alle Texte zu zählen. Damit
+  fallen die vier angeblichen Doppelungen weg: „Liste" ist nicht „Setlist" (spanisch „lista"),
+  „Position" ist nicht „Slot" (japanisch „位置"). Übrig: **0**.
+- **Glossar nachgezogen**: portugiesisch „Platz" heißt jetzt durchgehend „posição" (die
+  Übersetzungen waren schon so, das Glossar hinkte nach).
+
 ## 3.143.0 — 2026-11-29
 
 ### Geändert
