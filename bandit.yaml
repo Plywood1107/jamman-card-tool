@@ -1,0 +1,10 @@
+# Sicherheitsprüfung (Bandit) — angelegt 29.11.2026
+#
+# Aufruf:  bandit -c bandit.yaml -r .jamman
+#
+# Ziel ist nicht „null Befunde", sondern ein Bericht, dem man ansieht, was Absicht ist.
+skips:
+  - B110      # try_except_pass: ein Klick darf kein Fenster mit Traceback beenden
+  - B112      # try_except_continue: dasselbe
+exclude_dirs:
+  - __pycache__

@@ -39,3 +39,28 @@ jobs:
       - name: Protokoll bei Befund mitgeben
         if: failure()
         run: cat .jamman/jamman-fehler.log || true
+
+  selbsttest-windows:
+    name: Selbsttest (Windows)
+    # Anlaß 29.11.2026: Der Selbsttest lief nur unter ubuntu. Windows ist aber die Plattform,
+    # auf der Julius arbeitet — dort wurde nie automatisch geprüft.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Tk prüfen (bringt Windows-Python mit)
+        run: python -c "import tkinter; print('Tk', tkinter.TkVersion)"
+      - name: Selbsttest in acht Sprachen
+        shell: cmd
+        run: |
+          set PYTHONIOENCODING=utf-8
+          python .jamman/jamman.py funktionstest --alle-sprachen
+      - name: Protokoll bei Befund mitgeben
+        if: failure()
+        shell: cmd
+        # `type` bricht sonst ab, wenn es das Protokoll nicht gibt — dann sähe man nichts.
+        run: |
+          if exist .jamman\jamman-fehler.log type .jamman\jamman-fehler.log
+          exit /b 0

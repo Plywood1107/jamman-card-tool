@@ -1,0 +1,41 @@
+# Sicherheitsanalyse von außen (GitHub CodeQL) — angelegt 29.11.2026
+#
+# Was es tut: GitHub durchsucht den Quelltext nach bekannten Fehlermustern (SQL-Injection,
+# Pfad-Manipulation, unsichere Deserialisierung …) und legt die Befunde unter
+# „Security → Code scanning" ab. Für öffentliche Repositories kostenlos.
+#
+# Julius' Frage am 29.11.2026 war: „gibt es online tools, die unsere apps auf professionalität
+# testen". Bandit und Semgrep laufen lokal; CodeQL ist die Bewertung von außen, ohne Konto.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Wöchentlich, damit neue Regeln auch ohne Änderung greifen.
+    - cron: "17 4 * * 1"
+
+jobs:
+  analyse:
+    name: Sicherheitsanalyse (Python)
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write      # Befunde eintragen
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: CodeQL vorbereiten
+        uses: github/codeql-action/init@v3
+        with:
+          languages: python
+          # Sicherheit UND Code-Qualität — nicht nur Schwachstellen.
+          queries: security-and-quality
+
+      - name: Auswerten
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:python"

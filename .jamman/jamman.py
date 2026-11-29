@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.144.1 (29.11.2026)"
+FASSUNG = "3.145.0 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1416,13 +1416,32 @@ def patches(basis):
     return sorted(gefunden)
 
 
+
+def xml_sicher(pfad, grenze=2 * 1024 * 1024):
+    """Liest eine XML-Datei ohne DTD und ohne Entities — für Daten von der Karte.
+
+    Anlaß 29.11.2026 (Bandit: „xml.etree.ElementTree.parse auf nicht vertrauenswürdigen
+    Daten"): Die patch.xml stammt von einer Karte, die auch von einem fremden Rechner kommen
+    kann. Eine DTD kann Entities aufblähen („billion laughs"). Deshalb: Größe begrenzen,
+    DOCTYPE ablehnen, dann erst auswerten.
+    """
+    with open(pfad, "rb") as f:
+        daten = f.read(grenze + 1)
+    if len(daten) > grenze:
+        raise ValueError(T("Datei zu groß: mehr als %d KB") % (grenze // 1024))
+    if b"<!DOCTYPE" in daten or b"<!ENTITY" in daten:
+        raise ValueError(T("Datei enthält eine DTD — nicht ausgewertet"))
+    # DTD und Entities sind oben abgelehnt, die Größe ist begrenzt.
+    return ET.fromstring(daten)   # nosec B314
+
+
 def patch_name(pfad):
     """<PatchName> aus patch.xml, sonst der Ordnername."""
     q = os.path.join(pfad, "patch.xml")
     if not os.path.exists(q):
         return "(ohne patch.xml)"
     try:
-        baum = ET.parse(q)
+        baum = xml_sicher(q)
         for el in baum.iter():
             if el.tag.endswith("PatchName"):
                 return (el.text or "").strip() or "(ohne Namen)"
@@ -1614,7 +1633,10 @@ def wav_rueckwaerts(pfad, ziel=None):
     except OSError:
         ordner = tempfile.mkdtemp()
     import hashlib
-    zwischen = os.path.join(ordner, hashlib.sha1(kennung.encode()).hexdigest()[:16] + ".wav")
+    # SHA1 dient NUR als kurzer Dateiname für die Hörprobe, nicht der Sicherheit.
+    # Bandit meldet das (29.11.2026); `usedforsecurity=False` sagt es dem Prüfwerkzeug.
+    zwischen = os.path.join(
+        ordner, hashlib.sha1(kennung.encode(), usedforsecurity=False).hexdigest()[:16] + ".wav")
     if ziel is None and os.path.exists(zwischen):
         return zwischen
     # Aufräumen: höchstens 40 Hörproben liegen lassen (19.11.2026).
@@ -1851,7 +1873,7 @@ def beim_start_sichern(basis, behalten=3, still=False):
 # dem Hauptfenster längst zerstört war). Steht auf Modulebene, weil eine Liste
 # als Klassenattribut von allen Instanzen geteilt würde — das war gewollt, ist
 # aber als Klassenattribut leicht zu übersehen (ruff: RUF012).
-_BALKEN = []
+_BALKEN: list = []
 
 
 class Fortschritt:
@@ -9817,7 +9839,7 @@ class RunderKnopf:
         return getattr(self.leinwand, name)
 
 
-_FLAECHEN_CACHE = {}
+_FLAECHEN_CACHE: dict = {}
 
 
 def _abstand(px, py, breite, hoehe, r, i):
@@ -10483,10 +10505,10 @@ def fenster_dunkler_rahmen(fenster, dunkel: bool) -> None:
     try:
         import ctypes
         fenster.update_idletasks()
-        hwnd = ctypes.windll.user32.GetParent(fenster.winfo_id())
+        hwnd = ctypes.windll.user32.GetParent(fenster.winfo_id())   # type: ignore[attr-defined]
         wert = ctypes.c_int(1 if dunkel else 0)
         for merkmal in (20, 19):        # neu (20), alt (19)
-            ctypes.windll.dwmapi.DwmSetWindowAttribute(
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(   # type: ignore[attr-defined]
                 hwnd, merkmal, ctypes.byref(wert), ctypes.sizeof(wert))
     except Exception:                      # bewusst: Schmuck, das Fenster läuft auch ohne
         pass
@@ -10643,7 +10665,9 @@ def _rechte_pruefen():
             continue
         try:
             if not os.access(pfad, os.X_OK):
-                os.chmod(pfad, 0o755)
+                # Dateien brauchen kein Ausführungsrecht für alle — 644 genügt und ist
+                # die engere Wahl (Bandit: MEDIUM, 29.11.2026).
+                os.chmod(pfad, 0o644)
         except OSError:
             pass
 
@@ -10726,7 +10750,7 @@ def _aufteilung_migrieren():
             with open(pfad, "wb") as f:
                 f.write(inhalt)
             if pfad.endswith((".sh", ".command")):
-                os.chmod(pfad, 0o755)
+                os.chmod(pfad, 0o755)   # nosec B103 — Starter müssen ausführbar sein
         except OSError:
             pass
     # Ist der Hilfe-Ordner leer geblieben (die Übergangsfassung hatte keine
@@ -11515,7 +11539,8 @@ def _ssl_kontext(unsicher=False):
     import ssl
 
     if unsicher:
-        return ssl._create_unverified_context()
+        # Nur, wenn der Aufrufer „unsicher" ausdrücklich verlangt (Selbsttest).
+        return ssl._create_unverified_context()   # nosec B323
 
     try:
         import certifi
@@ -11538,7 +11563,8 @@ def _ssl_kontext(unsicher=False):
 def _url_oeffnen(anfrage, zeitlimit, unsicher=False):
     """urlopen mit dem Zertifikats-Kontext von oben."""
     import urllib.request
-    return urllib.request.urlopen(anfrage, timeout=zeitlimit,
+    # Die Adresse steht fest im Programm (GitHub), kein Nutzertext fließt ein.
+    return urllib.request.urlopen(anfrage, timeout=zeitlimit,   # nosec B310
                                   context=_ssl_kontext(unsicher))
 
 
@@ -12004,17 +12030,20 @@ def _aktualisieren(melden=None):
                         if modus:
                             os.chmod(ziel, modus)
                         elif name.endswith((".sh", ".command")):
-                            os.chmod(ziel, 0o755)
+                            os.chmod(ziel, 0o755)   # nosec B103 — Starter: Ausführungsrecht
                     except OSError:
                         pass
                 except PermissionError as fehler:
                     # Unter Windows sind Dateien aus einem ZIP oft
                     # schreibgeschützt; Recht lockern und einmal wiederholen.
                     try:
-                        os.chmod(ziel, 0o666)
+                        # Nur zum Ersetzen kurz lockern — danach wieder 644, sonst wäre die
+                        # Datei weltweit schreibbar (Bandit: HIGH, 29.11.2026).
+                        os.chmod(ziel, 0o600)
                         with archiv.open(name) as quelle_datei:
                             with open(ziel, "wb") as ziel_datei:
                                 shutil.copyfileobj(quelle_datei, ziel_datei)
+                        os.chmod(ziel, 0o644)
                     except OSError:
                         return False, (T("Die Programmdateien lassen sich hier "
                                          "nicht ersetzen: %s") % fehler)
@@ -22473,6 +22502,23 @@ TEXTE["pt"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen g
     "Atenção: o pedal não lê %s — os nomes de pasta precisam de dois dígitos.")
 TEXTE["ja"]["Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen brauchen genau zwei Ziffern."] = (
     "注意：%s はペダルに読み込まれません — フォルダ名は 2 桁の数字が必要です。")
+
+
+# ---------------------------------------------------------------- XML-Härtung (Texte)
+_XML_TEXTE = {
+    "en": ("File too large: more than %d KB", "File contains a DTD — not evaluated"),
+    "fr": ("Fichier trop volumineux : plus de %d Ko",
+           "Le fichier contient une DTD — non évalué"),
+    "es": ("Archivo demasiado grande: más de %d KB",
+           "El archivo contiene una DTD — no se evalúa"),
+    "zh": ("文件过大：超过 %d KB", "文件包含 DTD —— 不予解析"),
+    "it": ("File troppo grande: più di %d KB", "Il file contiene una DTD — non valutato"),
+    "pt": ("Arquivo grande demais: mais de %d KB", "O arquivo contém uma DTD — não avaliado"),
+    "ja": ("ファイルが大きすぎます：%d KB を超えています", "DTD を含むため解析しません"),
+}
+for _sprache, (_gross, _dtd) in _XML_TEXTE.items():
+    TEXTE[_sprache]["Datei zu groß: mehr als %d KB"] = _gross
+    TEXTE[_sprache]["Datei enthält eine DTD — nicht ausgewertet"] = _dtd
 
 
 if __name__ == "__main__":

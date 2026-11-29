@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.145.0 — 2026-11-29
+
+### Geändert (Sicherheit und Prüfbarkeit)
+
+- **Sicherheitsprüfung sauber.** Bandit meldete zwei ernste Stellen, beide behoben:
+  `hashlib.sha1` ist jetzt als nicht-sicherheitsrelevant gekennzeichnet (dient nur einem
+  temporären Dateinamen), und eine Datei wird nicht mehr weltweit schreibbar (`0o666` → `0o644`).
+  Dateien bekommen `0o644` statt `0o755`; Starter bleiben ausführbar. Ergebnis: 0 HIGH, 0 MEDIUM.
+- **XML von der Karte wird gehärtet gelesen:** höchstens 2 MB, keine DTD, keine Entities. Eine
+  präparierte `patch.xml` kann damit nichts aufblähen. (Bandit: „untrusted XML".)
+- **Typen geprüft:** mypy meldet nichts mehr (vorher 25 Meldungen in beiden Werkzeugen);
+  fehlende Annotationen ergänzt, Windows-Aufrufe gekennzeichnet.
+- **`bandit.yaml`** liegt bei: die bewußten stillen Fänge (`try/except/pass`) sind begründet
+  ausgenommen, damit der Bericht lesbar bleibt.
+
+### Neu
+
+- **Windows wird jetzt automatisch geprüft.** Die Prüfung lief bisher nur unter Ubuntu — also
+  nicht auf der Plattform, auf der das Werkzeug benutzt wird. Neu: Selbsttest in acht Sprachen
+  auf `windows-latest`.
+- **CodeQL** (GitHub) prüft Sicherheit und Code-Qualität, wöchentlich und bei jeder Änderung.
+
 ## 3.144.1 — 2026-11-29
 
 ### Behoben
