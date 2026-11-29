@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.142.0 — 2026-11-29
+
+### Geändert
+
+- **Begriffe zwischen JamMan und Textwerkzeug angeglichen — 14 Stellen in sieben Sprachen.**
+  Weblate meldete sie als „inconsistent": derselbe Begriff war in den beiden Werkzeugen
+  verschieden übersetzt. Beispiele: „Kunstlicht" hieß englisch einmal „Indoor light", einmal
+  „Artificial light"; „Abend" war portugiesisch doppelt mit „Nacht" belegt („Noite"); „Löschen"
+  hieß portugiesisch einmal „Apagar", einmal „Excluir".
+  Jetzt gilt je Begriff **eine** Fassung, mit Begründung in `werkzeuge/begriffe_angleichen.py`.
+
+### Geprüft
+
+- **Weblate prüft mit**: 1054 Befunde beim Einlesen, nach Abschalten der reinen
+  Ausrichtungs- und Umbruchprüfungen (Absicht: Spaltenausrichtung, schmale Fenster) bleiben
+  **142** — davon 71 „unverändert" (Fachbegriffe wie fade, loop, Tempo), 41 Wiederverwendungen,
+  0 Widersprüche. Stand: 30 Prüfungen im Werkzeug, 28 in der Weblate-Regelprüfung.
+
 ## 3.141.1 — 2026-11-29
 
 ### Behoben

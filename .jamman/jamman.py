@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.141.1 (29.11.2026)"
+FASSUNG = "3.142.0 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2936,8 +2936,8 @@ TEXTE = {
         'Tag': 'Day',
         'Abend': 'Evening',
         'Nacht': 'Night',
-        'Kunstlicht neutral': 'Indoor light neutral',
-        'Kunstlicht warm': 'Indoor light warm',
+        'Kunstlicht neutral': 'Artificial light neutral',
+        'Kunstlicht warm': 'Artificial light warm',
         'DATEIEN':
          'FILES',
         'Funktionstest in allen fünf Sprachen':
@@ -7330,8 +7330,8 @@ TEXTE = {
         'Tag': '白天',
         'Abend': '傍晚',
         'Nacht': '夜间',
-        'Kunstlicht neutral': '室内光 中性',
-        'Kunstlicht warm': '室内光 暖色',
+        'Kunstlicht neutral': '人工光 中性',
+        'Kunstlicht warm': '人工光 暖色',
         'DATEIEN':
          '文件',
         'Funktionstest in allen fünf Sprachen':
@@ -20268,7 +20268,7 @@ TEXTE["it"] = {
     'Unerwarteter Fehler': 'Errore imprevisto',
     'Unerwarteter Fehler: %s': 'Errore imprevisto: %s',
     'Update beim Start': "Aggiornamento all'avvio",
-    'Update-Prüfung': 'Controllo aggiornamenti',
+    'Update-Prüfung': 'Verifica aggiornamenti',
     'Verbinde mit dem Pedal …': 'Connessione al pedale …',
     'Verbindung neu aufbauen': 'Riconnetti',
     'Verbindung wird neu aufgebaut …': 'Riconnessione in corso …',
@@ -20662,7 +20662,7 @@ TEXTE["pt"] = {
     '8  Karte auswerfen': '8  Ejetar cartão',
     'ACHTUNG: das Dateisystem liefert Lesefehler.': 'ATENÇÃO: o sistema de arquivos retorna erros de leitura.',
     'Abbrechen': 'Cancelar',
-    'Abend': 'Noite',
+    'Abend': 'Entardecer',
     'Abgebrochen — keine Datei geschrieben.': 'Cancelado — nenhum arquivo gravado.',
     'Abgebrochen.': 'Cancelado.',
     'Achtung: das Zertifikat ließ sich nicht prüfen — die Datei wurde ohne Prüfung geladen.': 'Atenção: não foi possível verificar o certificado — o arquivo foi baixado sem verificação.',
@@ -21023,7 +21023,7 @@ TEXTE["pt"] = {
     'Lädt …': 'Carregando …',
     'Länge': 'Duração',
     'Lösche': 'Excluir',
-    'Löschen': 'Apagar',
+    'Löschen': 'Excluir',
     'Lücke bei Platz %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.': 'Lacuna no slot %s%s — “Fechar lacunas” desloca os slots seguintes para frente.',
     'Lücken bei den Plätzen %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.': 'Lacunas nos slots %s%s — “Fechar lacunas” desloca os slots seguintes para frente.',
     'Lücken schließen': 'Fechar lacunas',
@@ -21656,7 +21656,7 @@ TEXTE["ja"] = {
     '8  Karte auswerfen': '8  カードを取り出す',
     'ACHTUNG: das Dateisystem liefert Lesefehler.': '注意: ファイルシステムが読み取りエラーを返しています。',
     'Abbrechen': 'キャンセル',
-    'Abend': '夜',
+    'Abend': '夕方',
     'Abgebrochen — keine Datei geschrieben.': '中止しました。ファイルは書き込んでいません。',
     'Abgebrochen.': '中止しました。',
     'Achtung: das Zertifikat ließ sich nicht prüfen — die Datei wurde ohne Prüfung geladen.': '注意: 証明書を確認できませんでした。ファイルは確認せずに読み込みました。',
