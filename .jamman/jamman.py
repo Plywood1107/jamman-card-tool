@@ -51,6 +51,7 @@ import stat
 import string
 import struct
 import subprocess
+from collections import Counter
 import sys
 import tempfile
 import threading
@@ -84,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.3 (29.11.2026)"
+FASSUNG = "3.145.4 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -709,7 +710,7 @@ def wav_kopf(pfad):
                 stelle = f.tell()
                 return {"format": None, "daten_start": stelle, "daten_laenge": groesse}
             f.seek(groesse + (groesse % 2), 1)      # gerade ausrichten
-    return None
+    # Die Schleife endet nur über ein `return` oben — hier ist nichts mehr zu erreichen.
 
 
 def normalisiere_wav(pfad):
@@ -2126,7 +2127,6 @@ def naechste_nummer(basis):
     ein neuer Patch die Nummer 201 statt der freien 25 - und stand damit
     nicht dort, wo der Nutzer ihn erwartet.
     """
-    from collections import Counter
     alle = patches(basis)
     benutzt = {n for n, _, _ in alle}
     breiten = Counter(len(name) - 5 for _, name, _ in alle)
@@ -2803,7 +2803,6 @@ def namensform_pruefen(basis):
     liest ohne Rücksicht darauf, andere Programme aber nicht. Diese
     Funktion sagt, was zu ändern wäre - sie ändert nichts.
     """
-    from collections import Counter
     alle = patches(basis)
     if not alle:
         return [], 2
@@ -9463,7 +9462,6 @@ def sicherung_der_namen(basis, grund, wurzel=None):
 def befehl_verschieben(basis, von, nach, schreiben, wurzel=None, kopie=True):
     """Patch 'von' an die Stelle 'nach' schieben; die anderen rücken nach."""
     reihe = [pf for _, _, pf in patches(basis)]
-    namen = [os.path.basename(p) for p in reihe]
     if not (1 <= von <= len(reihe)) or not (1 <= nach <= len(reihe)):
         raise SystemExit(T("Fehler: Nummern müssen zwischen 1 und %d liegen." )% len(reihe))
     if von == nach:
@@ -10958,13 +10956,6 @@ def funktionstest(sprachen=None, still=False):
             kopf, zeilen = spalten_layout(
                 [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"), T("Wdg."),
                  T("Tempo"), T("Rhythmus")], felder)
-            def anfangsstellen(text):
-                stellen, lauf = [], 0
-                for teil in text.split(" "):
-                    if teil:
-                        stellen.append(lauf)
-                    lauf += len(teil) + 1
-                return None
             # Bündigkeit: die Zeilen müssen so viele Spalten haben wie Felder
             if not kopf or len(zeilen) != len(felder):
                 befunde.append(T("Spalten (%s): Aufbau unvollständig") % sprache)
@@ -11055,7 +11046,7 @@ def funktionstest(sprachen=None, still=False):
                 # deutsch und französisch abgeschnitten; gefunden hat es der
                 # Nutzer mit dem Auge, nicht der Test. Jetzt mißt er mit.
                 try:
-                    if True:
+                    if True:   # bewußter Block; die Bedingung hält die Einrückung flach
                         # Kurz warten, damit das Fenster seine Nachmessung
                         # (nach 200 ms) noch machen kann, bevor gemessen wird.
                         # Zwei Messungen mit Abstand: Ein einzelner Blick
@@ -13265,7 +13256,8 @@ def usb_fenster(haupfenster, oeffne_karte=None):
     # Wenn beim Aufbau etwas schiefgeht, soll es zu sehen sein und nicht
     # nur im Terminal stehen (das Fenster blieb am 16.11.2026 unsichtbar).
     try:
-        return _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte)
+        _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte)
+        return
     except Exception as e:
         import traceback
         messagebox.showerror(T("Pedal über USB"),
@@ -13386,7 +13378,6 @@ def unersetzliche_patches(laeufe):
     Rückgabe: {Name der Sicherung: Anzahl einzigartiger Patches}. Gemessen an
     53 Sicherungen: 0,1 Sekunden, weil nur die kleinen patch.xml gelesen werden.
     """
-    import collections
     import re as _re
 
     kennungen = {}
@@ -13406,7 +13397,7 @@ def unersetzliche_patches(laeufe):
                 gefunden.add(treffer.group(1).strip())
         kennungen[name] = gefunden
 
-    zaehler = collections.Counter()
+    zaehler = Counter()
     for menge in kennungen.values():
         zaehler.update(menge)
     return dict((name, sum(1 for k in menge if zaehler[k] == 1))
@@ -16982,10 +16973,6 @@ def gui(karte):
     # Entscheidend ist nicht die Pixelzahl, sondern wieviel Platz in Tk-Einheiten bleibt:
     # bei 125 % Skalierung (dpi 120) sind 1080 Pixel nur 864 Punkte, und die Schriften sind
     # größer. Deshalb wird durch die Skalierung geteilt.
-    try:
-        _bildschirm = fenster.winfo_screenheight()
-    except Exception:
-        _bildschirm = 1000
     KNAPP = SKALA < 0.95
     ZEILE_H = 20 if KNAPP else 24
     such_var.trace_add("write", lambda *a: zeilen_anwenden())
@@ -17046,16 +17033,8 @@ def gui(karte):
                    activebackground=FARBE_HINTERGRUND,
                    activeforeground=FARBE_SCHRIFT,
                    selectcolor=FARBE_HINTERGRUND).pack(side="left", padx=(0, 14))
-    # Automatisches Aktualisieren: an, solange nichts anderes gesagt wurde.
-    update_auto_var = tk.BooleanVar(
-        value=einstellung_lesen("update_auto") != "nein")
+    # Die Einstellung "update_auto" lesen die Dialoge selbst über einstellung_lesen().
 
-    def update_auto_umschalten():
-        try:
-            einstellung_schreiben("update_auto",
-                                  "ja" if update_auto_var.get() else "nein")
-        except Exception:
-            pass
 
     # Die Häkchen für „Update beim Start" und „Selbsttest nach Update" stehen
     # jetzt in den Dialogen der beiden Knöpfe (19.11.2026) — die eigene Zeile

@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.145.4 — 2026-11-29
+
+### Geändert (CodeQL-Qualitätsbefunde)
+
+- **Toter Code entfernt:** eine nie aufgerufene Hilfsfunktion im Selbsttest, eine Umschaltfunktion
+  für eine Häkchenzeile, die es seit 19.11.2026 nicht mehr gibt, und eine doppelte Zuweisung.
+- **Unerreichbare Anweisung** am Ende der WAV-Kopf-Suche entfernt; **doppelter Import** von
+  `collections` auf einen Weg gebracht (modulweit `Counter`).
+- **Rückgabewert** einer Funktion, die immer `None` liefert, nicht mehr weitergegeben.
+
 ## 3.145.3 — 2026-11-29
 
 ### Behoben
