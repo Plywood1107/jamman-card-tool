@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.136.62 — 2026-11-29
+
+### Behoben
+
+- **Im Tag-Farbsatz blieben die Eingabefelder schwarz** (gemeldet: „win10 suchfelder im tag
+  modus aufdringlich schwarz"). Beim Umschalten wurden Rahmen und Flächen neu gezeichnet, das
+  **innere Eingabefeld** behielt aber die Farben des alten Satzes. Jetzt wird es mitgefärbt
+  (Hintergrund, Schrift, Einfügestrich, gesperrt/gelesen).
+
+### Geprüft
+
+- Die Umschaltprüfung hat einen neuen Abschnitt: nach dem Wechsel auf „Tag" muß **jedes**
+  Eingabefeld die Listenfarbe des Satzes tragen. 42 Prüfungen, alle bestanden.
+- Freigabeprüfung: 19 Prüfungen bestanden.
+
 ## 3.136.61 — 2026-11-29
 
 ### Behoben

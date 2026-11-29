@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.61 (29.11.2026)"
+FASSUNG = "3.136.62 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10331,6 +10331,18 @@ def farbsatz_anwenden(fenster):
                             objekt.flaeche = FARBE_KNOPF
                             objekt.rand = FARBE_RAHMEN
                             objekt.schrift = FARBE_SCHRIFT
+                        # Das INNERE Eingabefeld muß mit: es wurde mit den Farben des alten
+                        # Satzes erzeugt und blieb beim Wechsel dunkel (29.11.2026: „win10
+                        # suchfelder im tag modus aufdringlich schwarz").
+                        if hasattr(objekt, "eingabe"):
+                            try:
+                                objekt.eingabe.configure(
+                                    bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
+                                    insertbackground=FARBE_SCHRIFT,
+                                    disabledbackground=FARBE_LISTE,
+                                    readonlybackground=FARBE_LISTE)
+                            except Exception:      # bewusst: manche Felder sind keine Entry
+                                pass
                         objekt._zeichne()
                 elif klasse in ("Frame", "Labelframe", "Toplevel"):
                     kind.configure(bg=FARBE_HINTERGRUND)
