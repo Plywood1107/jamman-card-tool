@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.141.0 — 2026-11-29
+
+### Geändert
+
+- **Vier Meldungen sagen jetzt auch, was zu tun ist** — in allen acht Sprachen:
+  „Der Name darf nicht leer sein" → „… Bitte einen Namen eintragen";
+  „Die Datei ist nicht lesbar" → „… Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist";
+  „Wellenform nicht lesbar" → „… Bitte die Datei erneut öffnen";
+  „Datei zu lang" → „… Bitte eine kürzere Aufnahme wählen".
+- **Zwei chinesische Meldungen hatten `%d` und `%s` vertauscht** — beim Anzeigen wäre ein
+  Fehler geworfen worden. Gefunden von der neuen Weblate-Regelprüfung.
+
+### Neu
+
+- **`pruefe_weblate_regeln.py`**: die dokumentierten Weblate-Prüfungen nachgebaut, weil auf
+  diesem Rechner kein Docker läuft (gemessen). 28 Prüfungen: Platzhalter/Format in Reihenfolge,
+  unveränderte Übersetzungen, doppelte Leerzeichen, Rand-Leerzeichen, Auslassungspunkte,
+  Wortdopplungen, französischer Satzzeichenabstand, deutsche Reste.
+- **`meldung_verbessern.py`**: ändert eine Meldung in allen acht Sprachtafeln — mit Prüfung vor
+  dem Schreiben (Eindeutigkeit, Syntax). Zwei eigene Versuche mit Suchen/Ersetzen sind vorher
+  gescheitert; das Werkzeug verhindert genau diese Fehler.
+
 ## 3.140.0 — 2026-11-29
 
 ### Geändert

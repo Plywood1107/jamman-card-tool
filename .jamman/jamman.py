@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.140.0 (29.11.2026)"
+FASSUNG = "3.141.0 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2966,8 +2966,8 @@ TEXTE = {
          'Pauses found: %d',
         'Keine Pause gefunden.':
          'No pause found.',
-        'Wellenform nicht lesbar.':
-         'Waveform cannot be read.',
+        'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.':
+         'Waveform cannot be read. Please open the file again.',
         '%s   •   Klick setzt eine Marke, Rechtsklick entfernt sie':
          '%s   •   click sets a marker, right click removes it',
         'Schwelle %':
@@ -3897,11 +3897,11 @@ TEXTE = {
         "Wiedergabe": "Playback",
         "Sicherung": "Backup",
         "Aufspielen": "Import",
-        "Der Name darf nicht leer sein.": "The name must not be empty.",
+        'Der Name darf nicht leer sein. Bitte einen Namen eintragen.': 'The name must not be empty. Please enter a name.',
         "Sicherung zurückholen": "Restore backup",
         "Pegel zurückrechnen": "Undo level change",
         "Bitte 2 bis 60 Teile angeben.": "Please enter 2 to 60 parts.",
-        "Die Datei ist nicht lesbar.": "The file cannot be read.",
+        'Die Datei ist nicht lesbar. Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist.': 'The file cannot be read. Please check that it still exists and is not locked.',
         "Datei teilen": "Split file",
         "Alle Patches normieren": "Normalise all patches",
         "Alle Patches werden auf gleiche Lautheit gebracht:\n\n"
@@ -3923,7 +3923,7 @@ TEXTE = {
         "Erst einen Patch wählen.": "Select a patch first.",
         "Karte auswerfen? Danach kann sie abgezogen werden.":
             "Eject the card? Then it can be unplugged.",
-        "Datei zu lang": "File too long",
+        'Datei zu lang. Bitte eine kürzere Aufnahme wählen.': 'File too long. Please choose a shorter recording.',
         "Beim Pegel bitte eine Zahl in dB eintragen (z. B. -3), oder das Feld leer lassen.":
             "Enter a level in dB (e.g. -3), or leave the field empty.",
         "Bei Teile bitte eine ganze Zahl eintragen.":
@@ -4492,8 +4492,8 @@ TEXTE = {
          'Pauses trouvées : %d',
         'Keine Pause gefunden.':
          'Aucune pause trouvée.',
-        'Wellenform nicht lesbar.':
-         "Forme d'onde illisible.",
+        'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.':
+         "Forme d'onde illisible. Veuillez rouvrir le fichier.",
         '%s   •   Klick setzt eine Marke, Rechtsklick entfernt sie':
          "%s   •   un clic pose une marque, un clic droit l'enlève",
         'Schwelle %':
@@ -5419,9 +5419,9 @@ TEXTE = {
         "Tk:            %s": "Tk:            %s",
         'Sicherung': 'Sauvegarde',
         'Aufspielen': 'Importer',
-        'Der Name darf nicht leer sein.': 'Le nom ne doit pas être vide.',
+        'Der Name darf nicht leer sein. Bitte einen Namen eintragen.': 'Le nom ne doit pas être vide. Veuillez saisir un nom.',
         'Bitte 2 bis 60 Teile angeben.': 'Indiquer de 2 à 60 parties.',
-        'Die Datei ist nicht lesbar.': 'Le fichier est illisible.',
+        'Die Datei ist nicht lesbar. Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist.': "Le fichier est illisible. Veuillez vérifier qu'il existe encore et n'est pas verrouillé.",
         'Alle Patches normieren': 'Normaliser tous les patches',
         'Alle Patches werden auf gleiche Lautheit gebracht:\n\n  Ziel -18 dB Lautheit, Spitze höchstens -1 dB\n\nVorher wird die ganze Karte gesichert - das dauert bei\n900 MB ein bis zwei Minuten. Fortfahren?': "Tous les patches sont amenés à la même sonie :\n\n  cible -18 dB de sonie, crête au plus -1 dB\n\nLa carte est d'abord sauvegardée - cela prend\nune à deux minutes pour 900 Mo. Continuer ?",
         'Zum Tauschen genau ZWEI Patches markieren:\nersten anklicken, zweiten mit gedrückter Cmd-Taste (⌘).': 'Pour échanger, sélectionner exactement DEUX patches :\ncliquer le premier, puis le second avec Cmd (⌘) enfoncé.',
@@ -5429,7 +5429,7 @@ TEXTE = {
         'Erst einen Patch wählen.': "Choisir d'abord un patch.",
         'Karte auswerfen? Danach kann sie abgezogen werden.': 'Éjecter la carte ? Elle pourra ensuite être retirée.',
         'Keine JamMan-Karte': 'Pas de carte JamMan',
-        'Datei zu lang': 'Fichier trop long',
+        'Datei zu lang. Bitte eine kürzere Aufnahme wählen.': 'Fichier trop long. Veuillez choisir un enregistrement plus court.',
         'Beim Pegel bitte eine Zahl in dB eintragen (z. B. -3), oder das Feld leer lassen.': 'Entrer un niveau en dB (par ex. -3), ou laisser le champ vide.',
         'Bei Teile bitte eine ganze Zahl eintragen.': 'Indiquer un nombre entier de parties.',
         'Beim Pegel bitte eine Zahl in dB eintragen (z. B. -3).': 'Entrer un niveau en dB (par ex. -3).',
@@ -5926,8 +5926,8 @@ TEXTE = {
          'Pausas encontradas: %d',
         'Keine Pause gefunden.':
          'Ninguna pausa encontrada.',
-        'Wellenform nicht lesbar.':
-         'No se puede leer la forma de onda.',
+        'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.':
+         'No se puede leer la forma de onda. Vuelve a abrir el archivo.',
         '%s   •   Klick setzt eine Marke, Rechtsklick entfernt sie':
          '%s   •   un clic pone una marca, clic derecho la quita',
         'Schwelle %':
@@ -6853,9 +6853,9 @@ TEXTE = {
         "Tk:            %s": "Tk:            %s",
         'Sicherung': 'copia de seguridad',
         'Aufspielen': 'Importar',
-        'Der Name darf nicht leer sein.': 'El nombre no puede estar vacío.',
+        'Der Name darf nicht leer sein. Bitte einen Namen eintragen.': 'El nombre no puede estar vacío. Introduce un nombre.',
         'Bitte 2 bis 60 Teile angeben.': 'Indica de 2 a 60 partes.',
-        'Die Datei ist nicht lesbar.': 'El archivo no se puede leer.',
+        'Die Datei ist nicht lesbar. Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist.': 'El archivo no se puede leer. Comprueba que sigue existiendo y no está bloqueado.',
         'Alle Patches normieren': 'Normalizar todos los patches',
         'Alle Patches werden auf gleiche Lautheit gebracht:\n\n  Ziel -18 dB Lautheit, Spitze höchstens -1 dB\n\nVorher wird die ganze Karte gesichert - das dauert bei\n900 MB ein bis zwei Minuten. Fortfahren?': 'Todos los patches se igualan en sonoridad:\n\n  objetivo -18 dB de sonoridad, pico como máximo -1 dB\n\nAntes se copia toda la tarjeta - tarda uno o dos\nminutos para 900 MB. ¿Continuar?',
         'Zum Tauschen genau ZWEI Patches markieren:\nersten anklicken, zweiten mit gedrückter Cmd-Taste (⌘).': 'Para intercambiar, marca exactamente DOS patches:\nhaz clic en el primero y luego en el segundo con Cmd (⌘) pulsada.',
@@ -6863,7 +6863,7 @@ TEXTE = {
         'Erst einen Patch wählen.': 'Elige primero un patch.',
         'Karte auswerfen? Danach kann sie abgezogen werden.': '¿Expulsar la tarjeta? Después se puede retirar.',
         'Keine JamMan-Karte': 'No es una tarjeta JamMan',
-        'Datei zu lang': 'Archivo demasiado largo',
+        'Datei zu lang. Bitte eine kürzere Aufnahme wählen.': 'Archivo demasiado largo. Elige una grabación más corta.',
         'Beim Pegel bitte eine Zahl in dB eintragen (z. B. -3), oder das Feld leer lassen.': 'Introduce un nivel en dB (p. ej. -3) o deja el campo vacío.',
         'Bei Teile bitte eine ganze Zahl eintragen.': 'Introduce un número entero de partes.',
         'Beim Pegel bitte eine Zahl in dB eintragen (z. B. -3).': 'Introduce un nivel en dB (p. ej. -3).',
@@ -7360,8 +7360,8 @@ TEXTE = {
          '找到 %d 处停顿',
         'Keine Pause gefunden.':
          '没有找到停顿。',
-        'Wellenform nicht lesbar.':
-         '无法读取波形。',
+        'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.':
+         '无法读取波形。请重新打开该文件。',
         '%s   •   Klick setzt eine Marke, Rechtsklick entfernt sie':
          '%s   •   单击设置标记，右键删除标记',
         'Schwelle %':
@@ -7885,7 +7885,7 @@ TEXTE = {
         'Setlists anpassen':
          '调整 setlist',
         '%d Setlist-Dateien in %s an die neuen Plätze anpassen? Jede Datei wird vorher daneben gesichert.':
-         '将 %s 中的 %d 个 setlist 文件调整为新的位置？每个文件都会先备份在旁边。',
+         '将 %d 个 setlist 文件在 %s 中调整为新的位置。每个文件都会先备份在旁边。',
         'Keine Setlist nannte einen bewegten Platz.':
          '没有 setlist 提到被移动的位置。',
         'Setlists nicht angepaßt: ':
@@ -8287,9 +8287,9 @@ TEXTE = {
         "Tk:            %s": "Tk:            %s",
         'Sicherung': '备份',
         'Aufspielen': '导入',
-        'Der Name darf nicht leer sein.': '名称不能为空。',
+        'Der Name darf nicht leer sein. Bitte einen Namen eintragen.': '名称不能为空。请输入名称。',
         'Bitte 2 bis 60 Teile angeben.': '请输入 2 到 60 段。',
-        'Die Datei ist nicht lesbar.': '该文件无法读取。',
+        'Die Datei ist nicht lesbar. Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist.': '该文件无法读取。请检查文件是否仍然存在且未被锁定。',
         'Alle Patches normieren': '全部音色标准化',
         'Alle Patches werden auf gleiche Lautheit gebracht:\n\n  Ziel -18 dB Lautheit, Spitze höchstens -1 dB\n\nVorher wird die ganze Karte gesichert - das dauert bei\n900 MB ein bis zwei Minuten. Fortfahren?': '所有音色将统一响度：\n\n  目标 -18 dB 响度，峰值最高 -1 dB\n\n开始前会先备份整张卡 - 900 MB 大约需要\n一到两分钟。继续吗？',
         'Zum Tauschen genau ZWEI Patches markieren:\nersten anklicken, zweiten mit gedrückter Cmd-Taste (⌘).': '交换需要正好选中两个音色：\n先点第一个，按住 Cmd (⌘) 再点第二个。',
@@ -8297,7 +8297,7 @@ TEXTE = {
         'Erst einen Patch wählen.': '请先选择一个音色。',
         'Karte auswerfen? Danach kann sie abgezogen werden.': '弹出存储卡？之后即可拔出。',
         'Keine JamMan-Karte': '不是 JamMan 存储卡',
-        'Datei zu lang': '文件太长',
+        'Datei zu lang. Bitte eine kürzere Aufnahme wählen.': '文件太长。请选择更短的录音。',
         'Beim Pegel bitte eine Zahl in dB eintragen (z. B. -3), oder das Feld leer lassen.': '请输入音量（dB，例如 -3），或留空。',
         'Bei Teile bitte eine ganze Zahl eintragen.': '请输入整数段数。',
         'Beim Pegel bitte eine Zahl in dB eintragen (z. B. -3).': '请输入音量（dB，例如 -3）。',
@@ -8445,7 +8445,7 @@ TEXTE = {
         "Fehler: Patch%d hat keine WAV.": "错误：音色 %d 没有 WAV。",
         "Fehler: Sicherungsordner '%s' gibt es nicht.": "错误：备份文件夹 '%s' 不存在。",
         "Fehler: in '%s' liegen keine Patch-Ordner.": "错误：'%s' 中没有音色文件夹。",
-        "Fehler: keine Sicherung mit einer Aufnahme für Patch%d in '%s'.\n  Fade-Sicherungen heißen Sicherung_<Datum>_vor_fade.": "错误：'%s' 中没有音色 %d 的录音备份。\n  淡出备份名为 Sicherung_<日期>_vor_fade。",
+        "Fehler: keine Sicherung mit einer Aufnahme für Patch%d in '%s'.\n  Fade-Sicherungen heißen Sicherung_<Datum>_vor_fade.": "错误：音色 %d 在 '%s' 中没有录音备份。\\n  淡出备份名为 Sicherung_<日期>_vor_fade。",
         "Fehler: Platz %d ist belegt (%s).\n  Zum Tauschen:  tauschen --patch %d --mit %d": "错误：位置 %d 已占用（%s）。\n  要交换：  tauschen --patch %d --mit %d",
         "Fehler: Nummern müssen zwischen 1 und %d liegen.": "错误：编号必须在 1 到 %d 之间。",
         "Fehler: '%s' ist ein Ordner, keine Datei.": "错误：'%s' 是文件夹，不是文件。",
@@ -12870,7 +12870,7 @@ def teilen_fenster(datei, haupfenster, teile=2, schwelle=35.0, min_pause=0.25,
         ziel = os.path.join(zwischer, "ganz.wav")
         if not wandle_nach_44k(datei, ziel):
             shutil.rmtree(zwischer, ignore_errors=True)
-            messagebox.showerror(T("Fehler"), T("Wellenform nicht lesbar."),
+            messagebox.showerror(T("Fehler"), T('Wellenform nicht lesbar. Bitte die Datei erneut öffnen.'),
                                  parent=haupfenster)
             return None
         wav = ziel
@@ -12878,7 +12878,7 @@ def teilen_fenster(datei, haupfenster, teile=2, schwelle=35.0, min_pause=0.25,
     if not werte or dauer <= 0:
         if zwischer:
             shutil.rmtree(zwischer, ignore_errors=True)
-        messagebox.showerror(T("Fehler"), T("Wellenform nicht lesbar."),
+        messagebox.showerror(T("Fehler"), T('Wellenform nicht lesbar. Bitte die Datei erneut öffnen.'),
                              parent=haupfenster)
         return None
 
@@ -18033,7 +18033,7 @@ def gui(karte):
         kuerzen = False
         dauer_datei = wav_info(datei)[0]
         if dauer_datei > MAX_LOOP_SEKUNDEN:
-            if not frage_ja_nein(fenster, "Datei zu lang",
+            if not frage_ja_nein(fenster, 'Datei zu lang. Bitte eine kürzere Aufnahme wählen.',
                     "Die Datei ist %.1f Minuten lang.\n\n"
                     "Der JamMan Solo XT nimmt höchstens %d Minuten pro Loop an\n"
                     "(Handbuch, Seite 60). Längere Loops erscheinen auf der Karte,\n"
@@ -18116,7 +18116,7 @@ def gui(karte):
             return
         neu = neu.strip()
         if not neu:
-            messagebox.showinfo(T("Hinweis"), T("Der Name darf nicht leer sein."))
+            messagebox.showinfo(T("Hinweis"), T('Der Name darf nicht leer sein. Bitte einen Namen eintragen.'))
             return
         if neu == alt:
             return
@@ -18221,7 +18221,7 @@ def gui(karte):
         if not datei:
             return
         if wav_info(datei)[0] <= 0:
-            messagebox.showerror(T("Fehler"), T("Die Datei ist nicht lesbar."))
+            messagebox.showerror(T("Fehler"), T('Die Datei ist nicht lesbar. Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist.'))
             return
         gewaehlt = teilen_fenster(datei, fenster)
         if not gewaehlt:
@@ -19759,7 +19759,7 @@ TEXTE["it"] = {
     'Datei aufspielen': 'Carica file',
     'Datei in N gleich lange Patches aufteilen': 'Dividi il file in N Patch di uguale durata',
     'Datei teilen': 'Dividi file',
-    'Datei zu lang': 'File troppo lungo',
+    'Datei zu lang. Bitte eine kürzere Aufnahme wählen.': 'File troppo lungo. Scegli una registrazione più breve.',
     'Datei:  %s': 'File:   %s',
     'Dateien': 'File',
     'Dateien für „speicherabbild“ und „vergleich“': 'File per «speicherabbild» e «vergleich»',
@@ -19773,7 +19773,7 @@ TEXTE["it"] = {
     'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'La struttura di questo dispositivo è già nota — non serve un rapporto.',
     'Der Bericht ließ sich nicht schreiben: %s': 'Non è stato possibile scrivere il rapporto: %s',
     'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'Il pulsante serve quando viene riconosciuto un pedale sconosciuto: in quel caso lo strumento legge solo la scheda e non scrive nulla.',
-    'Der Name darf nicht leer sein.': 'Il nome non può essere vuoto.',
+    'Der Name darf nicht leer sein. Bitte einen Namen eintragen.': 'Il nome non può essere vuoto. Inserisci un nome.',
     'Der Vorgang reagiert nicht — Fenster schließen und neu öffnen.': "L'operazione non risponde — chiudere la finestra e riaprirla.",
     'Der Zielordner ist noch nicht angelegt.': 'La cartella di destinazione non è ancora stata creata.',
     'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.': 'Lo slot di destinazione deve chiamarsi come Patch01 … Patch200, non «%s».',
@@ -19781,7 +19781,7 @@ TEXTE["it"] = {
     'Die Datei gehört nicht zur Fassung %s.': 'Il file non appartiene alla versione %s.',
     'Die Datei ist %s lang — das Pedal nimmt höchstens 10 Minuten je Loop an. Bitte im Hauptfenster kürzen oder teilen.': 'Il file dura %s — il pedale accetta al massimo 10 minuti per loop. Accorciarlo o dividerlo nella finestra principale.',
     'Die Datei ist beschädigt (%s).': 'Il file è danneggiato (%s).',
-    'Die Datei ist nicht lesbar.': 'Il file non è leggibile.',
+    'Die Datei ist nicht lesbar. Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist.': 'Il file non è leggibile. Controlla che esista ancora e non sia bloccato.',
     'Die Datei ist unvollständig: %d statt %d Bytes.': 'Il file è incompleto: %d invece di %d byte.',
     'Die Datei konnte nicht geschrieben werden: %s': 'Non è stato possibile scrivere il file: %s',
     'Die Karte hängt nicht im Rechner — nichts auszuwerfen. Steckt sie im Pedal, führt das Pedal sie nicht als Laufwerk.': 'La scheda non è inserita nel computer — niente da espellere. Se è nel pedale, il pedale non la vede come unità.',
@@ -20283,7 +20283,7 @@ TEXTE["it"] = {
     'Wdg.': 'Ripr.',
     'Welche Änderung soll zurückgenommen werden?': 'Quale modifica annullare?',
     'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)': 'Quale posizione eliminare? (ad es. 30 o Patch30)',
-    'Wellenform nicht lesbar.': "Forma d'onda non leggibile.",
+    'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.': "Forma d'onda non leggibile. Riapri il file.",
     'Werkzeug: %s': 'Strumento: %s',
     'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.': 'Sono impostazioni del dispositivo — modificale solo se sai cosa significano.',
     'Wiedergabe': 'Riproduzione',
@@ -20753,7 +20753,7 @@ TEXTE["pt"] = {
     'Datei aufspielen': 'Enviar arquivo',
     'Datei in N gleich lange Patches aufteilen': 'Dividir arquivo em N patches de igual duração',
     'Datei teilen': 'Dividir arquivo',
-    'Datei zu lang': 'Arquivo muito longo',
+    'Datei zu lang. Bitte eine kürzere Aufnahme wählen.': 'Arquivo muito longo. Escolha uma gravação mais curta.',
     'Datei:  %s': 'Arquivo:  %s',
     'Dateien': 'Arquivos',
     'Dateien für „speicherabbild“ und „vergleich“': 'Arquivos para „speicherabbild“ e „vergleich“',
@@ -20767,7 +20767,7 @@ TEXTE["pt"] = {
     'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'A estrutura deste dispositivo já é conhecida — não é preciso relatório.',
     'Der Bericht ließ sich nicht schreiben: %s': 'Não foi possível gravar o relatório: %s',
     'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'O botão é necessário quando um pedal desconhecido é detectado: então a ferramenta apenas lê o cartão e não grava nada.',
-    'Der Name darf nicht leer sein.': 'O nome não pode ficar vazio.',
+    'Der Name darf nicht leer sein. Bitte einen Namen eintragen.': 'O nome não pode ficar vazio. Digite um nome.',
     'Der Vorgang reagiert nicht — Fenster schließen und neu öffnen.': 'O processo não responde — feche a janela e abra novamente.',
     'Der Zielordner ist noch nicht angelegt.': 'A pasta de destino ainda não foi criada.',
     'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.': 'O espaço de destino deve se chamar Patch01 … Patch200, não „%s“.',
@@ -20775,7 +20775,7 @@ TEXTE["pt"] = {
     'Die Datei gehört nicht zur Fassung %s.': 'O arquivo não pertence à versão %s.',
     'Die Datei ist %s lang — das Pedal nimmt höchstens 10 Minuten je Loop an. Bitte im Hauptfenster kürzen oder teilen.': 'O arquivo tem %s — o pedal aceita no máximo 10 minutos por loop. Encurte ou divida na janela principal.',
     'Die Datei ist beschädigt (%s).': 'O arquivo está danificado (%s).',
-    'Die Datei ist nicht lesbar.': 'O arquivo não pode ser lido.',
+    'Die Datei ist nicht lesbar. Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist.': 'O arquivo não pode ser lido. Verifique se ele ainda existe e não está bloqueado.',
     'Die Datei ist unvollständig: %d statt %d Bytes.': 'O arquivo está incompleto: %d em vez de %d bytes.',
     'Die Datei konnte nicht geschrieben werden: %s': 'Não foi possível gravar o arquivo: %s',
     'Die Karte hängt nicht im Rechner — nichts auszuwerfen. Steckt sie im Pedal, führt das Pedal sie nicht als Laufwerk.': 'O cartão não está no computador — nada a ejetar. Se estiver no pedal, o pedal não o reconhece como unidade.',
@@ -21277,7 +21277,7 @@ TEXTE["pt"] = {
     'Wdg.': 'Repr.',
     'Welche Änderung soll zurückgenommen werden?': 'Qual alteração deve ser desfeita?',
     'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)': 'Qual vaga deve ser excluída? (por exemplo, 30 ou Patch30)',
-    'Wellenform nicht lesbar.': 'Forma de onda ilegível.',
+    'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.': 'Forma de onda ilegível. Abra o arquivo novamente.',
     'Werkzeug: %s': 'Ferramenta: %s',
     'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.': 'Os valores são configurações do aparelho — só altere se souber o que eles significam.',
     'Wiedergabe': 'Reprodução',
@@ -21747,7 +21747,7 @@ TEXTE["ja"] = {
     'Datei aufspielen': 'ファイルを取り込む',
     'Datei in N gleich lange Patches aufteilen': 'ファイルを同じ長さの N 個のPatchに分割',
     'Datei teilen': 'ファイルを分割',
-    'Datei zu lang': 'ファイルが長すぎます',
+    'Datei zu lang. Bitte eine kürzere Aufnahme wählen.': 'ファイルが長すぎます。短い録音を選んでください。',
     'Datei:  %s': 'ファイル:  %s',
     'Dateien': 'ファイル',
     'Dateien für „speicherabbild“ und „vergleich“': '「speicherabbild」と「vergleich」のファイル',
@@ -21761,7 +21761,7 @@ TEXTE["ja"] = {
     'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'この機器の構成は既に把握しています。レポートは不要です。',
     'Der Bericht ließ sich nicht schreiben: %s': 'レポートを書き出せませんでした: %s',
     'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'このボタンは、不明なペダルが検出されたときに必要です。その場合、ツールはカードを読むだけで、何も書き込みません。',
-    'Der Name darf nicht leer sein.': '名前を空にすることはできません。',
+    'Der Name darf nicht leer sein. Bitte einen Namen eintragen.': '名前を空にすることはできません。名前を入力してください。',
     'Der Vorgang reagiert nicht — Fenster schließen und neu öffnen.': '処理が応答しません。ウィンドウを閉じて、開き直してください。',
     'Der Zielordner ist noch nicht angelegt.': '保存先フォルダーがまだ作成されていません。',
     'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.': '移動先のスロット名は Patch01 … Patch200 の形式である必要があります（「%s」は不可）。',
@@ -21769,7 +21769,7 @@ TEXTE["ja"] = {
     'Die Datei gehört nicht zur Fassung %s.': 'このファイルはバージョン %s のものではありません。',
     'Die Datei ist %s lang — das Pedal nimmt höchstens 10 Minuten je Loop an. Bitte im Hauptfenster kürzen oder teilen.': 'ファイルの長さは %s です。ペダルはループあたり最大10分までしか受け付けません。メインウィンドウで短くするか、分割してください。',
     'Die Datei ist beschädigt (%s).': 'ファイルが壊れています（%s）。',
-    'Die Datei ist nicht lesbar.': 'ファイルを読み取れません。',
+    'Die Datei ist nicht lesbar. Bitte prüfen, ob sie noch vorhanden und nicht gesperrt ist.': 'ファイルを読み取れません。ファイルが存在し、ロックされていないか確認してください。',
     'Die Datei ist unvollständig: %d statt %d Bytes.': 'ファイルが不完全です: %d バイト（%d バイトのはず）。',
     'Die Datei konnte nicht geschrieben werden: %s': 'ファイルを書き込めませんでした: %s',
     'Die Karte hängt nicht im Rechner — nichts auszuwerfen. Steckt sie im Pedal, führt das Pedal sie nicht als Laufwerk.': 'カードがパソコンに接続されていません。取り出すものはありません。ペダルに挿している場合、ペダルはカードをドライブとして認識しません。',
@@ -22271,7 +22271,7 @@ TEXTE["ja"] = {
     'Wdg.': '再生',
     'Welche Änderung soll zurückgenommen werden?': 'どの変更を元に戻しますか？',
     'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)': 'どのプレイスを削除しますか？（例: 30 または Patch30）',
-    'Wellenform nicht lesbar.': '波形を読み取れません。',
+    'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.': '波形を読み取れません。ファイルをもう一度開いてください。',
     'Werkzeug: %s': 'ツール: %s',
     'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.': '値は本体の設定です — 意味が分かる場合のみ変更してください。',
     'Wiedergabe': '再生',
