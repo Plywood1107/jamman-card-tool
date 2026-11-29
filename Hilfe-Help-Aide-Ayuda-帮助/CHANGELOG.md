@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.143.0 — 2026-11-29
+
+### Geändert
+
+- **Einheitliche Anrede: „Sie".** Fünf Meldungen standen in der du-Form („abschicken musst du
+  selbst"), der Rest siezte. Jetzt siezt alles — geprüft von einer neuen Regel.
+- **Glossar angelegt** (`notizen/glossar.tsv`): feste Begriffe mit ihrer Fassung in sieben
+  Sprachen, **aus dem tatsächlichen Sprachgebrauch gemessen**, nicht gesetzt.
+- **Begriffe angeglichen, wo zwei Fassungen nebeneinander standen:** spanisch „ranura" → „plaza"
+  (Platz), „lista" → „setlist"; italienisch „posizione" → „posto"; portugiesisch „vaga" →
+  „posição"; chinesisch „卡片" → „卡", „列表" → „Setlist", „Patch" → „音色" (außer in
+  Geräteschreibweisen wie `Patch01`); japanisch „位置" → „スロット".
+
+### Geprüft
+
+- **Neue Prüfung `pruefe_glossar.py`**: findet Begriffe, die in einer Sprache mit **zwei
+  verschiedenen Wörtern** übersetzt sind — genau das, was sonst ein Muttersprachler finden
+  müßte. Von neun solchen Stellen sind vier übrig (chinesisch „Patch" sechsmal als Hauptwort,
+  chinesisch „列表" einmal, japanisch „位置" einmal, spanisch „lista" einmal) — sie stehen im
+  Changelog, damit sie nicht verlorengehen.
+- 30 Prüfungen im Werkzeug, 56 in der Übersetzungsprüfung, 29 in der Weblate-Regelprüfung.
+
 ## 3.142.2 — 2026-11-29
 
 ### Geändert

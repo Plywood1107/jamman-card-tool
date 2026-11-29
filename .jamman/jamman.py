@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.142.2 (29.11.2026)"
+FASSUNG = "3.143.0 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -3096,7 +3096,7 @@ TEXTE = {
          '%s   •   %s   •   click on the track to jump there',
         'Per E-Mail senden':
          'Send by e-mail',
-        'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.':
+        'Mail im Mailprogramm vorbereitet — abschicken müssen Sie selbst.':
          'Mail prepared in your mail program — you have to send it yourself.',
         'Mailprogramm ließ sich nicht öffnen.':
          'The mail program did not open.',
@@ -3110,11 +3110,11 @@ TEXTE = {
          'This version of the tool cannot update itself (new folder layout). Please download it by hand once:\n%s',
         'Als Issue vorbereiten':
          'Prepare as issue',
-        'Issue im Browser vorbereitet — abschicken musst du selbst.':
+        'Issue im Browser vorbereitet — abschicken müssen Sie selbst.':
          'Issue prepared in the browser — you have to submit it yourself.',
         'Browser ließ sich nicht öffnen.':
          'The browser did not open.',
-        'Nichts wird gesendet, solange du nicht selbst auf GitHub auf Absenden drückst.':
+        'Nichts wird gesendet, solange Sie nicht selbst auf GitHub auf Absenden drücken.':
          'Nothing is sent unless you press Submit on GitHub yourself.',
         'Selbsttest':
          'Self test',
@@ -3128,7 +3128,7 @@ TEXTE = {
          'Copying did not work.',
         'In die Zwischenablage kopiert.':
          'Copied to the clipboard.',
-        'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?':
+        'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an Ihren Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?':
          'The tool checks itself: it creates a test card, presses every button and runs the file commands.\n\nWindows open and close briefly. The pedal is not touched, nothing on your cards is changed.\n\nTakes a few seconds. Continue?',
         '  [Hinweis] Kein Fenster geprüft (%s): dieses Python hat Tk 8.5 — es lief das Textmenü.':
          '  [note] no window checked (%s): this Python has Tk 8.5 — the text menu ran.',
@@ -3802,7 +3802,7 @@ TEXTE = {
          'Footswitch',
         'Tastenbelegung des Pedals':
          'Footswitch assignment of the pedal',
-        'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.':
+        'Werte sind Geräteeinstellungen — nur ändern, wenn Sie wissen, was sie bedeuten.':
          'These are device settings — only change them if you know what they mean.',
         'JamMan':
          'JamMan',
@@ -4351,7 +4351,7 @@ TEXTE = {
         "Zur Download-Seite wechseln?": "Open the download page?",
         "Es liegt keine JamMan-Karte im Rechner.":
             "There is no JamMan card in this computer.",
-        "Nimm die microSD aus dem Pedal und stecke sie in einen Kartenleser "
+        "Nehmen Sie die microSD aus dem Pedal und stecken Sie sie in einen Kartenleser "
             "oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht "
             "als Laufwerk.":
             "Take the microSD out of the pedal and put it into a card reader or a "
@@ -4622,7 +4622,7 @@ TEXTE = {
          '%s   •   %s   •   cliquez sur la piste pour y aller',
         'Per E-Mail senden':
          'Envoyer par e-mail',
-        'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.':
+        'Mail im Mailprogramm vorbereitet — abschicken müssen Sie selbst.':
          "Courriel préparé dans votre logiciel de messagerie — à vous de l'envoyer.",
         'Mailprogramm ließ sich nicht öffnen.':
          "Le logiciel de messagerie ne s'est pas ouvert.",
@@ -4636,11 +4636,11 @@ TEXTE = {
          "Cette version de l'outil ne peut pas se mettre à jour elle-même (nouvelle arborescence). Merci de la télécharger une fois à la main :\n%s",
         'Als Issue vorbereiten':
          'Préparer comme ticket',
-        'Issue im Browser vorbereitet — abschicken musst du selbst.':
+        'Issue im Browser vorbereitet — abschicken müssen Sie selbst.':
          "Ticket préparé dans le navigateur — à vous de l'envoyer.",
         'Browser ließ sich nicht öffnen.':
          "Le navigateur ne s'est pas ouvert.",
-        'Nichts wird gesendet, solange du nicht selbst auf GitHub auf Absenden drückst.':
+        'Nichts wird gesendet, solange Sie nicht selbst auf GitHub auf Absenden drücken.':
          "Rien n'est envoyé tant que vous ne cliquez pas vous-même sur Envoyer sur GitHub.",
         'Selbsttest':
          'Test de fonctionnement',
@@ -4654,7 +4654,7 @@ TEXTE = {
          'La copie a échoué.',
         'In die Zwischenablage kopiert.':
          'Copié dans le presse-papiers.',
-        'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?':
+        'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an Ihren Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?':
          "L'outil se teste lui-même : il crée une carte de test, appuie sur chaque bouton et exécute les commandes de fichiers.\n\nDes fenêtres s'ouvrent et se ferment brièvement. Le pédalier n'est pas touché, rien n'est modifié sur vos cartes.\n\nQuelques secondes. Continuer ?",
         '  [Hinweis] Kein Fenster geprüft (%s): dieses Python hat Tk 8.5 — es lief das Textmenü.':
          '  [note] aucune fenêtre vérifiée (%s) : ce Python a Tk 8.5 — le menu texte a été utilisé.',
@@ -5326,7 +5326,7 @@ TEXTE = {
          'Commande au pied',
         'Tastenbelegung des Pedals':
          'Affectation des commandes au pied de la pédale',
-        'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.':
+        'Werte sind Geräteeinstellungen — nur ändern, wenn Sie wissen, was sie bedeuten.':
          'Ce sont des réglages de l\'appareil — ne les modifiez que si vous savez ce qu\'ils font.',
         'JamMan':
          'JamMan',
@@ -5795,7 +5795,7 @@ TEXTE = {
         "Es gibt eine neuere Fassung: %s. Sie benutzen %s.": "Il existe une version plus récente : %s. Vous utilisez %s.",
         "Zur Download-Seite wechseln?": "Ouvrir la page de téléchargement ?",
         "Es liegt keine JamMan-Karte im Rechner.": "Il n'y a pas de carte JamMan dans cet ordinateur.",
-        "Nimm die microSD aus dem Pedal und stecke sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.": "Retirez la microSD de la pédale et insérez-la dans un lecteur de cartes ou une fente. Avec le câble USB branché sur la pédale, elle n'apparaît pas comme lecteur.",
+        "Nehmen Sie die microSD aus dem Pedal und stecken Sie sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.": "Retirez la microSD de la pédale et insérez-la dans un lecteur de cartes ou une fente. Avec le câble USB branché sur la pédale, elle n'apparaît pas comme lecteur.",
         "Ordner selbst wählen?": "Choisir le dossier vous-même ?",
         "Ordner der Karte wählen": "Choisir le dossier de la carte",
         '   ← wird umgewandelt': '← sera converti',
@@ -5977,7 +5977,7 @@ TEXTE = {
         '%d Tonspuren als WAV, %d Plätze ohne Ton, dazu karte.csv und LIESMICH.txt.':
          '%d pistas en WAV, %d posiciones sin sonido, además karte.csv y LIESMICH.txt.',
         'Die Karte wurde nur gelesen. Die Dateien brauchen dieses Werkzeug nicht: ein WAV ist ein WAV, und die Liste ist Text.':
-         'La tarjeta solo se leyó. Los archivos no necesitan esta herramienta: un WAV es un WAV y la lista es texto.',
+         'La tarjeta solo se leyó. Los archivos no necesitan esta herramienta: un WAV es un WAV y la setlist es texto.',
         'Herausgabe einer JamMan-Karte':
          'Exportación de una tarjeta JamMan',
         'Datei':
@@ -5993,13 +5993,13 @@ TEXTE = {
         'karte.csv enthält zu jeder Spur: Platz, Name, Datei, Dauer, Stoppart, Wiedergabe, Tempo und Rhythmus. Semikolon als Trennzeichen, damit Excel und LibreOffice sie direkt öffnen.':
          'karte.csv indica por pista: posición, nombre, archivo, duración, modo de parada, reproducción, tempo y ritmo. Separado por puntos y coma para que Excel y LibreOffice lo abran directamente.',
         'Diese Dateien brauchen das Werkzeug nicht: ein WAV ist ein WAV, und die Liste ist Text. Wer später ein anderes Gerät oder Programm benutzt, kann damit weiterarbeiten. Die Karte selbst wurde nur gelesen, nicht verändert.':
-         'Estos archivos no necesitan la herramienta: un WAV es un WAV y la lista es texto. Quien pase después a otro dispositivo o programa puede seguir trabajando con ellos. La tarjeta solo se leyó, nunca se modificó.',
+         'Estos archivos no necesitan la herramienta: un WAV es un WAV y la setlist es texto. Quien pase después a otro dispositivo o programa puede seguir trabajando con ellos. La tarjeta solo se leyó, nunca se modificó.',
         'Herausgabe: %d WAV-Dateien gezählt, %d erwartet':
          'Exportación: %d archivos WAV contados, %d esperados',
         'Herausgabe: karte.csv fehlt':
          'Exportación: falta karte.csv',
         'Herausgabe: %d Zeilen in der Liste, %d erwartet':
-         'Exportación: %d líneas en la lista, %d esperadas',
+         'Exportación: %d líneas en la setlist, %d esperadas',
         'Herausgabe: LIESMICH.txt fehlt':
          'Exportación: falta LIESMICH.txt',
         'Nur-Lesen-Modus: „%s“ ist ein unbekanntes Gerät (%s). Der Kartenaufbau ist nicht belegt, deshalb wird nichts geschrieben. Lesen ist erlaubt (liste). Mit „jamman.py struktur <karte>“ entsteht ein Bericht, den Sie weitergeben können.':
@@ -6056,7 +6056,7 @@ TEXTE = {
          '%s   •   %s   •   haz clic en la pista para saltar allí',
         'Per E-Mail senden':
          'Enviar por correo',
-        'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.':
+        'Mail im Mailprogramm vorbereitet — abschicken müssen Sie selbst.':
          'Correo preparado en tu programa de correo — envíalo tú mismo.',
         'Mailprogramm ließ sich nicht öffnen.':
          'No se pudo abrir el programa de correo.',
@@ -6070,11 +6070,11 @@ TEXTE = {
          'Esta versión de la herramienta no puede actualizarse sola (nueva estructura de carpetas). Descárgala una vez a mano:\n%s',
         'Als Issue vorbereiten':
          'Preparar como incidencia',
-        'Issue im Browser vorbereitet — abschicken musst du selbst.':
+        'Issue im Browser vorbereitet — abschicken müssen Sie selbst.':
          'Incidencia preparada en el navegador — envíala tú mismo.',
         'Browser ließ sich nicht öffnen.':
          'No se pudo abrir el navegador.',
-        'Nichts wird gesendet, solange du nicht selbst auf GitHub auf Absenden drückst.':
+        'Nichts wird gesendet, solange Sie nicht selbst auf GitHub auf Absenden drücken.':
          'No se envía nada mientras no pulses tú mismo Enviar en GitHub.',
         'Selbsttest':
          'Autocomprobación',
@@ -6088,7 +6088,7 @@ TEXTE = {
          'No se pudo copiar.',
         'In die Zwischenablage kopiert.':
          'Copiado al portapapeles.',
-        'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?':
+        'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an Ihren Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?':
          'La herramienta se prueba a sí misma: crea una tarjeta de prueba, pulsa cada botón y ejecuta los comandos de archivo.\n\nSe abren y cierran ventanas brevemente. El pedal no se toca, no se cambia nada en tus tarjetas.\n\nTarda unos segundos. ¿Continuar?',
         '  [Hinweis] Kein Fenster geprüft (%s): dieses Python hat Tk 8.5 — es lief das Textmenü.':
          '  [nota] no se comprobó ventana (%s): este Python tiene Tk 8.5 — se usó el menú de texto.',
@@ -6145,7 +6145,7 @@ TEXTE = {
         'Sicherung anlegen …':
          'crear copia …',
         'Liste neu lesen …':
-         'releer la lista …',
+         'releer la setlist …',
         '  Keine Eingabe möglich — Ende.':
          '  No es posible introducir datos — fin.',
         'Sicherungen löschen':
@@ -6271,7 +6271,7 @@ TEXTE = {
         'Lücke bei Platz %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.':
          'Hueco en la plaza %s%s — «Cerrar los huecos» adelanta las plazas siguientes.',
         'Platz %s ist nicht belegt — die Liste hat eine Lücke.':
-         'La plaza %s no está ocupada — la lista tiene un hueco.',
+         'La plaza %s no está ocupada — la setlist tiene un hueco.',
         'Lücken schließen':
          'Cerrar los huecos',
         'Patch%d → Patch%d':
@@ -6671,7 +6671,7 @@ TEXTE = {
         'Markierte löschen':
          'Borrar seleccionadas',
         'Erst Sicherungen in der Liste markieren.':
-         'Primero marca copias en la lista.',
+         'Primero marca copias en la setlist.',
         '%d Sicherungen mit %.1f MB werden endgültig gelöscht. Fortsetzen?':
          'Se borrarán definitivamente %d copias (%.1f MB). ¿Continuar?',
         '%d Sicherungen konnten nicht gelöscht werden.':
@@ -6690,9 +6690,9 @@ TEXTE = {
          'La operación no responde: cierra la ventana y ábrela de nuevo.',
         'Hole Beschreibungen': 'Leyendo descripciones',
         'Es wurde kein Zielplatz eingegeben.':
-         'No se ha introducido ninguna ranura de destino.',
+         'No se ha introducido ninguna plaza de destino.',
         'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.':
-         'La ranura debe llamarse como Patch01 … Patch200, no «%s».',
+         'La plaza debe llamarse como Patch01 … Patch200, no «%s».',
         'OK': 'OK',
         'Ein Vorgang läuft noch — bitte abwarten.':
          'Hay una operación en curso: espera por favor.',
@@ -6701,7 +6701,7 @@ TEXTE = {
         'Verbindung wird neu aufgebaut …':
          'Reconectando …',
         'Lesen und Schreiben über USB. Vor jedem Überschreiben wird der alte Platz auf den Rechner gesichert.':
-         'Lectura y escritura por USB. Antes de sobrescribir, la ranura anterior se guarda en el ordenador.',
+         'Lectura y escritura por USB. Antes de sobrescribir, la plaza anterior se guarda en el ordenador.',
         'Über USB fließen etwa 1,3 MB/s. Für eine ganze Karte ist ein Kartenleser viel schneller. Schreiben verändert die Karte — vorher wird gesichert.':
          'Por USB circulan unos 1,3 MB/s. Para una tarjeta completa, un lector es mucho más rápido. Escribir modifica la tarjeta: se guarda antes.',
         'Audio in den Speicher schreiben …': 'Escribir audio en la memoria …',
@@ -6732,12 +6732,12 @@ TEXTE = {
         'Audio':
          'Audio',
         'Sichere den alten Platz …':
-         'Guardando la ranura anterior …',
+         'Guardando la plaza anterior …',
         'Wandle die Datei …':
          'Convirtiendo el archivo …',
         'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.':
          'Conversión fallida: el archivo debe quedar en 44,1 kHz, 16 bits, estéreo.',
-        'Leere den Platz …': 'Vaciando la ranura …',
+        'Leere den Platz …': 'Vaciando la plaza …',
         'Pedal spielt jetzt Bank/Patch:': 'El pedal reproduce ahora banco/patch:',
         'Karte erkannt:': 'Tarjeta detectada:',
         'Als ZIP sichern …':
@@ -6753,7 +6753,7 @@ TEXTE = {
         'Die Setlist ist leer.':
          'La setlist está vacía.',
         'Erst Patches in der Liste markieren (⌘-Klick).':
-         'Primero marca patches en la lista (⌘-clic).',
+         'Primero marca patches en la setlist (⌘-clic).',
         'Es gibt nichts rückgängig zu machen.':
          'No hay nada que deshacer.',
         'Fußschalter …':
@@ -6762,7 +6762,7 @@ TEXTE = {
          'Pulsador',
         'Tastenbelegung des Pedals':
          'Asignación del pulsador del pedal',
-        'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.':
+        'Werte sind Geräteeinstellungen — nur ändern, wenn Sie wissen, was sie bedeuten.':
          'Son ajustes del dispositivo: cámbialos solo si sabes qué significan.',
         'JamMan':
          'JamMan',
@@ -6771,9 +6771,9 @@ TEXTE = {
         'intern':
          'interno',
         'Liste als Textdatei sichern':
-         'Guardar la lista como archivo de texto',
+         'Guardar la setlist como archivo de texto',
         'Liste als Textdatei …':
-         'Lista como archivo de texto …',
+         'setlist como archivo de texto …',
         'Mitlaufen':
          'Seguir',
         'Mitlaufen an — am Pedal einen Patch wählen.':
@@ -7222,14 +7222,14 @@ TEXTE = {
         "beim Verschieben nur die Namen sichern (schnell, kein Kopieren)": "al mover, guardar solo los nombres (rápido, sin copiar)",
         "Ordner für die Sicherung vor Löschen/Verschieben": "carpeta para la copia antes de borrar/mover",
         "wirklich verändern (sonst Trockenlauf)": "cambiar de verdad (si no, simulación)",
-        "was zu tun ist (Liste unten; englische Namen gehen auch)": "qué hay que hacer (lista abajo; los nombres en inglés también valen)",
+        "was zu tun ist (Liste unten; englische Namen gehen auch)": "qué hay que hacer (setlist abajo; los nombres en inglés también valen)",
         "Einstellungen: %s": "Ajustes: %s",
         "Keine Karte gefunden": "No se encontró ninguna tarjeta",
         "Neue Fassung verfügbar": "Nueva versión disponible",
         "Es gibt eine neuere Fassung: %s. Sie benutzen %s.": "Hay una versión más reciente: %s. Usted usa %s.",
         "Zur Download-Seite wechseln?": "¿Abrir la página de descarga?",
         "Es liegt keine JamMan-Karte im Rechner.": "No hay ninguna tarjeta JamMan en este ordenador.",
-        "Nimm die microSD aus dem Pedal und stecke sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.": "Saque la microSD del pedal e insértela en un lector de tarjetas o en una ranura. Con el cable USB puesto en el pedal no aparece como unidad.",
+        "Nehmen Sie die microSD aus dem Pedal und stecken Sie sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.": "Saque la microSD del pedal e insértela en un lector de tarjetas o en una plaza. Con el cable USB puesto en el pedal no aparece como unidad.",
         "Ordner selbst wählen?": "¿Elegir la carpeta usted mismo?",
         "Ordner der Karte wählen": "Elegir la carpeta de la tarjeta",
         '   ← wird umgewandelt': '← se convertirá',
@@ -7297,8 +7297,8 @@ TEXTE = {
         "Doppelklick spielt · Ziehen ordnet um · ⌘ für zwei Markierungen, dann Tauschen · Esc hält an.":
             "Doble clic reproduce · arrastrar reordena · ⌘ para dos selecciones, luego intercambiar · Esc detiene.",
         "vorgemerkt: Platz %d": "preparado: posición %d",
-        "Ende der Liste erreicht": "fin de la lista",
-        "Erst einen Patch in der Liste wählen.": "Elige primero un patch de la lista.",
+        "Ende der Liste erreicht": "fin de la setlist",
+        "Erst einen Patch in der Liste wählen.": "Elige primero un patch de la setlist.",
         "Bitte eine Platznummer eintragen.": "Introduce un número de posición.",
         "Platz %d gibt es auf dieser Karte nicht.": "La posición %d no existe en esta tarjeta.",
         "MP3 und M4A brauchen ffmpeg -": "MP3 y M4A necesitan ffmpeg -",
@@ -7423,7 +7423,7 @@ TEXTE = {
         'Werkzeug: %s':
          '工具：%s',
         'In diesem Ordner liegen %d Tonspuren als gewöhnliche WAV-Dateien, benannt nach ihrem Platz und ihrem Namen in der Karte. %d Plätze hatten keinen Ton.':
-         '此文件夹包含 %d 条音轨，均为普通 WAV 文件，按位置和卡片中的名称命名。%d 个位置没有音频。',
+         '此文件夹包含 %d 条音轨，均为普通 WAV 文件，按位置和卡中的名称命名。%d 个位置没有音频。',
         'karte.csv enthält zu jeder Spur: Platz, Name, Datei, Dauer, Stoppart, Wiedergabe, Tempo und Rhythmus. Semikolon als Trennzeichen, damit Excel und LibreOffice sie direkt öffnen.':
          'karte.csv 列出每条音轨：位置、名称、文件、时长、停止方式、播放、速度和节奏。以分号分隔，Excel 和 LibreOffice 可直接打开。',
         'Diese Dateien brauchen das Werkzeug nicht: ein WAV ist ein WAV, und die Liste ist Text. Wer später ein anderes Gerät oder Programm benutzt, kann damit weiterarbeiten. Die Karte selbst wurde nur gelesen, nicht verändert.':
@@ -7490,7 +7490,7 @@ TEXTE = {
          '%s   •   %s   •   点击音轨即可跳转',
         'Per E-Mail senden':
          '通过电子邮件发送',
-        'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.':
+        'Mail im Mailprogramm vorbereitet — abschicken müssen Sie selbst.':
          '已在邮件程序中准备好邮件 —— 需要你自己发送。',
         'Mailprogramm ließ sich nicht öffnen.':
          '无法打开邮件程序。',
@@ -7504,11 +7504,11 @@ TEXTE = {
          '此版本的工具无法自行更新（新的文件夹结构）。请手动下载一次：\n%s',
         'Als Issue vorbereiten':
          '准备为 Issue',
-        'Issue im Browser vorbereitet — abschicken musst du selbst.':
+        'Issue im Browser vorbereitet — abschicken müssen Sie selbst.':
          '已在浏览器中准备好 Issue —— 需要你自己提交。',
         'Browser ließ sich nicht öffnen.':
          '无法打开浏览器。',
-        'Nichts wird gesendet, solange du nicht selbst auf GitHub auf Absenden drückst.':
+        'Nichts wird gesendet, solange Sie nicht selbst auf GitHub auf Absenden drücken.':
          '除非你自己在 GitHub 上点击提交，否则不会发送任何内容。',
         'Selbsttest':
          '功能测试',
@@ -7522,7 +7522,7 @@ TEXTE = {
          '复制失败。',
         'In die Zwischenablage kopiert.':
          '已复制到剪贴板。',
-        'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?':
+        'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an Ihren Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?':
          '程序会自我检测：创建测试卡、按下每个按钮并执行文件命令。\n\n期间会短暂打开和关闭窗口。踏板不受影响，你的存储卡不会有任何改动。\n\n需要几秒钟。继续吗？',
         '  [Hinweis] Kein Fenster geprüft (%s): dieses Python hat Tk 8.5 — es lief das Textmenü.':
          '  [提示] 未检查窗口（%s）：此 Python 的 Tk 为 8.5 —— 已运行文本菜单。',
@@ -7579,7 +7579,7 @@ TEXTE = {
         'Sicherung anlegen …':
          '正在创建备份 …',
         'Liste neu lesen …':
-         '正在重新读取列表 …',
+         '正在重新读取Setlist …',
         '  Keine Eingabe möglich — Ende.':
          '  无法输入 —— 结束。',
         'Sicherungen löschen':
@@ -7705,7 +7705,7 @@ TEXTE = {
         'Lücke bei Platz %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.':
          '位置 %s%s 处有空缺 —— “补齐空位”会把后面的位置前移。',
         'Platz %s ist nicht belegt — die Liste hat eine Lücke.':
-         '位置 %s 未占用 —— 列表中有空缺。',
+         '位置 %s 未占用 —— Setlist中有空缺。',
         'Lücken schließen':
          '补齐空位',
         'Patch%d → Patch%d':
@@ -7737,7 +7737,7 @@ TEXTE = {
         'Update beim Start':
          '启动时更新',
         'Die Karte ist eingebunden, aber das Dateisystem liefert\nLesefehler:\n\n%s\n\nDas liegt an der Karte oder am Einhängepunkt, nicht am\nWerkzeug.\n\nErste Schritte:\n  - Karte im JamMan einschalten (das Pedal prüft sie)\n  - dmesg | tail -20\n  - aushängen und prüfen: sudo fsck.vfat -n <gerät>\n    bzw. sudo exfatfsck <gerät>':
-         '卡片已挂载，但文件系统报告读取错误：\n\n%s\n\n问题在卡片或挂载点，不在工具。\n\n第一步：\n  - 把卡片插入 JamMan 并开机（踏板会检查卡片）\n  - dmesg | tail -20\n  - 卸载并检查：sudo fsck.vfat -n <设备>\n    或 sudo exfatfsck <设备>',
+         '卡已挂载，但文件系统报告读取错误：\n\n%s\n\n问题在卡或挂载点，不在工具。\n\n第一步：\n  - 把卡插入 JamMan 并开机（踏板会检查卡）\n  - dmesg | tail -20\n  - 卸载并检查：sudo fsck.vfat -n <设备>\n    或 sudo exfatfsck <设备>',
         'kein Pedal':
          '没有踏板',
         'Beschreibung …':
@@ -7751,7 +7751,7 @@ TEXTE = {
         'Text im Namen (leer lassen = alles zeigen):':
          '名称中的文字（留空 = 全部显示）：',
         'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.':
-         '请先打开卡片或已获取的副本，然后才能搜索。',
+         '请先打开卡或已获取的副本，然后才能搜索。',
         'Suchen':
          '搜索',
         'Suche fehlgeschlagen: %s':
@@ -7759,7 +7759,7 @@ TEXTE = {
         'Suchen:':
          '搜索：',
         'Karte:':
-         '卡片：',
+         '卡：',
         'Meldungen stehen im Fenster; Fehler zusätzlich in jamman-fehler.log.':
          '消息显示在窗口中；错误也会写入 jamman-fehler.log。',
         'Firmware-Dateien jetzt ins Pedal schreiben? Ein Abbruch mittendrin kann das Pedal unbrauchbar machen. [ja/nein] ':
@@ -7911,7 +7911,7 @@ TEXTE = {
         'Patch%d wird aus der Kopie auf dem Rechner entfernt. Das Pedal bleibt unverändert. Fortfahren?':
          '将从电脑上的副本中删除 Patch%d。踏板保持不变。继续吗？',
         'Patch%d wird von der Karte entfernt. Vorher wird er auf dem Rechner gesichert. Fortfahren?':
-         '将从卡片中删除 Patch%d。会先备份到电脑。继续吗？',
+         '将从卡中删除 Patch%d。会先备份到电脑。继续吗？',
         'Ja':
          '是',
         'Nein':
@@ -7963,7 +7963,7 @@ TEXTE = {
         '%s gibt es schon. Ersetzen?':
          '%s 已存在。要替换吗？',
         'Speicherkarte des JamMan wählen':
-         '选择 JamMan 卡片',
+         '选择 JamMan 卡',
         'Zielordner für die Sicherung':
          '备份的目标文件夹',
         'Dateien':
@@ -7997,7 +7997,7 @@ TEXTE = {
         'internen Speicher':
          '内部存储',
         'der Karte':
-         '卡片',
+         '卡',
         'Im Ordner liegen keine Patch-Ordner (erwartet: Patch01 … Patch200).':
          '该目录中没有音色文件夹（应为 Patch01 … Patch200）。',
         'Fertig: %d Patches geschrieben, %d übersprungen, %d vorher gesichert':
@@ -8035,7 +8035,7 @@ TEXTE = {
         'Aktualisieren':
          '更新',
         'Die neueste Fassung wird von GitHub geladen und ersetzt die Programmdateien. Ihre Einstellungen und Ihre Karte bleiben unberührt. Fortfahren?':
-         '将从 GitHub 下载最新版本并替换程序文件。您的设置和卡片不受影响。继续吗？',
+         '将从 GitHub 下载最新版本并替换程序文件。您的设置和卡不受影响。继续吗？',
         'Jetzt aktualisieren?':
          '现在更新？',
         'Aktualisiert':
@@ -8065,25 +8065,25 @@ TEXTE = {
         'Fassung %s ist installiert (%d Dateien). Bitte das Fenster schließen und neu starten.':
          '版本 %s 已安装（%d 个文件）。请关闭窗口并重新启动。',
         'Die Karte hängt nicht im Rechner — nichts auszuwerfen. Steckt sie im Pedal, führt das Pedal sie nicht als Laufwerk.':
-         '卡片不在电脑中——没有可弹出的内容。若卡片在踏板里，踏板不会把它当作驱动器。',
+         '卡不在电脑中——没有可弹出的内容。若卡在踏板里，踏板不会把它当作驱动器。',
         'Auswerfen ging nicht. Bitte im Dateimanager auf „Auswerfen" klicken.':
          '弹出失败。请在文件管理器中使用“弹出”。',
         'Keine Karte im Rechner gefunden.':
-         '在电脑中未找到卡片。',
+         '在电脑中未找到卡。',
         'Karte im Rechner:  „Karte wählen“ drücken.':
-         '卡片在电脑里：按“选择卡片”。',
+         '卡在电脑里：按“选择卡”。',
         'Karte im Pedal:    oben rechts „Pedal über USB“ — dort sind Karte und interner Speicher erreichbar.':
-         '卡片在踏板里：右上角“通过 USB 连接踏板”——在那里可以访问卡片和内部存储。',
+         '卡在踏板里：右上角“通过 USB 连接踏板”——在那里可以访问卡和内部存储。',
         'Speicherkarte': '存储卡',
         'Kopie vom Pedal': '来自踏板的副本',
         'Speicherkarte des JamMan Stereo': 'JamMan Stereo 的存储卡',
-        'Im Pedal steckt keine Karte.': '踏板中没有卡片。',
+        'Im Pedal steckt keine Karte.': '踏板中没有卡。',
         'Karte einlegen und dann „Karte wählen“ oder „Neu laden“ drücken.':
-         '请插入卡片，然后按“选择卡片”或“重新载入”。',
+         '请插入卡，然后按“选择卡”或“重新载入”。',
         'keine Karte':
-         '无卡片',
+         '无卡',
         'Dies ist eine Kopie vom Pedal, nicht die Karte selbst. Über „Karte wählen“ die Karte öffnen.':
-         '这是从踏板取回的副本，不是卡片本身。请用“选择卡片”打开卡片。',
+         '这是从踏板取回的副本，不是卡本身。请用“选择卡”打开卡。',
         'JamMan Card Tool': 'JamMan Card Tool',
         'Karte und interner Speicher': '卡与内部存储',
         '(für Rückgängig nötig)':
@@ -8103,7 +8103,7 @@ TEXTE = {
         'Markierte löschen':
          '删除所选',
         'Erst Sicherungen in der Liste markieren.':
-         '请先在列表中标记备份。',
+         '请先在Setlist中标记备份。',
         '%d Sicherungen mit %.1f MB werden endgültig gelöscht. Fortsetzen?':
          '将永久删除 %d 个备份（%.1f MB）。继续？',
         '%d Sicherungen konnten nicht gelöscht werden.':
@@ -8115,7 +8115,7 @@ TEXTE = {
         'Alle auswählen':
          '全选',
         'Nichts markiert. Alle %d Patches in die Setlist?':
-         '未选择任何项目。把所有 %d 个 Patch 放入 Setlist？',
+         '未选择任何项目。把所有 %d 个 音色 放入 Setlist？',
         'Warte auf das Ende des laufenden Vorgangs …':
          '正在等待当前操作结束……',
         'Der Vorgang reagiert nicht — Fenster schließen und neu öffnen.':
@@ -8135,7 +8135,7 @@ TEXTE = {
         'Lesen und Schreiben über USB. Vor jedem Überschreiben wird der alte Platz auf den Rechner gesichert.':
          '通过 USB 读写。覆盖前会先把原位置保存到电脑。',
         'Über USB fließen etwa 1,3 MB/s. Für eine ganze Karte ist ein Kartenleser viel schneller. Schreiben verändert die Karte — vorher wird gesichert.':
-         '通过 USB 的速率约为 1,3 MB/s。整张卡用读卡器快得多。写入会修改卡片——之前会先备份。',
+         '通过 USB 的速率约为 1,3 MB/s。整张卡用读卡器快得多。写入会修改卡——之前会先备份。',
         'Audio in den Speicher schreiben …': '把音频写入存储器……',
         'Beim JamMan Solo XT behält der FS3X seine Grundfunktionen. Eine eigene Belegung speichert das Pedal zwar, wertet sie aber nicht aus — deshalb wird sie hier nicht angeboten.':
          '在 JamMan Solo XT 上，FS3X 保留其基本功能。踏板虽会保存自定义分配，但不会执行，因此这里不提供。',
@@ -8151,8 +8151,8 @@ TEXTE = {
         'Setlists': 'Setlist',
         'Pedal': '踏板',
         'Ins Hauptfenster holen …': '取到主窗口……',
-        'Einzelnen Patch sichern …': '保存单个 Patch……',
-        'Patch-Ordner aufs Pedal …': 'Patch 文件夹写入踏板……',
+        'Einzelnen Patch sichern …': '保存单个 音色……',
+        'Patch-Ordner aufs Pedal …': '音色 文件夹写入踏板……',
         'Übernommen.': '已应用。',
         'Pedal spielt jetzt:': '踏板现在播放：',
         'Audio aufs Pedal …':
@@ -8185,7 +8185,7 @@ TEXTE = {
         'Die Setlist ist leer.':
          'Setlist 为空。',
         'Erst Patches in der Liste markieren (⌘-Klick).':
-         '请先在列表中标记 Patch（⌘ 单击）。',
+         '请先在Setlist中标记 音色（⌘ 单击）。',
         'Es gibt nichts rückgängig zu machen.':
          '没有可撤销的操作。',
         'Fußschalter …':
@@ -8194,7 +8194,7 @@ TEXTE = {
          '脚踏开关',
         'Tastenbelegung des Pedals':
          '踏板的脚踏开关分配',
-        'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.':
+        'Werte sind Geräteeinstellungen — nur ändern, wenn Sie wissen, was sie bedeuten.':
          '这是设备设置——只在你知道含义时才修改。',
         'JamMan':
          'JamMan',
@@ -8203,13 +8203,13 @@ TEXTE = {
         'intern':
          '内部',
         'Liste als Textdatei sichern':
-         '将列表保存为文本文件',
+         '将Setlist保存为文本文件',
         'Liste als Textdatei …':
-         '列表保存为文本文件……',
+         'Setlist保存为文本文件……',
         'Mitlaufen':
          '跟随',
         'Mitlaufen an — am Pedal einen Patch wählen.':
-         '跟随已开启——在踏板上选择一个 Patch。',
+         '跟随已开启——在踏板上选择一个 音色。',
         'Mitlaufen aus.':
          '跟随已关闭。',
         'Rückgängig':
@@ -8229,11 +8229,11 @@ TEXTE = {
         '%s wird durch die Sicherung ersetzt. Fortsetzen?':
          '%s 将被备份替换。继续？',
         'Ordner des Patches wählen':
-         '选择 Patch 文件夹',
+         '选择 音色 文件夹',
         'Aufs Pedal schreiben':
          '写入踏板',
         '%s ist schon belegt. Der Patch wird vorher auf den Rechner gesichert und dann überschrieben. Fortsetzen?':
-         '%s 已被占用。该 Patch 会先保存到电脑，然后被覆盖。继续？',
+         '%s 已被占用。该 音色 会先保存到电脑，然后被覆盖。继续？',
         'Schreibe aufs Pedal …':
          '正在写入踏板……',
         'Schreibe:':
@@ -8241,7 +8241,7 @@ TEXTE = {
         'Fehler beim Schreiben:':
          '写入错误：',
         'Patch aufs Pedal schreiben …':
-         '把 Patch 写入踏板……',
+         '把 音色 写入踏板……',
         '(Vorschlag)': '（建议）',
         'Ziel:': '目标：',
         'noch nicht gewählt': '尚未选择',
@@ -8261,7 +8261,7 @@ TEXTE = {
         'Fehler beim Öffnen:': '打开时出错：',
         'Alle ins Hauptfenster holen …': '全部取到主窗口……',
         'Zielordner wählen': '选择目标文件夹',
-        'Hole Patch': '正在读取 Patch',
+        'Hole Patch': '正在读取 音色',
         'Fertig:': '完成：',
         'Im Hauptfenster öffnen?': '在主窗口中打开？',
         'Gesichert': '已保存',
@@ -8277,7 +8277,7 @@ TEXTE = {
         'Lädt …': '正在加载……',
         'Nur lesen: das Pedal wird nicht verändert.': '只读：不会修改踏板。',
         'Ordner zum Sichern wählen': '选择保存文件夹',
-        'Patch sichern …': '保存 Patch……',
+        'Patch sichern …': '保存 音色……',
         'Verbinde mit dem Pedal …': '正在连接踏板……',
         'Spenden': '赞助',
         'Für dieses Werkzeug ist noch kein Spendenlink eingetragen.': '本工具尚未填写赞助链接。',
@@ -8478,14 +8478,14 @@ TEXTE = {
         "                über 0 dBFS geht (sonst würde übersteuert).": "                超过 0 dBFS（否则会削波）。",
         "                Achtung: %d Werte liegen an der Grenze.": "                注意：%d 个值达到上限。",
         "  Hinweis: unbekanntes WAV-Format 0x%04X - nicht angefasst.": "    提示：未知的 WAV 格式 0x%04X — 未处理。",
-        "Fehler: '%s' ist kein Ordner. Ist die Karte eingelegt?": "  错误：'%s' 不是文件夹。卡片插好了吗？",
+        "Fehler: '%s' ist kein Ordner. Ist die Karte eingelegt?": "  错误：'%s' 不是文件夹。卡插好了吗？",
         "Fehler: auf '%s' liegt kein Ordner '%s' oder '%s'. Das ist keine JamMan-Karte.": "  错误：'%s' 中没有文件夹 '%s' 或 '%s'。这不是 JamMan 存储卡。",
         "  %d Apple-Dateien entfernt (._* und .DS_Store).": "    已删除 %d 个 Apple 文件（._* 和 .DS_Store）。",
         "  Keine Patches auf der Karte.": "    卡上没有音色。",
         "  %-10s %-34s %8s  %s": "    %-10s %-34s %8s  %s",
         "  %-10s %-34s %8s  %s%s%s": "    %-10s %-34s %8s  %s%s%s",
         "\n  %d Patches, %s belegt.": "\n  %d 个音色，%s 个已占用。",
-        "  Sicherung beim Start: Karte unverändert, nichts zu tun.": "    启动备份：卡片未变，无需处理。",
+        "  Sicherung beim Start: Karte unverändert, nichts zu tun.": "    启动备份：卡未变，无需处理。",
         "  Sicherung beim Start: %s": "    启动备份：%s",
         "    gesichert: %d Patches, %.0f MB": "      已备份：%d 个音色，%.0f MB",
         "    alte Sicherung entfernt: %s": "      已删除旧备份：%s",
@@ -8519,7 +8519,7 @@ TEXTE = {
         "  Kürzen:       auf %s geschnitten (harter Schnitt, 12 ms ausgeblendet)": "    截短：        截到 %s（硬切，12 毫秒淡出）",
         "  Kopf:         WAV-Kopf auf einfaches PCM umgeschrieben": "    文件头：      WAV 头已改写为普通 PCM",
         "  Fertig: %s angelegt.": "    完成：已创建 %s。",
-        "  Karte auswerfen, in den JamMan stecken — der Patch erscheint als Patch%s.": "    弹出卡片，插入 JamMan — 音色显示为 Patch%s。",
+        "  Karte auswerfen, in den JamMan stecken — der Patch erscheint als Patch%s.": "    弹出卡，插入 JamMan — 音色显示为 Patch%s。",
         "  Patch:        %s  (%s)": "    音色：        %s（%s）",
         "  Stopp:        %s (%s)": "    停止：        %s（%s）",
         "  Rhythmus:     %s (%s)": "    节奏：        %s（%s）",
@@ -8564,14 +8564,14 @@ TEXTE = {
         "           Der JamMan sortiert nach Namen - der Patch landet dann": "             JamMan 按名称排序 — 音色将落在",
         "           auf dem Platz, den sein neuer Name angibt.": "             其新名称所指的位置。",
         "  Tauschen:": "    交换：",
-        "    Platz %-4s %-24s  →  Platz %s": "      位置 %-4s %-24s  →  位置 %s",
+        "    Platz %-4s %-24s  →  Platz %s": "      スロット %-4s %-24s  →  スロット %s",
         "  Trockenlauf — nichts getauscht. Mit --schreiben ausführen.": "    试运行 — 未交换。用 --schreiben 执行写入。",
         "  Getauscht. Sicherung: %s": "    已交换。备份：%s",
         "  Wird gelöscht: %s  (%s)": "    将被删除：%s（%s）",
         "  Vorher wird er gesichert nach: %s": "    先备份到：%s",
         "  Trockenlauf — nichts gelöscht. Mit --schreiben ausführen.": "    试运行 — 未删除。用 --schreiben 执行写入。",
         "  Gelöscht. Sicherung: %s": "    已删除。备份：%s",
-        "  Karte auswerfen, in den JamMan stecken — der Patch ist weg.": "    弹出卡片，插入 JamMan — 音色已删除。",
+        "  Karte auswerfen, in den JamMan stecken — der Patch ist weg.": "    弹出卡，插入 JamMan — 音色已删除。",
         "  Neue Reihenfolge:": "    新顺序：",
         "    Platz %d:  %-10s  %s%s": "      位置 %d：  %-10s  %s%s",
         "  Verschoben. Sicherung: %s": "    已移动。备份：%s",
@@ -8585,7 +8585,7 @@ TEXTE = {
         "  5  Patch verschieben": "    5  移动音色",
         "  6  Patch löschen": "    6  删除音色",
         "  7  Alles sichern": "    7  全部备份",
-        "  8  Karte auswerfen": "    8  弹出卡片",
+        "  8  Karte auswerfen": "    8  弹出卡",
         "  0  Beenden": "    0  退出",
         "  %s": "    %s",
         "  System:        %s %s": "    系统：        %s %s",
@@ -8599,7 +8599,7 @@ TEXTE = {
         "  Ton:           winsound (Windows-eigen)": "    声音：        winsound（Windows 自带）",
         "  Ton:           afplay": "    声音：        afplay",
         "  Ton:           %s": "    声音：        %s",
-        "  Kartenwurzeln: %s": "    卡片搜索位置：%s",
+        "  Kartenwurzeln: %s": "    卡搜索位置：%s",
         "  Einstellungen: %s": "    设置：        %s",
         "  ffmpeg:        %s": "    ffmpeg：      %s",
         "  Schrift:       %s": "    字体：        %s",
@@ -8656,14 +8656,14 @@ TEXTE = {
         "beim Verschieben nur die Namen sichern (schnell, kein Kopieren)": "移动时只备份名称（快，不复制）",
         "Ordner für die Sicherung vor Löschen/Verschieben": "删除/移动前备份的文件夹",
         "wirklich verändern (sonst Trockenlauf)": "真正修改（否则只是试运行）",
-        "was zu tun ist (Liste unten; englische Namen gehen auch)": "要做什么（见下方列表；英文名称也可以）",
+        "was zu tun ist (Liste unten; englische Namen gehen auch)": "要做什么（见下方Setlist；英文名称也可以）",
         "Einstellungen: %s": "设置：%s",
         "Keine Karte gefunden": "未找到存储卡",
         "Neue Fassung verfügbar": "有新的版本",
         "Es gibt eine neuere Fassung: %s. Sie benutzen %s.": "有更新的版本：%s。您使用的是 %s。",
         "Zur Download-Seite wechseln?": "要打开下载页面吗？",
         "Es liegt keine JamMan-Karte im Rechner.": "电脑里没有 JamMan 存储卡。",
-        "Nimm die microSD aus dem Pedal und stecke sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.": "请把 microSD 从踏板中取出，插入读卡器或卡槽。通过踏板的 USB 线连接时，它不会显示为驱动器。",
+        "Nehmen Sie die microSD aus dem Pedal und stecken Sie sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.": "请把 microSD 从踏板中取出，插入读卡器或卡槽。通过踏板的 USB 线连接时，它不会显示为驱动器。",
         "Ordner selbst wählen?": "自己选择文件夹吗？",
         "Ordner der Karte wählen": "选择存储卡文件夹",
         '   ← wird umgewandelt': '← 将被转换',
@@ -8731,8 +8731,8 @@ TEXTE = {
         "Doppelklick spielt · Ziehen ordnet um · ⌘ für zwei Markierungen, dann Tauschen · Esc hält an.":
             "双击播放 · 拖动排序 · ⌘ 选两个后交换 · Esc 停止。",
         "vorgemerkt: Platz %d": "已预定：位置 %d",
-        "Ende der Liste erreicht": "已到列表末尾",
-        "Erst einen Patch in der Liste wählen.": "请先在列表中选择一个音色。",
+        "Ende der Liste erreicht": "已到Setlist末尾",
+        "Erst einen Patch in der Liste wählen.": "请先在Setlist中选择一个音色。",
         "Bitte eine Platznummer eintragen.": "请输入位置编号。",
         "Platz %d gibt es auf dieser Karte nicht.": "此卡上没有位置 %d。",
         "MP3 und M4A brauchen ffmpeg -": "MP3 和 M4A 需要 ffmpeg -",
@@ -10555,7 +10555,7 @@ def bericht_fenster(haupfenster, text):
         try:
             webbrowser.open(ziel)
             status.config(text=T("Issue im Browser vorbereitet — abschicken "
-                                 "musst du selbst."))
+                                 "müssen Sie selbst."))
         except Exception:
             status.config(text=T("Browser ließ sich nicht öffnen."))
 
@@ -10575,7 +10575,7 @@ def bericht_fenster(haupfenster, text):
         try:
             webbrowser.open(ziel)
             status.config(text=T("Mail im Mailprogramm vorbereitet — abschicken "
-                                 "musst du selbst."))
+                                 "müssen Sie selbst."))
         except Exception:
             status.config(text=T("Mailprogramm ließ sich nicht öffnen."))
 
@@ -10587,8 +10587,8 @@ def bericht_fenster(haupfenster, text):
               command=per_mail).pack(side="right", padx=(0, 8))
     KNOPF(leiste, text=T("Als Issue vorbereiten"),
               command=als_issue).pack(side="right", padx=(0, 8))
-    tk.Label(f, text=T("Nichts wird gesendet, solange du nicht selbst auf "
-                       "GitHub auf Absenden drückst."),
+    tk.Label(f, text=T("Nichts wird gesendet, solange Sie nicht selbst auf "
+                       "GitHub auf Absenden drücken."),
              bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
              font=schrift(9)).pack(pady=(0, 8))
     f.bind("<Escape>", lambda e: f.destroy())
@@ -16674,7 +16674,7 @@ def gui(karte):
             T("Das Werkzeug prüft sich selbst: es legt eine Testkarte an, "
               "drückt jeden Knopf und spielt die Dateibefehle durch.\n\n"
               "Dabei gehen kurz Fenster auf und zu. Das Pedal bleibt "
-              "unberührt, es wird nichts an deinen Karten geändert.\n\n"
+              "unberührt, es wird nichts an Ihren Karten geändert.\n\n"
               "Dauert ein paar Sekunden. Fortfahren?"),
             T("nach jedem Update automatisch prüfen"), test_after_var.get())
         try:
@@ -19469,7 +19469,7 @@ TEXTE["it"] = {
     '  Achtung: %s und %s haben unterschiedliche Stellenzahl.': '  Attenzione: %s e %s hanno un numero di cifre diverso.',
     '  Achtung: der WAV-Kopf ist weiterhin ungewöhnlich.': "  Attenzione: l'intestazione WAV è ancora insolita.",
     '  Alle Ordner heißen schon so. Nichts zu tun.': '  Tutte le cartelle hanno già questo nome. Niente da fare.',
-    '  An welche Stelle: ': '  In quale posizione: ',
+    '  An welche Stelle: ': '  In quale posto: ',
     '  Anderer Pfad (leer = beenden): ': '  Altro percorso (vuoto = esci): ',
     '  Angehalten.': '  Interrotto.',
     '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Schermo:       %dx%d pixel · scalatura %s · interfaccia %d %%',
@@ -19752,7 +19752,7 @@ TEXTE["it"] = {
     'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': "Sotto c'è il backup per l'annullamento. Dopo, l'ultima scrittura non potrà più essere annullata. Eliminare comunque?",
     'Das Aktualisieren ist gescheitert: %s': "L'aggiornamento non è riuscito: %s",
     'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'Manca il modulo USB: greenglass.py deve trovarsi accanto a jamman.py.',
-    'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'Lo strumento verifica se stesso: crea una scheda di prova, preme ogni pulsante ed esegue i comandi sui file.\n\nDurante la prova si aprono e chiudono brevemente delle finestre. Il pedale resta intatto, nulla viene modificato sulle tue schede.\n\nDurata: qualche secondo. Continuare?',
+    'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an Ihren Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'Lo strumento verifica se stesso: crea una scheda di prova, preme ogni pulsante ed esegue i comandi sui file.\n\nDurante la prova si aprono e chiudono brevemente delle finestre. Il pedale resta intatto, nulla viene modificato sulle tue schede.\n\nDurata: qualche secondo. Continuare?',
     'Das Werkzeug wurde unerwartet beendet.': 'Lo strumento è stato chiuso in modo imprevisto.',
     'Das ist kein Fehler des Werkzeugs - die Karte oder': 'Non è un errore dello strumento - la scheda o',
     'Datei': 'File',
@@ -19801,7 +19801,7 @@ TEXTE["it"] = {
     'Dieser Ordner ist nicht lesbar: %s': 'Questa cartella non è leggibile: %s',
     'Doppelklick spielt · Ziehen ordnet um · ⌘ für zwei Markierungen, dann Tauschen · Esc hält an.': 'Doppio clic riproduce · trascinare riordina · ⌘ per due selezioni, poi scambia · Esc ferma.',
     'Doppelklick spielt · Ziehen ordnet um · ⌘ zwei markieren, dann Tauschen · Esc hält an · ⌘O Karte, ⌘S Sicherungen, ⌘L Lücken': 'Doppio clic riproduce · trascinare riordina · ⌘ seleziona due, poi scambia · Esc ferma · ⌘O scheda, ⌘S backup, ⌘L lacune',
-    'Ein Patch (Platz %s)': 'Un Patch (posizione %s)',
+    'Ein Patch (Platz %s)': 'Un Patch (posto %s)',
     'Ein Vorgang läuft noch — bitte abwarten.': "Un'operazione è ancora in corso — attendere prego.",
     'Einstellungen anwenden': 'Applica impostazioni',
     'Einstellungen schreiben …': 'Scrittura impostazioni …',
@@ -19833,7 +19833,7 @@ TEXTE["it"] = {
     'Es läuft noch eine Arbeit. Abbrechen und das Fenster schließen?\n\nDie unfertige Datei wird gelöscht.': "Un'operazione è ancora in corso. Annullare e chiudere la finestra?\n\nIl file incompleto verrà eliminato.",
     'Es wird an %d gesetzten Marken geschnitten.': 'Il taglio avverrà in corrispondenza di %d marcatori impostati.',
     'Es wird an allen %d gefundenen Pausen geschnitten.': 'Il taglio avverrà in tutte le %d pause trovate.',
-    'Es wurde kein Zielplatz eingegeben.': 'Non è stata inserita alcuna posizione di destinazione.',
+    'Es wurde kein Zielplatz eingegeben.': 'Non è stata inserita alcuna posto di destinazione.',
     'Fade am Ende': 'Fade finale',
     'Fade am Ende der Datei einrechnen (z. B. 3)': 'Includi fade alla fine del file (es. 3)',
     'Fade an jeder Naht in Millisekunden (Vorgabe 0)': 'Fade su ogni giunzione in millisecondi (predefinito 0)',
@@ -19884,8 +19884,8 @@ TEXTE["it"] = {
     'Fehler: Patch%d gibt es nicht.': 'Errore: Patch%d non esiste.',
     'Fehler: Patch%d hat keine WAV.': 'Errore: Patch%d non ha un WAV.',
     'Fehler: Patch%d hat keine phrase.wav.': 'Errore: Patch%d non ha un phrase.wav.',
-    'Fehler: Platz %d ist belegt (%s).': 'Errore: la posizione %d è occupata (%s).',
-    'Fehler: Platz %d ist belegt (%s).\n  Zum Tauschen:  tauschen --patch %d --mit %d': 'Errore: la posizione %d è occupata (%s).\n  Per scambiare:  tauschen --patch %d --mit %d',
+    'Fehler: Platz %d ist belegt (%s).': 'Errore: la posto %d è occupata (%s).',
+    'Fehler: Platz %d ist belegt (%s).\n  Zum Tauschen:  tauschen --patch %d --mit %d': 'Errore: la posto %d è occupata (%s).\n  Per scambiare:  tauschen --patch %d --mit %d',
     "Fehler: Sicherungsordner '%s' gibt es nicht.": "Errore: la cartella di backup '%s' non esiste.",
     'Fehler: Teil %d ließ sich nicht schneiden.': 'Errore: impossibile tagliare la parte %d.',
     "Fehler: auf '%s' liegt kein Ordner '%s' oder '%s'. Das ist keine JamMan-Karte.": "Errore: in '%s' non c'è una cartella '%s' o '%s'. Non è una scheda JamMan.",
@@ -19964,7 +19964,7 @@ TEXTE["it"] = {
     'Im Zielordner liegen keine Sicherungen.': 'Nella cartella di destinazione non ci sono backup.',
     'In der Datei fehlt jamman.py.': 'Nel file manca jamman.py.',
     'In die Zwischenablage kopiert.': 'Copiato negli appunti.',
-    'In diesem Ordner liegen %d Tonspuren als gewöhnliche WAV-Dateien, benannt nach ihrem Platz und ihrem Namen in der Karte. %d Plätze hatten keinen Ton.': 'In questa cartella ci sono %d tracce audio come normali file WAV, nominate secondo la loro posizione e il loro nome sulla scheda. %d posizioni non avevano audio.',
+    'In diesem Ordner liegen %d Tonspuren als gewöhnliche WAV-Dateien, benannt nach ihrem Platz und ihrem Namen in der Karte. %d Plätze hatten keinen Ton.': 'In questa cartella ci sono %d tracce audio come normali file WAV, nominate secondo la loro posto e il loro nome sulla scheda. %d posizioni non avevano audio.',
     'In diesem Ordner liegen keine Setlist-Dateien:\n%s\n\nBitte einen anderen Ordner wählen.': "In questa cartella non ci sono file di setlist:\n%s\n\nScegli un'altra cartella.",
     'In diesem Ordner liegt keine Firmware (usr/JamManUI, usr/loopengine …).': "In questa cartella non c'è firmware (usr/JamManUI, usr/loopengine …).",
     'In dieser Bibliothek liegt keine JamList.': "In questa libreria non c'è nessuna JamList.",
@@ -19972,7 +19972,7 @@ TEXTE["it"] = {
     'Ins Hauptfenster holen …': 'Porta nella finestra principale …',
     'Interner Speicher': 'Memoria interna',
     'Interpret': 'Artista',
-    'Issue im Browser vorbereitet — abschicken musst du selbst.': 'Issue preparata nel browser — devi inviarla tu.',
+    'Issue im Browser vorbereitet — abschicken müssen Sie selbst.': 'Issue preparata nel browser — devi inviarla tu.',
     'Ja': 'Sì',
     'JamList %s angelegt (id %d, %d Plätze)': 'JamList %s creata (id %d, %d posizioni)',
     'JamList ablegen': 'Salva JamList',
@@ -20034,7 +20034,7 @@ TEXTE["it"] = {
     'Lücken bei den Plätzen %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.': 'Vuoti nei posti %s%s — «Chiudi i vuoti» sposta in avanti i posti successivi.',
     'Lücken schließen': 'Chiudi i vuoti',
     'MP3 und M4A brauchen ffmpeg -': 'MP3 e M4A richiedono ffmpeg -',
-    'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.': "Mail preparata nel programma di posta — l'invio spetta a te.",
+    'Mail im Mailprogramm vorbereitet — abschicken müssen Sie selbst.': "Mail preparata nel programma di posta — l'invio spetta a te.",
     'Mailprogramm ließ sich nicht öffnen.': 'Impossibile aprire il programma di posta.',
     'Marke': 'Marker',
     'Marken': 'Marker',
@@ -20066,9 +20066,9 @@ TEXTE["it"] = {
     'Nicht bestätigt: %d': 'Non confermati: %d',
     'Nichts markiert — bitte zuerst Text markieren.': 'Niente selezionato — seleziona prima il testo.',
     'Nichts markiert. Alle %d Patches in die Setlist?': 'Niente selezionato. Mettere tutti i %d Patch nella setlist?',
-    'Nichts wird gesendet, solange du nicht selbst auf GitHub auf Absenden drückst.': 'Non viene inviato nulla finché non premi tu stesso Invia su GitHub.',
+    'Nichts wird gesendet, solange Sie nicht selbst auf GitHub auf Absenden drücken.': 'Non viene inviato nulla finché non premi tu stesso Invia su GitHub.',
     'Nichts zu tun.': 'Niente da fare.',
-    'Nimm die microSD aus dem Pedal und stecke sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.': 'Togli la microSD dal pedale e inseriscila in un lettore di schede o in uno slot per schede. Tramite il cavo USB del pedale non compare come unità.',
+    'Nehmen Sie die microSD aus dem Pedal und stecken Sie sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.': 'Togli la microSD dal pedale e inseriscila in un lettore di schede o in uno slot per schede. Tramite il cavo USB del pedale non compare come unità.',
     'Normierung zurücknehmen …': 'Annulla la normalizzazione …',
     'Nur die unersetzlichen Patches retten': 'Salva solo i Patch insostituibili',
     'Nur im ersten Bild: %d': 'Solo nella prima immagine: %d',
@@ -20201,7 +20201,7 @@ TEXTE["it"] = {
     'Sicherungen …': 'Backup …',
     "Sicherungsordner für 'zuruecknehmen'": "Cartella dei backup per 'zuruecknehmen'",
     'Sie benutzen bereits die neueste Fassung (%s).': 'Stai già usando la versione più recente (%s).',
-    'Sollen vorhandene Setlist-Dateien auf die neuen Platznummern umgeschrieben werden?': 'Riscrivere i file di setlist esistenti con i nuovi numeri di posizione?',
+    'Sollen vorhandene Setlist-Dateien auf die neuen Platznummern umgeschrieben werden?': 'Riscrivere i file di setlist esistenti con i nuovi numeri di posto?',
     'Sortierung': 'Ordinamento',
     'Spalten (%s): %s': 'Colonne (%s): %s',
     'Spalten (%s): Aufbau unvollständig': 'Colonne (%s): struttura incompleta',
@@ -20241,7 +20241,7 @@ TEXTE["it"] = {
     'Tastenbelegung des Pedals': 'Assegnazione dei footswitch del pedale',
     'Tauschen': 'Scambia',
     'Tauschen:': 'Scambio:',
-    "Tauschpartner für 'tauschen'": "Posizione di scambio per 'tauschen'",
+    "Tauschpartner für 'tauschen'": "posto di scambio per 'tauschen'",
     'Teile': 'Parti',
     'Teile:  %d × etwa %s': 'Parti:  %d × circa %s',
     'Teilen': 'Dividi',
@@ -20282,10 +20282,10 @@ TEXTE["it"] = {
     'Warte auf das Ende des laufenden Vorgangs …': "Attendi la fine dell'operazione in corso …",
     'Wdg.': 'Ripr.',
     'Welche Änderung soll zurückgenommen werden?': 'Quale modifica annullare?',
-    'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)': 'Quale posizione eliminare? (ad es. 30 o Patch30)',
+    'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)': 'Quale posto eliminare? (ad es. 30 o Patch30)',
     'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.': "Forma d'onda non leggibile. Riapri il file.",
     'Werkzeug: %s': 'Strumento: %s',
-    'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.': 'Sono impostazioni del dispositivo — modificale solo se sai cosa significano.',
+    'Werte sind Geräteeinstellungen — nur ändern, wenn Sie wissen, was sie bedeuten.': 'Sono impostazioni del dispositivo — modificale solo se sai cosa significano.',
     'Wiedergabe': 'Riproduzione',
     'Wiedergabe:   %s': 'Riproduzione: %s',
     'Wiedergabe:   %s (IsLoop %s)': 'Riproduzione: %s (IsLoop %s)',
@@ -20301,9 +20301,9 @@ TEXTE["it"] = {
     'Zielordner für die Firmware': 'Cartella di destinazione per il firmware',
     'Zielordner für die Sicherung': 'Cartella di destinazione per il backup',
     'Zielordner wählen': 'Scegli la cartella di destinazione',
-    'Zielplatz auf dem Pedal (z. B. 17 oder Patch17):': 'Posizione di destinazione sul pedale (ad es. 17 o Patch17):',
-    "Zielplatz für 'platzieren'": "Posizione di destinazione per 'platzieren'",
-    "Zielplatz für 'verschieben'": "Posizione di destinazione per 'verschieben'",
+    'Zielplatz auf dem Pedal (z. B. 17 oder Patch17):': 'posto di destinazione sul pedale (ad es. 17 o Patch17):',
+    "Zielplatz für 'platzieren'": "posto di destinazione per 'platzieren'",
+    "Zielplatz für 'verschieben'": "posto di destinazione per 'verschieben'",
     'Zu ändern: %d': 'Da modificare: %d',
     'Zum Tauschen genau ZWEI Patches markieren:\nersten anklicken, zweiten mit gedrückter Cmd-Taste (⌘).': 'Per scambiare, seleziona esattamente DUE Patch:\nclicca il primo, poi il secondo tenendo premuto Cmd (⌘).',
     'Zum Umwandeln fehlt ffmpeg.': 'Per la conversione manca ffmpeg.',
@@ -20333,7 +20333,7 @@ TEXTE["it"] = {
     'beim Teilen gleichmäßig schneiden statt an Pausen': 'durante la divisione taglia in modo uniforme invece che alle pause',
     'beim Verschieben nur die Namen sichern (schnell, kein Kopieren)': 'durante lo spostamento salva solo i nomi (veloce, senza copiare)',
     'belegte Plätze': 'posizioni occupate',
-    'betrifft Platz: %s': 'riguarda la posizione: %s',
+    'betrifft Platz: %s': 'riguarda la posto: %s',
     'der Karte': 'scheda',
     'deutscher Text in der Anzeige: %s': 'testo tedesco nel display: %s',
     'einen Moment …': 'un momento …',
@@ -20349,7 +20349,7 @@ TEXTE["it"] = {
     'in %d Patches geteilt': 'diviso in %d Patch',
     'intern': 'interno',
     'internen Speicher': 'memoria interna',
-    'karte.csv enthält zu jeder Spur: Platz, Name, Datei, Dauer, Stoppart, Wiedergabe, Tempo und Rhythmus. Semikolon als Trennzeichen, damit Excel und LibreOffice sie direkt öffnen.': 'karte.csv contiene per ogni traccia: posizione, nome, file, durata, modalità di arresto, riproduzione, tempo e ritmo. Punto e virgola come separatore, così Excel e LibreOffice la aprono direttamente.',
+    'karte.csv enthält zu jeder Spur: Platz, Name, Datei, Dauer, Stoppart, Wiedergabe, Tempo und Rhythmus. Semikolon als Trennzeichen, damit Excel und LibreOffice sie direkt öffnen.': 'karte.csv contiene per ogni traccia: posto, nome, file, durata, modalità di arresto, riproduzione, tempo e ritmo. Punto e virgola come separatore, così Excel e LibreOffice la aprono direttamente.',
     'kein Patch gewählt': 'nessun Patch selezionato',
     'kein Pedal': 'nessun pedale',
     'kein nutzbares Tk': 'nessun Tk utilizzabile',
@@ -20369,7 +20369,7 @@ TEXTE["it"] = {
     'sofort': 'subito',
     'unbekannter Grund': 'motivo sconosciuto',
     'vorgemerkt %d': 'prenotato %d',
-    'vorgemerkt: Platz %d': 'prenotato: posizione %d',
+    'vorgemerkt: Platz %d': 'prenotato: posto %d',
     'vormerken': 'prenota',
     'was zu tun ist (Liste unten; englische Namen gehen auch)': 'cosa fare (elenco sotto; vanno bene anche i nomi inglesi)',
     'wie Vorlage': 'come il modello',
@@ -20746,7 +20746,7 @@ TEXTE["pt"] = {
     'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': 'Abaixo está o backup para desfazer. Depois disso, a última gravação não pode mais ser desfeita. Apagar mesmo assim?',
     'Das Aktualisieren ist gescheitert: %s': 'A atualização falhou: %s',
     'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'Falta o módulo USB: greenglass.py deve ficar ao lado de jamman.py.',
-    'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'A ferramenta se testa sozinha: cria um cartão de teste, pressiona cada botão e executa os comandos de arquivo.\n\nDurante isso, janelas abrem e fecham por um instante. O pedal não é tocado e nada nos seus cartões é alterado.\n\nLeva alguns segundos. Continuar?',
+    'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an Ihren Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'A ferramenta se testa sozinha: cria um cartão de teste, pressiona cada botão e executa os comandos de arquivo.\n\nDurante isso, janelas abrem e fecham por um instante. O pedal não é tocado e nada nos seus cartões é alterado.\n\nLeva alguns segundos. Continuar?',
     'Das Werkzeug wurde unerwartet beendet.': 'A ferramenta foi encerrada inesperadamente.',
     'Das ist kein Fehler des Werkzeugs - die Karte oder': 'Isso não é um erro da ferramenta - o cartão ou',
     'Datei': 'Arquivo',
@@ -20966,7 +20966,7 @@ TEXTE["pt"] = {
     'Ins Hauptfenster holen …': 'Trazendo para a janela principal …',
     'Interner Speicher': 'Memória interna',
     'Interpret': 'Artista',
-    'Issue im Browser vorbereitet — abschicken musst du selbst.': 'Issue preparada no navegador — você mesmo precisa enviá-la.',
+    'Issue im Browser vorbereitet — abschicken müssen Sie selbst.': 'Issue preparada no navegador — você mesmo precisa enviá-la.',
     'Ja': 'Sim',
     'JamList %s angelegt (id %d, %d Plätze)': 'JamList %s criada (id %d, %d posições)',
     'JamList ablegen': 'Guardar JamList',
@@ -21028,7 +21028,7 @@ TEXTE["pt"] = {
     'Lücken bei den Plätzen %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.': 'Lacunas nos slots %s%s — “Fechar lacunas” desloca os slots seguintes para frente.',
     'Lücken schließen': 'Fechar lacunas',
     'MP3 und M4A brauchen ffmpeg -': 'MP3 e M4A precisam do ffmpeg -',
-    'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.': 'E-mail preparado no programa de e-mail — você mesmo precisa enviar.',
+    'Mail im Mailprogramm vorbereitet — abschicken müssen Sie selbst.': 'E-mail preparado no programa de e-mail — você mesmo precisa enviar.',
     'Mailprogramm ließ sich nicht öffnen.': 'Não foi possível abrir o programa de e-mail.',
     'Marke': 'Marcador',
     'Marken': 'Marcadores',
@@ -21060,9 +21060,9 @@ TEXTE["pt"] = {
     'Nicht bestätigt: %d': 'Não confirmados: %d',
     'Nichts markiert — bitte zuerst Text markieren.': 'Nada selecionado — selecione primeiro um texto.',
     'Nichts markiert. Alle %d Patches in die Setlist?': 'Nada selecionado. Todos os %d patches na setlist?',
-    'Nichts wird gesendet, solange du nicht selbst auf GitHub auf Absenden drückst.': 'Nada é enviado enquanto você mesmo não clicar em Enviar no GitHub.',
+    'Nichts wird gesendet, solange Sie nicht selbst auf GitHub auf Absenden drücken.': 'Nada é enviado enquanto você mesmo não clicar em Enviar no GitHub.',
     'Nichts zu tun.': 'Nada a fazer.',
-    'Nimm die microSD aus dem Pedal und stecke sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.': 'Retire o microSD do pedal e insira-o em um leitor de cartões ou slot de cartão. Pelo cabo USB do pedal, ele não aparece como unidade.',
+    'Nehmen Sie die microSD aus dem Pedal und stecken Sie sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.': 'Retire o microSD do pedal e insira-o em um leitor de cartões ou slot de cartão. Pelo cabo USB do pedal, ele não aparece como unidade.',
     'Normierung zurücknehmen …': 'Desfazer normalização …',
     'Nur die unersetzlichen Patches retten': 'Salvar apenas os patches insubstituíveis',
     'Nur im ersten Bild: %d': 'Somente na primeira imagem: %d',
@@ -21195,7 +21195,7 @@ TEXTE["pt"] = {
     'Sicherungen …': 'Backups …',
     "Sicherungsordner für 'zuruecknehmen'": "Pasta de backup para 'zuruecknehmen'",
     'Sie benutzen bereits die neueste Fassung (%s).': 'Você já está usando a versão mais recente (%s).',
-    'Sollen vorhandene Setlist-Dateien auf die neuen Platznummern umgeschrieben werden?': 'Os arquivos de setlist existentes devem ser reescritos para os novos números de vaga?',
+    'Sollen vorhandene Setlist-Dateien auf die neuen Platznummern umgeschrieben werden?': 'Os arquivos de setlist existentes devem ser reescritos para os novos números de posição?',
     'Sortierung': 'Ordenação',
     'Spalten (%s): %s': 'Colunas (%s): %s',
     'Spalten (%s): Aufbau unvollständig': 'Colunas (%s): estrutura incompleta',
@@ -21276,10 +21276,10 @@ TEXTE["pt"] = {
     'Warte auf das Ende des laufenden Vorgangs …': 'Aguardando o fim da operação em andamento …',
     'Wdg.': 'Repr.',
     'Welche Änderung soll zurückgenommen werden?': 'Qual alteração deve ser desfeita?',
-    'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)': 'Qual vaga deve ser excluída? (por exemplo, 30 ou Patch30)',
+    'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)': 'Qual posição deve ser excluída? (por exemplo, 30 ou Patch30)',
     'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.': 'Forma de onda ilegível. Abra o arquivo novamente.',
     'Werkzeug: %s': 'Ferramenta: %s',
-    'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.': 'Os valores são configurações do aparelho — só altere se souber o que eles significam.',
+    'Werte sind Geräteeinstellungen — nur ändern, wenn Sie wissen, was sie bedeuten.': 'Os valores são configurações do aparelho — só altere se souber o que eles significam.',
     'Wiedergabe': 'Reprodução',
     'Wiedergabe:   %s': 'Reprodução:   %s',
     'Wiedergabe:   %s (IsLoop %s)': 'Reprodução:   %s (IsLoop %s)',
@@ -21295,9 +21295,9 @@ TEXTE["pt"] = {
     'Zielordner für die Firmware': 'Pasta de destino do firmware',
     'Zielordner für die Sicherung': 'Pasta de destino do backup',
     'Zielordner wählen': 'Escolher pasta de destino',
-    'Zielplatz auf dem Pedal (z. B. 17 oder Patch17):': 'Vaga de destino no pedal (por exemplo, 17 ou Patch17):',
-    "Zielplatz für 'platzieren'": "Vaga de destino para 'platzieren'",
-    "Zielplatz für 'verschieben'": "Vaga de destino para 'verschieben'",
+    'Zielplatz auf dem Pedal (z. B. 17 oder Patch17):': 'posição de destino no pedal (por exemplo, 17 ou Patch17):',
+    "Zielplatz für 'platzieren'": "posição de destino para 'platzieren'",
+    "Zielplatz für 'verschieben'": "posição de destino para 'verschieben'",
     'Zu ändern: %d': 'A alterar: %d',
     'Zum Tauschen genau ZWEI Patches markieren:\nersten anklicken, zweiten mit gedrückter Cmd-Taste (⌘).': 'Para trocar, marque exatamente DOIS Patches:\nclique no primeiro e no segundo com a tecla Cmd (⌘) pressionada.',
     'Zum Umwandeln fehlt ffmpeg.': 'Falta o ffmpeg para converter.',
@@ -21327,7 +21327,7 @@ TEXTE["pt"] = {
     'beim Teilen gleichmäßig schneiden statt an Pausen': 'ao dividir, cortar de forma uniforme em vez de nas pausas',
     'beim Verschieben nur die Namen sichern (schnell, kein Kopieren)': 'ao mover, salvar apenas os nomes (rápido, sem copiar)',
     'belegte Plätze': 'vagas ocupadas',
-    'betrifft Platz: %s': 'refere-se à vaga: %s',
+    'betrifft Platz: %s': 'refere-se à posição: %s',
     'der Karte': 'do cartão',
     'deutscher Text in der Anzeige: %s': 'texto em alemão na tela: %s',
     'einen Moment …': 'um momento …',
@@ -21343,7 +21343,7 @@ TEXTE["pt"] = {
     'in %d Patches geteilt': 'dividido em %d Patches',
     'intern': 'interno',
     'internen Speicher': 'memória interna',
-    'karte.csv enthält zu jeder Spur: Platz, Name, Datei, Dauer, Stoppart, Wiedergabe, Tempo und Rhythmus. Semikolon als Trennzeichen, damit Excel und LibreOffice sie direkt öffnen.': 'karte.csv contém, para cada faixa: vaga, nome, arquivo, duração, tipo de parada, reprodução, andamento e ritmo. Ponto e vírgula como separador, para que o Excel e o LibreOffice a abram diretamente.',
+    'karte.csv enthält zu jeder Spur: Platz, Name, Datei, Dauer, Stoppart, Wiedergabe, Tempo und Rhythmus. Semikolon als Trennzeichen, damit Excel und LibreOffice sie direkt öffnen.': 'karte.csv contém, para cada faixa: posição, nome, arquivo, duração, tipo de parada, reprodução, andamento e ritmo. Ponto e vírgula como separador, para que o Excel e o LibreOffice a abram diretamente.',
     'kein Patch gewählt': 'nenhum Patch escolhido',
     'kein Pedal': 'nenhum pedal',
     'kein nutzbares Tk': 'nenhum Tk utilizável',
@@ -21363,7 +21363,7 @@ TEXTE["pt"] = {
     'sofort': 'imediato',
     'unbekannter Grund': 'motivo desconhecido',
     'vorgemerkt %d': 'marcados %d',
-    'vorgemerkt: Platz %d': 'marcado: vaga %d',
+    'vorgemerkt: Platz %d': 'marcado: posição %d',
     'vormerken': 'marcar',
     'was zu tun ist (Liste unten; englische Namen gehen auch)': 'o que deve ser feito (lista abaixo; nomes em inglês também funcionam)',
     'wie Vorlage': 'como o modelo',
@@ -21398,7 +21398,7 @@ TEXTE["ja"] = {
     '                über 0 dBFS geht (sonst würde übersteuert).': '                0 dBFS を超えると音が歪むためです。',
     '           %s': '           %s',
     '           Der JamMan sortiert nach Namen - der Patch landet dann': '           JamMan は名前順に並べます。そのため Patch は',
-    '           auf dem Platz, den sein neuer Name angibt.': '           新しい名前の位置に入ります。',
+    '           auf dem Platz, den sein neuer Name angibt.': '           新しい名前のスロットに入ります。',
     '           es wird gleichmäßig geschnitten.': '           均等に分割します。',
     '      Schnitt %d bei %s: %s': '      カット %d (%s): %s',
     '    %-10s %+6.1f → %+6.1f dB': '    %-10s %+6.1f → %+6.1f dB',
@@ -21411,8 +21411,8 @@ TEXTE["ja"] = {
     '    %-24s %3d Patches  %s': '    %-24s %3d Patch  %s',
     '    %-62s %s': '    %-62s %s',
     '    %r': '    %r',
-    '    Platz %-4s %-24s  →  Platz %s': '    位置 %-4s %-24s  →  位置 %s',
-    '    Platz %d:  %-10s  %s%s': '    位置 %d:  %-10s  %s%s',
+    '    Platz %-4s %-24s  →  Platz %s': '    スロット %-4s %-24s  →  スロット %s',
+    '    Platz %d:  %-10s  %s%s': '    スロット %d:  %-10s  %s%s',
     '    Teil %d: %7.1f – %7.1f s  (%s)': '    部分 %d: %7.1f – %7.1f s  (%s)',
     '    Teil %d: %s – %s': '    部分 %d: %s – %s',
     '    alte Sicherung entfernt: %s': '    古いバックアップを削除しました: %s',
@@ -21457,7 +21457,7 @@ TEXTE["ja"] = {
     '  Achtung: %s und %s haben unterschiedliche Stellenzahl.': '  注意: %s と %s で桁数が異なります。',
     '  Achtung: der WAV-Kopf ist weiterhin ungewöhnlich.': '  注意: WAV ヘッダーは依然として標準と異なります。',
     '  Alle Ordner heißen schon so. Nichts zu tun.': '  すべてのフォルダが既にこの名前です。処理はありません。',
-    '  An welche Stelle: ': '  どの位置に: ',
+    '  An welche Stelle: ': '  どのスロットに: ',
     '  Anderer Pfad (leer = beenden): ': '  別のパス (空欄 = 終了): ',
     '  Angehalten.': '  停止しました。',
     '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  表示:         %dx%d ピクセル · 倍率 %s · UI %d %%',
@@ -21620,7 +21620,7 @@ TEXTE["ja"] = {
     '%d Sicherungen konnten nicht gelöscht werden.': '%d 個のバックアップを削除できませんでした。',
     '%d Sicherungen mit %.1f MB werden endgültig gelöscht. Fortsetzen?': '%d 個のバックアップ（%.1f MB）を完全に削除します。続行しますか？',
     '%d Sicherungen · %.1f MB': '%d 個のバックアップ · %.1f MB',
-    '%d Teile, Schnitt an Pausen gesucht': '%d 分割、無音部分で区切り位置を検索',
+    '%d Teile, Schnitt an Pausen gesucht': '%d 分割、無音部分で区切りスロットを検索',
     '%d Teile, gleichmäßig geschnitten': '%d 分割、均等に区切りました',
     '%d Teile: %s': '%d 分割: %s',
     '%d Tonspuren als WAV, %d Plätze ohne Ton, dazu karte.csv und LIESMICH.txt.': '%d 本の音声トラックをWAVで、%d 個のスロットは音声なし、ほかに karte.csv と LIESMICH.txt。',
@@ -21631,7 +21631,7 @@ TEXTE["ja"] = {
     '%d von %d Patches: %s': '%d / %d 件のPatch: %s',
     '%d von %d gelöscht': '%d / %d 件を削除しました',
     '%d von %d gelöscht: %s': '%d / %d 件を削除しました: %s',
-    '%s   •   %s   •   Klick in die Spur springt dorthin': '%s   •   %s   •   トラックをクリックするとその位置へ移動します',
+    '%s   •   %s   •   Klick in die Spur springt dorthin': '%s   •   %s   •   トラックをクリックするとそのスロットへ移動します',
     '%s   •   Klick setzt eine Marke, Rechtsklick entfernt sie': '%s   •   クリックでマークを設定、右クリックで解除します',
     '%s aus diesem Protokoll werden umgekehrt:\n\n%s\n\nNur diese Patches werden vorher gesichert. Fortfahren?': 'このログの %s を元に戻します:\n\n%s\n\nこのPatchだけを事前にバックアップします。続行しますか？',
     '%s gibt es schon. Ersetzen?': '%s は既にあります。置き換えますか？',
@@ -21740,7 +21740,7 @@ TEXTE["ja"] = {
     'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': 'この下にあるのは元に戻すためのバックアップです。削除すると、最後の書き込みを元に戻せなくなります。それでも削除しますか？',
     'Das Aktualisieren ist gescheitert: %s': '更新に失敗しました: %s',
     'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'USBモジュールがありません: greenglass.py は jamman.py と同じ場所に置く必要があります。',
-    'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'このツールは自己点検を行います。テスト用のカードを作成し、すべてのボタンを押して、ファイル操作のコマンドを一通り実行します。\n\nその間、ウィンドウが短時間開いたり閉じたりします。ペダルには触れず、お使いのカードも変更されません。\n\n数秒かかります。続行しますか？',
+    'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an Ihren Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'このツールは自己点検を行います。テスト用のカードを作成し、すべてのボタンを押して、ファイル操作のコマンドを一通り実行します。\n\nその間、ウィンドウが短時間開いたり閉じたりします。ペダルには触れず、お使いのカードも変更されません。\n\n数秒かかります。続行しますか？',
     'Das Werkzeug wurde unerwartet beendet.': 'ツールが予期せず終了しました。',
     'Das ist kein Fehler des Werkzeugs - die Karte oder': 'これはツールの不具合ではありません。カード、または',
     'Datei': 'ファイル',
@@ -21960,7 +21960,7 @@ TEXTE["ja"] = {
     'Ins Hauptfenster holen …': 'メインウィンドウへ読み込み中…',
     'Interner Speicher': '内部メモリ',
     'Interpret': 'アーティスト',
-    'Issue im Browser vorbereitet — abschicken musst du selbst.': 'ブラウザでIssueを用意しました — 送信はご自身でお願いします。',
+    'Issue im Browser vorbereitet — abschicken müssen Sie selbst.': 'ブラウザでIssueを用意しました — 送信はご自身でお願いします。',
     'Ja': 'はい',
     'JamList %s angelegt (id %d, %d Plätze)': 'JamList %s を作成しました（id %d、%d スロット）',
     'JamList ablegen': 'JamListを保存',
@@ -22022,7 +22022,7 @@ TEXTE["ja"] = {
     'Lücken bei den Plätzen %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.': 'プレイス%s%sに空きがあります — 「空きを詰める」で後続のプレイスが前に詰まります。',
     'Lücken schließen': '空きを詰める',
     'MP3 und M4A brauchen ffmpeg -': 'MP3とM4Aにはffmpegが必要です -',
-    'Mail im Mailprogramm vorbereitet — abschicken musst du selbst.': 'メールアプリでメールを用意しました — 送信はご自身で行ってください。',
+    'Mail im Mailprogramm vorbereitet — abschicken müssen Sie selbst.': 'メールアプリでメールを用意しました — 送信はご自身で行ってください。',
     'Mailprogramm ließ sich nicht öffnen.': 'メールアプリを開けませんでした。',
     'Marke': 'マーカー',
     'Marken': 'マーカー',
@@ -22054,9 +22054,9 @@ TEXTE["ja"] = {
     'Nicht bestätigt: %d': '未確認: %d',
     'Nichts markiert — bitte zuerst Text markieren.': '何も選択されていません — 先にテキストを選択してください。',
     'Nichts markiert. Alle %d Patches in die Setlist?': '何も選択されていません。%d件のPatchすべてをセットリストに入れますか？',
-    'Nichts wird gesendet, solange du nicht selbst auf GitHub auf Absenden drückst.': 'GitHubでご自身が送信を押すまで、何も送信されません。',
+    'Nichts wird gesendet, solange Sie nicht selbst auf GitHub auf Absenden drücken.': 'GitHubでご自身が送信を押すまで、何も送信されません。',
     'Nichts zu tun.': '処理することはありません。',
-    'Nimm die microSD aus dem Pedal und stecke sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.': 'microSDをペダルから取り出し、カードリーダーまたはカードスロットに挿してください。ペダルのUSBケーブル経由ではドライブとして表示されません。',
+    'Nehmen Sie die microSD aus dem Pedal und stecken Sie sie in einen Kartenleser oder Kartenslot. Über das USB-Kabel am Pedal erscheint sie nicht als Laufwerk.': 'microSDをペダルから取り出し、カードリーダーまたはカードスロットに挿してください。ペダルのUSBケーブル経由ではドライブとして表示されません。',
     'Normierung zurücknehmen …': 'ノーマライズを元に戻す…',
     'Nur die unersetzlichen Patches retten': '取り替えのきかないPatchだけを救出',
     'Nur im ersten Bild: %d': '1枚目のみ: %d',
@@ -22142,7 +22142,7 @@ TEXTE["ja"] = {
     'SD-Karte': 'SDカード',
     'Sammelsicherung': '一括バックアップ',
     'Schließen': '閉じる',
-    'Schnittpunkt in Sekunden (mehrfach möglich)': 'カット位置（秒、複数指定可）',
+    'Schnittpunkt in Sekunden (mehrfach möglich)': 'カットスロット（秒、複数指定可）',
     'Schreibe': '書き込み',
     'Schreibe aufs Pedal …': 'ペダルに書き込んでいます…',
     'Schreibe:': '書き込み:',
@@ -22220,7 +22220,7 @@ TEXTE["ja"] = {
     'Stoppart': '停止方法',
     'Strukturbericht': '構成レポート',
     'Suche fehlgeschlagen: %s': '検索に失敗しました: %s',
-    'Suche musikalisch brauchbare Schnittstellen …': '音楽的に使える分割位置を探しています …',
+    'Suche musikalisch brauchbare Schnittstellen …': '音楽的に使える分割スロットを探しています …',
     'Suchen': '検索',
     'Suchen …': '検索しています …',
     'Suchen:': '検索:',
@@ -22273,7 +22273,7 @@ TEXTE["ja"] = {
     'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)': 'どのプレイスを削除しますか？（例: 30 または Patch30）',
     'Wellenform nicht lesbar. Bitte die Datei erneut öffnen.': '波形を読み取れません。ファイルをもう一度開いてください。',
     'Werkzeug: %s': 'ツール: %s',
-    'Werte sind Geräteeinstellungen — nur ändern, wenn du weißt, was sie bedeuten.': '値は本体の設定です — 意味が分かる場合のみ変更してください。',
+    'Werte sind Geräteeinstellungen — nur ändern, wenn Sie wissen, was sie bedeuten.': '値は本体の設定です — 意味が分かる場合のみ変更してください。',
     'Wiedergabe': '再生',
     'Wiedergabe:   %s': '再生:   %s',
     'Wiedergabe:   %s (IsLoop %s)': '再生:   %s (IsLoop %s)',
