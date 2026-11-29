@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.59 (29.11.2026)"
+FASSUNG = "3.136.60 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2908,6 +2908,7 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Update-Prüfung': 'Update check',
         'Fassung %s ist installiert — das Fenster startet neu.': 'Version %s is installed — the window restarts.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Display:       %dx%d pixels · scaling %s · interface %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Please download the newest version once by hand:',
@@ -2916,7 +2917,7 @@ TEXTE = {
         'Neu: %s': 'New: %s',
         'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': 'No means: the tool only tells you, and you decide with one click in the top bar.',
         'Neue Fassungen beim Start gleich einsetzen?': 'Install new versions right at start?',
-        'beim Start nach Updates sehen': 'see updates at start',
+        'beim Start auf Update prüfen': 'check for updates at start',
         'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'The layout of this device is already known — no report is needed.',
         'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'The button is needed when an unknown pedal is detected: the tool then only reads the card and writes nothing.',
         'Sprache': 'Language',
@@ -4433,6 +4434,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Update-Prüfung': 'Vérification de mise à jour',
         'Fassung %s ist installiert — das Fenster startet neu.': 'La version %s est installée — la fenêtre redémarre.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Affichage :    %dx%d pixels · échelle %s · interface %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Veuillez télécharger une fois la dernière version à la main :',
@@ -4441,7 +4443,7 @@ TEXTE = {
         'Neu: %s': 'Nouveau : %s',
         'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': "Non signifie : l'outil vous prévient seulement, et vous décidez d'un clic dans la barre.",
         'Neue Fassungen beim Start gleich einsetzen?': 'Installer les nouvelles versions dès le démarrage ?',
-        'beim Start nach Updates sehen': 'voir les mises à jour au démarrage',
+        'beim Start auf Update prüfen': 'vérifier les mises à jour au démarrage',
         'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': "La structure de cet appareil est déjà connue — aucun rapport n'est nécessaire.",
         'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': "Le bouton sert lorsqu'une pédale inconnue est détectée : l'outil ne fait alors que lire la carte, sans rien écrire.",
         'Sprache': 'Langue',
@@ -5866,6 +5868,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Update-Prüfung': 'Comprobación de actualización',
         'Fassung %s ist installiert — das Fenster startet neu.': 'La versión %s está instalada: la ventana se reinicia.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Pantalla:      %dx%d píxeles · escala %s · interfaz %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Descargue una vez a mano la última versión:',
@@ -5874,7 +5877,7 @@ TEXTE = {
         'Neu: %s': 'Nuevo: %s',
         'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': 'No significa: el programa solo avisa, y usted decide con un clic en la barra.',
         'Neue Fassungen beim Start gleich einsetzen?': '¿Instalar las nuevas versiones al iniciar?',
-        'beim Start nach Updates sehen': 'ver actualizaciones al iniciar',
+        'beim Start auf Update prüfen': 'buscar actualizaciones al iniciar',
         'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'La estructura de este aparato ya se conoce: no hace falta ningún informe.',
         'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'El botón se necesita cuando se detecta un pedal desconocido: entonces el programa solo lee la tarjeta y no escribe nada.',
         'Sprache': 'Idioma',
@@ -7299,6 +7302,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Update-Prüfung': '更新检查',
         'Fassung %s ist installiert — das Fenster startet neu.': '版本 %s 已安装——窗口将重新启动。',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  显示:          %dx%d 像素 · 缩放 %s · 界面 %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': '请手动下载一次最新版本：',
@@ -7307,7 +7311,7 @@ TEXTE = {
         'Neu: %s': '新版本：%s',
         'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': '否：程序只提示，您在顶部栏点击决定。',
         'Neue Fassungen beim Start gleich einsetzen?': '启动时立即安装新版本？',
-        'beim Start nach Updates sehen': '启动时检查更新',
+        'beim Start auf Update prüfen': '启动时检查更新',
         'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': '该设备的结构已知——无需报告。',
         'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': '当检测到未知踏板时才需要此按钮：此时程序只读取存储卡，不写入任何内容。',
         'Sprache': '语言',
@@ -16229,11 +16233,11 @@ def gui(karte):
         aus dem Hauptlauf angesprochen werden).
         """
         weiter, autom = frage_ja_nein_mit_haken(
-            fenster, T("Aktualisieren"),
+            fenster, T("Update-Prüfung"),
             T("Die neueste Fassung wird von GitHub geladen und ersetzt die "
               "Programmdateien. Ihre Einstellungen und Ihre Karte bleiben "
               "unberührt. Fortfahren?"),
-            T("beim Start nach Updates sehen"),
+            T("beim Start auf Update prüfen"),
             einstellung_lesen("update_auto") != "nein")
         try:
             einstellung_schreiben("update_auto", "ja" if autom else "nein")

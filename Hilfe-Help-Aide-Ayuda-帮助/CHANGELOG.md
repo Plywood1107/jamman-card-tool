@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.136.60 — 2026-11-29
+
+### Geändert
+
+- **Einheitliche Beschriftung für die Update-Prüfung.** Das Häkchen heißt jetzt „beim Start
+  auf Update prüfen" (vorher „nach Updates sehen"), und der Dialog zur Update-Prüfung trägt
+  in beiden Werkzeugen denselben Titel „Update-Prüfung". Damit steht in JamMan und im
+  Textwerkzeug dieselbe Sprache für dieselbe Sache.
+
+### Geprüft
+
+- 30 Prüfungen in einem Lauf, alle bestanden; alle Texte in fünf Sprachen übersetzt.
+
 ## 3.136.59 — 2026-11-29
 
 ### Behoben
