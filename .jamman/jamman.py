@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.0 (29.11.2026)"
+FASSUNG = "3.145.1 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1402,6 +1402,17 @@ def pedal_uebersieht(basis):
     return befunde
 
 
+def lies_text(pfad, encoding="utf-8", errors="strict"):
+    """Liest eine Textdatei und schließt sie zuverlässig.
+
+    Anlaß 29.11.2026 (CodeQL: „file-not-closed", 17 Stellen): `lies_text(...)` schließt die
+    Datei zwar in CPython sofort, aber nicht ausdrücklich. Unter Windows kann ein offener Griff
+    das Löschen blockieren. Deshalb überall dieser Weg.
+    """
+    with open(pfad, encoding=encoding, errors=errors) as f:
+        return f.read()
+
+
 def patches(basis):
     """Alle Patch-Ordner, numerisch sortiert."""
     gefunden = []
@@ -1460,13 +1471,13 @@ def patch_beschreibung(pfad):
              "tags": "", "description": "", "bpm": None}
     text, ptext = "", ""
     try:
-        text = open(os.path.join(pfad, "patch.xml"), encoding="utf-8",
-                    errors="replace").read()
+        text = lies_text(os.path.join(pfad, "patch.xml"), encoding="utf-8",
+                    errors="replace")
     except OSError:
         pass
     try:
-        ptext = open(os.path.join(pfad, "PhraseA", "phrase.xml"),
-                     encoding="utf-8", errors="replace").read()
+        ptext = lies_text(os.path.join(pfad, "PhraseA", "phrase.xml"),
+                     encoding="utf-8", errors="replace")
     except OSError:
         pass
     for feld, tag in (("name", "PatchName"), ("artist", "Artist"),
@@ -1506,7 +1517,7 @@ def patch_beschreibung_setzen(pfad, werte):
         raise RuntimeError(T("Die Datei %s fehlt.") % px)
 
     fehlend = []
-    text = open(px, encoding="utf-8", errors="replace").read()
+    text = lies_text(px, encoding="utf-8", errors="replace")
     for feld, tag in (("name", "PatchName"), ("artist", "Artist"),
                       ("genre", "Genre"), ("rating", "Rating"),
                       ("tags", "Tags"), ("description", "Description")):
@@ -1525,7 +1536,7 @@ def patch_beschreibung_setzen(pfad, werte):
     open(px, "w", encoding="utf-8").write(text)
 
     if werte.get("bpm") is not None and os.path.exists(ph):
-        ptext = open(ph, encoding="utf-8", errors="replace").read()
+        ptext = lies_text(ph, encoding="utf-8", errors="replace")
         ptext, da = setze_wert(ptext, "BeatsPerMinute",
                                "%.10f" % float(werte["bpm"]))
         if not da:
@@ -1547,7 +1558,7 @@ def patch_einstellungen(pfad):
     px = os.path.join(pfad, "patch.xml")
     ph = os.path.join(pfad, "PhraseA", "phrase.xml")
     try:
-        t = open(px, encoding="utf-8", errors="replace").read()
+        t = lies_text(px, encoding="utf-8", errors="replace")
         m = re.search(r"<StopMode>([^<]*)", t)
         if m:
             stop = {"FadeOut": "fade", "StopInstantly": "sofort",
@@ -1559,7 +1570,7 @@ def patch_einstellungen(pfad):
     except OSError:
         pass
     try:
-        t = open(ph, encoding="utf-8", errors="replace").read()
+        t = lies_text(ph, encoding="utf-8", errors="replace")
         m = re.search(r"<IsLoop>([^<]*)", t)
         if m:
             loop = "loop" if m.group(1) == "1" else "single"
@@ -2625,7 +2636,7 @@ def befehl_aufspielen(basis, wav, name, schreiben, stopp=None, rhythmus=None,
 
     # 2) phrase.xml aus der Vorlage übernehmen, IsLoop bei Bedarf setzen
     quelle_phrase = os.path.join(vorlage, "PhraseA", "phrase.xml")
-    phrase_text = open(quelle_phrase, encoding="utf-8").read()
+    phrase_text = lies_text(quelle_phrase, encoding="utf-8")
     if wiedergabe and wiedergabe in WIEDERGABE:
         phrase_text, vorhanden = setze_wert(phrase_text, "IsLoop", WIEDERGABE[wiedergabe])
         if not vorhanden:
@@ -2634,7 +2645,7 @@ def befehl_aufspielen(basis, wav, name, schreiben, stopp=None, rhythmus=None,
 
     # 3) patch.xml aus der Vorlage, Name und Kennung neu
     quelle_xml = os.path.join(vorlage, "patch.xml")
-    text = open(quelle_xml, encoding="utf-8").read()
+    text = lies_text(quelle_xml, encoding="utf-8")
     text = re.sub(r"<PatchName>.*?</PatchName>",
                   "<PatchName>%s</PatchName>" % name.replace("&", "&amp;").replace("<", "&lt;"),
                   text, count=1, flags=re.DOTALL)
@@ -2716,7 +2727,7 @@ def befehl_aendern(basis, nummer, schreiben, stopp=None, rhythmus=None,
         melden(0.35, T("Einstellungen schreiben …"))
     px = os.path.join(pfad, "patch.xml")
     ph = os.path.join(pfad, "PhraseA", "phrase.xml")
-    text = open(px, encoding="utf-8").read()
+    text = lies_text(px, encoding="utf-8")
     if stopp:
         text, _ = setze_wert(text, "StopMode", STOPP[stopp])
     if rhythmus:
@@ -2728,7 +2739,7 @@ def befehl_aendern(basis, nummer, schreiben, stopp=None, rhythmus=None,
     open(px, "w", encoding="utf-8").write(text)
 
     if wiedergabe and os.path.exists(ph):
-        ptext = open(ph, encoding="utf-8").read()
+        ptext = lies_text(ph, encoding="utf-8")
         ptext, _ = setze_wert(ptext, "IsLoop", WIEDERGABE[wiedergabe])
         ptext, _ = setze_wert(ptext, "IsReversed",
                                wiedergabe_rueckwaerts(wiedergabe))
@@ -9428,8 +9439,8 @@ def sicherung_der_namen(basis, grund, wurzel=None):
         for _nummer, ordnername, pfad in patches(basis):
             kennung = ""
             try:
-                txt = open(os.path.join(pfad, "patch.xml"), encoding="utf-8",
-                           errors="replace").read()
+                txt = lies_text(os.path.join(pfad, "patch.xml"), encoding="utf-8",
+                           errors="replace")
                 m = re.search(r"<ID>([^<]*)", txt)
                 kennung = m.group(1) if m else ""
             except OSError:

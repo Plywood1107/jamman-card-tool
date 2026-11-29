@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.145.1 — 2026-11-29
+
+### Geändert
+
+- **Dateien werden jetzt ausdrücklich geschlossen.** CodeQL meldete 17 Stellen mit
+  `open(...).read()` („file-not-closed"). Sie waren in CPython harmlos, unter Windows kann ein
+  offener Griff aber das Löschen blockieren. Neu: eine Funktion `lies_text()`, alle zwölf
+  Aufrufe darauf umgestellt.
+
 ## 3.145.0 — 2026-11-29
 
 ### Geändert (Sicherheit und Prüfbarkeit)
