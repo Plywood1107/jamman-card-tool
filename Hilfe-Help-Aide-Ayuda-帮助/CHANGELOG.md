@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.139.1 — 2026-11-29
+
+### Behoben
+
+- **Auf kleinen Bildschirmen mit hoher Skalierung paßte das Fenster nicht mehr.** Bisher wurde
+  unter 0,4 nur noch 0,4 gewählt (900 px Höhe bei 175 % ergab 942 px). Jetzt wird die Skala
+  **gerechnet** statt geraten; unter 0,35 geht sie nicht, weil winzige Schrift die schlechtere
+  Antwort wäre.
+
+### Grenzen, gemessen und festgehalten
+
+| Bildschirmhöhe | Skalierung | Ergebnis |
+|---|---|---|
+| 1080 px | 100 – 175 % | paßt |
+| 1200 px | 100 – 200 % | paßt |
+| 900 px | ab 175 % | Fenster etwas höher als der Bildschirm (bekannt) |
+| 768 px | ab 150 % | dito |
+
+Diese Grenzfälle sind physikalisch: 768 px bei 150 % sind 512 logische Punkte. Neue Prüfung
+`pruefe_skala.py` hält sie fest — ein NEUER Grenzfall fällt auf.
+
 ## 3.139.0 — 2026-11-29
 
 ### Geändert

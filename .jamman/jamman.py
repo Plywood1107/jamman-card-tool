@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.139.0 (29.11.2026)"
+FASSUNG = "3.139.1 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1036,6 +1036,13 @@ def waehle_skala(dpi, bildschirm_hoehe, rand=90):
     for skala in (1.0, 0.92, 0.85, 0.78, 0.72, 0.66, 0.6, 0.55, 0.5, 0.45, 0.4):
         if hoehe_bei_skala(skala) * faktor <= bildschirm_hoehe - rand:
             return skala
+    # Reicht auch 0,4 nicht (kleiner Bildschirm mit hoher Skalierung, z. B. 900 px bei 175 %),
+    # wird die Skala GERECHNET statt geraten. Anlaß 29.11.2026: dort ergab 0,4 noch 942 px und
+    # das Fenster ragte unten heraus.
+    if bildschirm_hoehe and faktor:
+        platz = (bildschirm_hoehe - rand) / faktor
+        skala = (platz - SKALA_GRUND) / SKALA_STEIGUNG
+        return max(0.35, round(skala, 2))
     return 0.4
 
 
