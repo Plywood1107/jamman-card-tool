@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.50 (29.11.2026)"
+FASSUNG = "3.136.51 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10268,6 +10268,64 @@ def farbsatz_anwenden(fenster):
         pass
 
 
+def windows_dpi_vorbereiten():
+    """Windows soll das Fenster NICHT selbst skalieren — und die DPI zurückgeben.
+
+    Anlaß 29.11.2026: Julius meldete unter Windows 10 „vollbild ist fehlerhaft". Auf dem
+    Bild war das Fenster unscharf, zu groß und unten abgeschnitten. Ursache: das Werkzeug
+    meldet Windows keine DPI-Awareness. Windows skaliert dann die fertige Fensterfläche
+    (z. B. 125 %), Tk rechnet aber weiter in 96-DPI-Punkten: alles wird unscharf und
+    größer als der Bildschirm.
+    """
+    if os.name != "nt":
+        return None
+    try:
+        import ctypes
+        try:
+            ctypes.windll.shcore.SetProcessDpiAwareness(2)   # pro Bildschirm
+        except Exception:                  # bewusst: ältere Systeme kennen shcore nicht
+            ctypes.windll.user32.SetProcessDPIAware()        # ältere Systeme
+        hdc = ctypes.windll.user32.GetDC(0)
+        dpi = ctypes.windll.gdi32.GetDeviceCaps(hdc, 88)     # LOGPIXELSX
+        ctypes.windll.user32.ReleaseDC(0, hdc)
+        return dpi or None
+    except Exception:                      # bewusst: ohne DPI läuft es auch, nur unschärfer
+        return None
+
+
+def fenster_dunkler_rahmen(fenster, dunkel: bool) -> None:
+    """Dunkle Titelleiste unter Windows 10/11 — sonst sitzt ein weißer Balken über dem
+    dunklen Fenster (29.11.2026 auf Julius' Bildschirmfoto gesehen)."""
+    if os.name != "nt":
+        return
+    try:
+        import ctypes
+        fenster.update_idletasks()
+        hwnd = ctypes.windll.user32.GetParent(fenster.winfo_id())
+        wert = ctypes.c_int(1 if dunkel else 0)
+        for merkmal in (20, 19):        # neu (20), alt (19)
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(
+                hwnd, merkmal, ctypes.byref(wert), ctypes.sizeof(wert))
+    except Exception:                      # bewusst: Schmuck, das Fenster läuft auch ohne
+        pass
+
+
+def fenster_an_bildschirm(fenster) -> None:
+    """Fenster darf nicht größer als der Bildschirm werden (unten abgeschnitten)."""
+    try:
+        fenster.update_idletasks()
+        breite = fenster.winfo_reqwidth()
+        hoehe = fenster.winfo_reqheight()
+        sbreite = fenster.winfo_screenwidth()
+        shoehe = fenster.winfo_screenheight()
+        rand = 80                      # Platz für Titelleiste und Taskleiste
+        if breite > sbreite - rand or hoehe > shoehe - rand:
+            fenster.geometry("%dx%d+%d+%d" % (
+                min(breite, sbreite - rand), min(hoehe, shoehe - rand), 20, 30))
+    except Exception:                      # bewusst: Tk kennt die Maße immer, reine Sicherung
+        pass
+
+
 def farbsatz_anfang():
     """Beim Start: Einstellung lesen, bei „automatisch" nach der Uhrzeit wählen."""
     gewaehlt = einstellung_lesen("darstellung", "automatisch")
@@ -14578,7 +14636,7 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
                     # (19.11.2026: „Fehler beim Sichern" gleich nach Abbruch).
                     try:
                         verbindung_neu()
-                    except Exception:
+                    except Exception:      # bewusst: der nächste Versuch zeigt den Fehler
                         pass
                 elif art == "aufraeumen":
                     ordner_pfad, dateien = inhalt
@@ -14596,7 +14654,7 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
                     if oeffne_karte:
                         try:
                             oeffne_karte(inhalt)
-                        except Exception:
+                        except Exception:  # bewusst: Auffrischen ist Zusatz, nicht Pflicht
                             pass
                 elif art == "oeffnen":
                     if oeffne_karte and _frage_ja(f, 
@@ -15908,7 +15966,13 @@ def gui(karte):
     # „TclError: image "pyimage190" does not exist" und die Oberfläche blieb stehen
     # (29.11.2026, vom Gesamttest gefunden).
     _FLAECHEN_CACHE.clear()
+    dpi = windows_dpi_vorbereiten()
     fenster = tk.Tk()
+    if dpi:
+        try:
+            fenster.tk.call("tk", "scaling", dpi / 72.0)
+        except Exception:
+            pass
     GUI_FENSTER = fenster
     schrift_grundlage(fenster)
     stil_setzen(fenster)
@@ -18591,6 +18655,17 @@ def gui(karte):
             except Exception:
                 pass          # kein Pedal, kein USB-Modul: der Hinweis genügt
         fenster.after(400, von_selbst_usb)
+
+    # Vor der Hauptschleife: Fenster an den Bildschirm anpassen (nicht größer als er) und
+    # unter Windows eine dunkle Titelleiste setzen — sonst sitzt ein weißer Balken über dem
+    # dunklen Fenster (29.11.2026 auf dem Bildschirmfoto gesehen).
+    fenster_an_bildschirm(fenster)
+    try:
+        _dunkel = sum(
+            int(FARBE_HINTERGRUND.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) / 3 < 128
+        fenster.after(120, lambda: fenster_dunkler_rahmen(fenster, _dunkel))
+    except Exception:
+        pass
 
     fenster.mainloop()
 

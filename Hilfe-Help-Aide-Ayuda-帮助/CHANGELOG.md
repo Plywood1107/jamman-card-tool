@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.136.51 — 2026-11-29
+
+### Behoben
+
+- **Unter Windows war das Fenster unscharf, zu groß und unten abgeschnitten** (gemeldet:
+  „vollbild ist fehlerhaft"). Ursache: das Werkzeug meldete Windows keine
+  Bildschirm-Skalierung (DPI). Windows vergrößerte dann die fertige Fensterfläche (z. B.
+  125 %), während das Werkzeug weiter in 96-DPI-Punkten rechnete. Jetzt meldet es sich als
+  DPI-bewusst und setzt die Tk-Skalierung passend — die Schrift bleibt scharf und die
+  Knopfreihen passen auf den Bildschirm.
+- **Das Fenster wird nie größer als der Bildschirm.** Vorher konnte die unterste Knopfreihe
+  hinter der Taskleiste verschwinden.
+- **Dunkle Titelleiste unter Windows 10/11**, damit kein weißer Balken über dem dunklen
+  Fenster sitzt.
+
+### Geprüft
+
+- 29 Prüfungen in einem Lauf, alle bestanden. Die DPI-Änderung ist auf diesem Rechner
+  (macOS) wirkungslos und darf es sein — sie greift nur unter Windows.
+
 ## 3.136.50 — 2026-11-29
 
 ### Behoben
