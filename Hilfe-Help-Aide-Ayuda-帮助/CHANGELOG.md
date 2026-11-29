@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.136.53 — 2026-11-29
+
+### Neu
+
+- **Hinweis in der Kopfleiste, wenn eine neue Fassung bereitsteht.** Statt eines Fensters,
+  das beim Start aufpoppt, erscheint ein Knopf **„Neu: 3.136.54"** in der Kopfleiste — ein
+  Klick holt die Fassung. Nichts wird mehr ohne Zutun ersetzt.
+- **Zwei getrennte Einstellungen:** „beim Start nach Updates sehen" (ja/nein) und
+  „Neue Fassungen beim Start gleich einsetzen?" (Vorgabe: **nein** = nur melden).
+
+### Geprüft
+
+- 30 Prüfungen in einem Lauf, alle bestanden. Texte in fünf Sprachen ergänzt.
+
 ## 3.136.52 — 2026-11-29
 
 ### Behoben

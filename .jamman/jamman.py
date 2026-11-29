@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.52 (29.11.2026)"
+FASSUNG = "3.136.53 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2878,6 +2878,11 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'Version %s is available — one click in the top bar fetches it.',
+        'Neu: %s': 'New: %s',
+        'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': 'No means: the tool only tells you, and you decide with one click in the top bar.',
+        'Neue Fassungen beim Start gleich einsetzen?': 'Install new versions right at start?',
+        'beim Start nach Updates sehen': 'see updates at start',
         'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'The layout of this device is already known — no report is needed.',
         'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'The button is needed when an unknown pedal is detected: the tool then only reads the card and writes nothing.',
         'Sprache': 'Language',
@@ -4394,6 +4399,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'La version %s est disponible — un clic dans la barre la récupère.',
+        'Neu: %s': 'Nouveau : %s',
+        'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': "Non signifie : l'outil vous prévient seulement, et vous décidez d'un clic dans la barre.",
+        'Neue Fassungen beim Start gleich einsetzen?': 'Installer les nouvelles versions dès le démarrage ?',
+        'beim Start nach Updates sehen': 'voir les mises à jour au démarrage',
         'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': "La structure de cet appareil est déjà connue — aucun rapport n'est nécessaire.",
         'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': "Le bouton sert lorsqu'une pédale inconnue est détectée : l'outil ne fait alors que lire la carte, sans rien écrire.",
         'Sprache': 'Langue',
@@ -5818,6 +5828,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'La versión %s está disponible: un clic en la barra la descarga.',
+        'Neu: %s': 'Nuevo: %s',
+        'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': 'No significa: el programa solo avisa, y usted decide con un clic en la barra.',
+        'Neue Fassungen beim Start gleich einsetzen?': '¿Instalar las nuevas versiones al iniciar?',
+        'beim Start nach Updates sehen': 'ver actualizaciones al iniciar',
         'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': 'La estructura de este aparato ya se conoce: no hace falta ningún informe.',
         'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': 'El botón se necesita cuando se detecta un pedal desconocido: entonces el programa solo lee la tarjeta y no escribe nada.',
         'Sprache': 'Idioma',
@@ -7242,6 +7257,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': '版本 %s 可用——点击顶部栏即可获取。',
+        'Neu: %s': '新版本：%s',
+        'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': '否：程序只提示，您在顶部栏点击决定。',
+        'Neue Fassungen beim Start gleich einsetzen?': '启动时立即安装新版本？',
+        'beim Start nach Updates sehen': '启动时检查更新',
         'Der Aufbau dieses Geräts ist bereits bekannt — ein Bericht ist nicht nötig.': '该设备的结构已知——无需报告。',
         'Der Knopf wird gebraucht, wenn ein unbekanntes Pedal erkannt wird: dann liest das Werkzeug die Karte nur und schreibt nichts.': '当检测到未知踏板时才需要此按钮：此时程序只读取存储卡，不写入任何内容。',
         'Sprache': '语言',
@@ -16046,10 +16066,19 @@ def gui(karte):
             T("Die neueste Fassung wird von GitHub geladen und ersetzt die "
               "Programmdateien. Ihre Einstellungen und Ihre Karte bleiben "
               "unberührt. Fortfahren?"),
-            T("beim Start automatisch nach Updates sehen"),
+            T("beim Start nach Updates sehen"),
             einstellung_lesen("update_auto") != "nein")
         try:
             einstellung_schreiben("update_auto", "ja" if autom else "nein")
+            # Zweite Entscheidung, getrennt: sehen und gleich ersetzen sind zwei Dinge.
+            # Vorgabe ist NUR MELDEN (Julius, 29.11.2026) — ersetzt wird erst auf Klick.
+            if autom:
+                ersetzen = frage_ja_nein(
+                    fenster, T("Aktualisieren"),
+                    T("Neue Fassungen beim Start gleich einsetzen?") + "\n\n"
+                    + T("Nein heißt: das Werkzeug meldet nur, und Sie entscheiden "
+                        "mit einem Klick in der Kopfleiste."))
+                einstellung_schreiben("update_install", "ja" if ersetzen else "nein")
         except Exception:
             pass
         if not weiter:
@@ -16087,6 +16116,29 @@ def gui(karte):
         except Exception:
             print("  " + str(text))
 
+    # Knopf für den Update-Hinweis in der Kopfleiste (einmal angelegt, dann gemerkt).
+    update_hinweis = {"knopf": None}
+
+    def zeige_update_hinweis(tag):
+        """Zeigt „Neu: <Fassung>" in der Kopfleiste — ohne zu ersetzen.
+
+        Anlaß 29.11.2026: Julius wollte „einen sichtbaren Hinweis in der Kopfleiste, wenn eine
+        neue Fassung bereitsteht" und die Wahl „nur benachrichtigen, nicht automatisch
+        ersetzen". Der Hinweis ist ein Knopf: ein Klick holt die Fassung.
+        """
+        try:
+            if update_hinweis.get("knopf") is not None:
+                return
+            knopf = KNOPF(leiste, haupt=True, text=T("Neu: %s") % tag,
+                          command=jetzt_aktualisieren)
+            knopf.pack(side="right", padx=(0, 12),
+                       before=knopf_selbsttest.leinwand)
+            update_hinweis["knopf"] = knopf
+        except Exception:              # bewusst: der Hinweis ist Zusatz, kein Muß
+            pass
+        _status(T("Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.")
+                % tag)
+
     def fassung_melden(tag):
         """Meldet eine neuere Fassung — und installiert sie, wenn gewünscht.
 
@@ -16097,14 +16149,13 @@ def gui(karte):
         try:
             if not tag or _numerisch(tag) <= _numerisch(eigene_fassung()):
                 return
-            automatisch = einstellung_lesen("update_auto") != "nein"
+            automatisch = (einstellung_lesen("update_auto") != "nein"
+                           and einstellung_lesen("update_install") == "ja")
             if not automatisch:
-                if frage_ja_nein(
-                        fenster, T("Neue Fassung verfügbar"),
-                        T("Es gibt eine neuere Fassung: %s. Sie benutzen %s.")
-                        % (tag, eigene_fassung()) + "\n\n"
-                        + T("Jetzt aktualisieren?")):
-                    jetzt_aktualisieren()
+                # Nur melden: der Hinweis erscheint als Knopf in der Kopfleiste
+                # (Julius, 29.11.2026: „einen sichtbaren Hinweis in der Kopfleiste").
+                # Der Nutzer entscheidet mit einem Klick — nichts wird von selbst ersetzt.
+                zeige_update_hinweis(tag)
                 return
             _status(T("Neue Fassung %s wird geholt …") % tag)
             stand = {"fertig": False, "ok": False, "text": ""}
