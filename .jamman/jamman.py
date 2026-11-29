@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.1 (29.11.2026)"
+FASSUNG = "3.145.2 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1402,6 +1402,17 @@ def pedal_uebersieht(basis):
     return befunde
 
 
+def schreibe_text(pfad, inhalt, encoding="utf-8"):
+    """Schreibt eine Textdatei und schließt sie zuverlässig.
+
+    Anlaß 29.11.2026 (CodeQL: „file-not-closed"): `open(...).write(...)` schließt die Datei
+    erst beim Aufräumen. Unter Windows bleibt sie bis dahin gesperrt — ein anschließendes
+    Löschen oder Ersetzen scheitert dann.
+    """
+    with open(pfad, "w", encoding=encoding) as f:
+        f.write(inhalt)
+
+
 def lies_text(pfad, encoding="utf-8", errors="strict"):
     """Liest eine Textdatei und schließt sie zuverlässig.
 
@@ -1533,7 +1544,7 @@ def patch_beschreibung_setzen(pfad, werte):
         text, da = setze_wert(text, tag, wert)
         if not da:
             fehlend.append(tag)
-    open(px, "w", encoding="utf-8").write(text)
+    schreibe_text(px, text)
 
     if werte.get("bpm") is not None and os.path.exists(ph):
         ptext = lies_text(ph, encoding="utf-8", errors="replace")
@@ -1542,7 +1553,7 @@ def patch_beschreibung_setzen(pfad, werte):
         if not da:
             fehlend.append("BeatsPerMinute")
         ptext, _ = setze_wert(ptext, "BpmValidated", "1")
-        open(ph, "w", encoding="utf-8").write(ptext)
+        schreibe_text(ph, ptext)
     return fehlend
 
 
@@ -2641,7 +2652,7 @@ def befehl_aufspielen(basis, wav, name, schreiben, stopp=None, rhythmus=None,
         phrase_text, vorhanden = setze_wert(phrase_text, "IsLoop", WIEDERGABE[wiedergabe])
         if not vorhanden:
             print(T("  Hinweis: Die Vorlage hatte kein Feld IsLoop - es wurde ergänzt."))
-    open(os.path.join(zielpfad, "PhraseA", "phrase.xml"), "w", encoding="utf-8").write(phrase_text)
+    schreibe_text(os.path.join(zielpfad, "PhraseA", "phrase.xml"), phrase_text)
 
     # 3) patch.xml aus der Vorlage, Name und Kennung neu
     quelle_xml = os.path.join(vorlage, "patch.xml")
@@ -2661,7 +2672,7 @@ def befehl_aufspielen(basis, wav, name, schreiben, stopp=None, rhythmus=None,
             print(T("  Hinweis: Die Vorlage hatte kein Feld RhythmType - es wurde ergänzt."))
         # SettingsVersion gehoert zum Rhythmus (0 bei Silence, 1 beim Klick)
         text, _ = setze_wert(text, "SettingsVersion", version)
-    open(os.path.join(zielpfad, "patch.xml"), "w", encoding="utf-8").write(text)
+    schreibe_text(os.path.join(zielpfad, "patch.xml"), text)
 
     saeubere_karte(basis)
     print(T("  Fertig: %s angelegt.") % zielpfad)
@@ -2736,14 +2747,14 @@ def befehl_aendern(basis, nummer, schreiben, stopp=None, rhythmus=None,
         text, _ = setze_wert(text, "SettingsVersion", version)
     if name:
         text, _ = setze_wert(text, "PatchName", name.replace("&", "&amp;").replace("<", "&lt;"))
-    open(px, "w", encoding="utf-8").write(text)
+    schreibe_text(px, text)
 
     if wiedergabe and os.path.exists(ph):
         ptext = lies_text(ph, encoding="utf-8")
         ptext, _ = setze_wert(ptext, "IsLoop", WIEDERGABE[wiedergabe])
         ptext, _ = setze_wert(ptext, "IsReversed",
                                wiedergabe_rueckwaerts(wiedergabe))
-        open(ph, "w", encoding="utf-8").write(ptext)
+        schreibe_text(ph, ptext)
 
     if fade or gain or normieren:
         if melden:

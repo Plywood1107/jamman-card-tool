@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.145.2 — 2026-11-29
+
+### Geändert
+
+- **Auch beim Schreiben werden Dateien jetzt geschlossen.** CodeQL hatte dieselbe Schwäche auch
+  für `open(...).write(...)` gemeldet (vier Stellen in `phrase.xml` und `patch.xml`). Neu:
+  `schreibe_text()` mit `with`-Block. Unter Windows war das die Ursache dafür, daß eine eben
+  geschriebene Datei noch gesperrt blieb.
+
 ## 3.145.1 — 2026-11-29
 
 ### Geändert
