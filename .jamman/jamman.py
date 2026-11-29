@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.48 (29.11.2026)"
+FASSUNG = "3.136.49 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10091,30 +10091,35 @@ def stil_setzen(fenster):
 # nachts mit ABSICHTlich niedrigerem Kontrast (10,5:1), damit nichts blendet.
 FARBSAETZE = {
     "tag": {
+        "hinweis": "#7a5410", "hinweis_flaeche": "#f0e6cd",
         "name": "Tag",
         "hintergrund": "#f6f3ec", "karte": "#ffffff", "knopf": "#e8e3d8",
         "liste": "#fffdf8", "rahmen": "#8f8677", "schrift": "#1b1916",
         "leise": "#554e44", "auswahl": "#1f5fa8", "ton": "#1f7a44",
     },
     "abend": {
+        "hinweis": "#e0b060", "hinweis_flaeche": "#3a3320",
         "name": "Abend",
         "hintergrund": "#1c1b19", "karte": "#252320", "knopf": "#3a3733",
         "liste": "#151412", "rahmen": "#7a7268", "schrift": "#e9e2d6",
         "leise": "#b0a79c", "auswahl": "#c8873a", "ton": "#8fc98a",
     },
     "nacht": {
+        "hinweis": "#dfae5d", "hinweis_flaeche": "#33301f",
         "name": "Nacht",
         "hintergrund": "#121110", "karte": "#1a1816", "knopf": "#2b2825",
         "liste": "#0c0b0a", "rahmen": "#6b635a", "schrift": "#c9c0b4",
         "leise": "#a89f94", "auswahl": "#a8783c", "ton": "#7fbf85",
     },
     "kunstlicht-neutral": {
+        "hinweis": "#ddb066", "hinweis_flaeche": "#2a2f36",
         "name": "Kunstlicht neutral",
         "hintergrund": "#20242a", "karte": "#282d34", "knopf": "#39404a",
         "liste": "#171a1f", "rahmen": "#727a86", "schrift": "#e8ebef",
         "leise": "#a6afba", "auswahl": "#4a86c8", "ton": "#6fc79a",
     },
     "kunstlicht-warm": {
+        "hinweis": "#e2b574", "hinweis_flaeche": "#342f26",
         "name": "Kunstlicht warm",
         "hintergrund": "#262320", "karte": "#2e2a26", "knopf": "#413a32",
         "liste": "#1b1916", "rahmen": "#7d7264", "schrift": "#efe8dc",
@@ -10162,7 +10167,7 @@ def farbsatz_setzen(schluessel):
     satz = FARBSAETZE.get(schluessel) or FARBSAETZE["abend"]
     global FARBE_HINTERGRUND, FARBE_KARTE, FARBE_KNOPF, FARBE_LISTE, FARBE_RAHMEN
     global FARBE_SCHRIFT, FARBE_LEISE, FARBE_AUSWAHL, FARBE_TON, FARBSATZ
-    global FARBE_AUSWAHL_SCHRIFT
+    global FARBE_AUSWAHL_SCHRIFT, FARBE_HINWEIS, FARBE_HINWEIS_FLAECHE
     FARBSATZ = schluessel
     FARBE_HINTERGRUND = satz["hintergrund"]
     FARBE_KARTE = satz["karte"]
@@ -10171,8 +10176,11 @@ def farbsatz_setzen(schluessel):
     FARBE_RAHMEN = satz["rahmen"]
     FARBE_SCHRIFT = satz["schrift"]
     FARBE_LEISE = satz["leise"]
+    FARBE_HINWEIS = satz["hinweis"]
+    FARBE_HINWEIS_FLAECHE = satz["hinweis_flaeche"]
     global _VORIGE_FARBEN
-    _VORIGE_FARBEN = {"schrift": FARBE_SCHRIFT, "leise": FARBE_LEISE}
+    _VORIGE_FARBEN = {"schrift": FARBE_SCHRIFT, "leise": FARBE_LEISE,
+                      "hinweis": FARBE_HINWEIS}
     FARBE_AUSWAHL = satz["auswahl"]
     FARBE_AUSWAHL_SCHRIFT = satz.get("auswahl_schrift", "#0d0d0d")
     FARBE_TON = satz["ton"]
@@ -10203,6 +10211,7 @@ def farbsatz_anwenden(fenster):
     Dauer: rund 30 ms statt eines Neuaufbaus.
     """
     alt_leise = _VORIGE_FARBEN.get("leise")
+    alt_hinweis = _VORIGE_FARBEN.get("hinweis")
     try:
         stil_setzen(fenster)
     except Exception:
@@ -10231,9 +10240,13 @@ def farbsatz_anwenden(fenster):
                     kind.configure(bg=FARBE_HINTERGRUND)
                 elif klasse == "Label":
                     farbe = str(kind.cget("fg"))
-                    kind.configure(bg=FARBE_HINTERGRUND,
-                                   fg=FARBE_LEISE if farbe in (alt_leise, FARBE_LEISE)
-                                   else FARBE_SCHRIFT)
+                    if farbe in (alt_hinweis, FARBE_HINWEIS):
+                        neu_farbe = FARBE_HINWEIS
+                    elif farbe in (alt_leise, FARBE_LEISE):
+                        neu_farbe = FARBE_LEISE
+                    else:
+                        neu_farbe = FARBE_SCHRIFT
+                    kind.configure(bg=FARBE_HINTERGRUND, fg=neu_farbe)
                 elif klasse == "Listbox":
                     kind.configure(bg=FARBE_LISTE, fg=FARBE_SCHRIFT,
                                    selectbackground=FARBE_AUSWAHL,
@@ -10265,7 +10278,9 @@ def farbsatz_anfang():
 
 FARBSATZ = "abend"
 FARBE_AUSWAHL_SCHRIFT = "#0d0d0d"
-_VORIGE_FARBEN = {"schrift": "#f2f2f2", "leise": "#a0a0a0"}
+FARBE_HINWEIS = "#e0b060"
+FARBE_HINWEIS_FLAECHE = "#3a3320"
+_VORIGE_FARBEN = {"schrift": "#f2f2f2", "leise": "#a0a0a0", "hinweis": "#e0b060"}
 FARBE_KARTE = "#262626"
 FARBE_KNOPF = "#3c3c3c"
 FARBE_RAHMEN = "#6e6e6e"
@@ -13435,8 +13450,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
     behalten_var = tk.StringVar(value="3")
     behalten_feld = ZAHL(zeile, from_=1, to=max(1, len(laeufe)),
                                width=4, justify="center", textvariable=behalten_var,
-                               bg="#ffffff", fg="#000000", relief="solid",
-                               borderwidth=1, font=schrift(11))
+                               relief="solid", borderwidth=1, font=schrift(11))
     behalten_feld.pack(side="left", padx=(4, 6))
 
     def aeltere_markieren():
@@ -13602,7 +13616,7 @@ def datei_auswahl(haupfenster, titel, muster, start=None, nur_ordner=False,
     kopf.pack(side="left", fill="x", expand=True, ipady=3)
 
     zustand_text = tk.StringVar(value="")
-    tk.Label(fenster, textvariable=zustand_text, bg=FARBE_HINTERGRUND, fg="#d98c4a",
+    tk.Label(fenster, textvariable=zustand_text, bg=FARBE_HINTERGRUND, fg=FARBE_HINWEIS,
              font=schrift(9), anchor="w", justify="left",
              wraplength=880).pack(fill="x", padx=12)
 
@@ -16268,7 +16282,7 @@ def gui(karte):
 
     if SPRACHE in UEBERSETZUNGSHINWEIS:
         tk.Label(fenster, text=UEBERSETZUNGSHINWEIS[SPRACHE],
-                 bg=FARBE_HINTERGRUND, fg="#c8a24a",
+                 bg=FARBE_HINTERGRUND, fg=FARBE_HINWEIS,
                  font=schrift(11)).pack(pady=(2, 0))
 
     pfad_var = tk.StringVar(value=basis or T("keine Karte gefunden"))
@@ -16282,13 +16296,13 @@ def gui(karte):
         kopie_hinweis.set(T("Kopie auf dem Rechner — Änderungen hier wirken "
                             "nicht auf das Pedal."))
     tk.Label(fenster, textvariable=kopie_hinweis, bg=FARBE_HINTERGRUND,
-             fg="#c8a24a", font=schrift(10), wraplength=1000).pack()
+             fg=FARBE_HINWEIS, font=schrift(10), wraplength=1000).pack()
 
     # Nur-Lesen-Modus (20.11.2026): Ein unbekanntes Gerät wird gelesen, aber
     # nicht beschrieben. Der Hinweis sagt das, und ein Knopf holt den Bericht.
     nur_lesen_var = tk.StringVar(value="")
     tk.Label(fenster, textvariable=nur_lesen_var, bg=FARBE_HINTERGRUND,
-             fg="#e0b060", font=schrift(10), wraplength=1000).pack()
+             fg=FARBE_HINWEIS, font=schrift(10), wraplength=1000).pack()
 
     def struktur_melden():
         basis = zustand.get("basis")
@@ -16359,7 +16373,7 @@ def gui(karte):
             tk.Label(fenster,
                      text=T("Dies ist eine Kopie vom Pedal, nicht die Karte selbst. "
                             "Über „Karte wählen“ die Karte öffnen."),
-                     bg=FARBE_HINTERGRUND, fg="#c8a24a",
+                     bg=FARBE_HINTERGRUND, fg=FARBE_HINWEIS,
                      font=schrift(10), wraplength=1000).pack(pady=(2, 0))
     except Exception:
         pass
@@ -16371,14 +16385,14 @@ def gui(karte):
                            "MP3 und M4A: ffmpeg installieren")
 
     if ffmpeg_fehlt():
-        hinweis = tk.Frame(fenster, bg="#3a3320")
+        hinweis = tk.Frame(fenster, bg=FARBE_HINWEIS_FLAECHE)
         hinweis.pack(fill="x", padx=14, pady=(6, 0))
         tk.Label(hinweis, text=T("MP3 und M4A brauchen ffmpeg -"),
-                 bg="#3a3320", fg="#f0d48a").pack(side="left", padx=(10, 4))
+                 bg=FARBE_HINWEIS_FLAECHE, fg="#f0d48a").pack(side="left", padx=(10, 4))
         KNOPF(hinweis, text=T("Anleitung"),
                   command=zeige_ffmpeg_anleitung).pack(side="left", pady=4)
         tk.Label(hinweis, text=T("WAV geht auch ohne"),
-                 bg="#3a3320", fg="#a0a0a0").pack(side="left", padx=8)
+                 bg=FARBE_HINWEIS_FLAECHE, fg="#a0a0a0").pack(side="left", padx=8)
 
     # Kopfzeile als Variable: sie richtet sich nach denselben Breiten wie die
     # Datenzeilen (20.11.2026).
@@ -16398,8 +16412,6 @@ def gui(karte):
     # (dunkel auf dunkel, ohne Rahmen) so flach, daß man nicht sah, ob etwas
     # darin steht — getippt wurde, aber nichts erschien (18.11.2026).
     such_eingabe = FELD(such_zeile, textvariable=such_var, width=26,
-                            bg="#ffffff", fg="#000000",
-                            insertbackground="#000000",
                             relief="solid", borderwidth=1, font=schrift(11))
     such_eingabe.pack(side="left", ipady=4, pady=2)
     tk.Label(such_zeile, text="   " + T("Sortierung") + ": ",
@@ -16451,8 +16463,12 @@ def gui(karte):
             pass
     sort_var.trace_add("write", sortierung_wechseln)
 
+    # Farbe aus dem Farbsatz, nicht festes Weiß: fest eingetragenes "#ffffff" war die
+    # letzte übersehene Stelle der Umstellung von 27.11.2026 („weiße Textfelder … auf den
+    # Satz gelegt"). Im dunklen Fenster stand dadurch ein weißes Blatt — am 29.11.2026 auf
+    # dem Bildschirmfoto für die Seite gesehen.
     liste = tk.Listbox(rahmen, font=schrift(13),
-                       background="#ffffff", foreground="#000000",
+                       background=FARBE_LISTE, foreground=FARBE_SCHRIFT,
                        selectbackground=FARBE_AUSWAHL, selectforeground=FARBE_AUSWAHL_SCHRIFT,
                        highlightthickness=0, borderwidth=0,
                        activestyle="none", selectmode="extended",

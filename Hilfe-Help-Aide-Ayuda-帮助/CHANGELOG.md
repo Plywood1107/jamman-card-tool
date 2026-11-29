@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.136.49 — 2026-11-29
+
+### Behoben
+
+- **Die Patch-Liste stand als weißes Blatt in einem dunklen Fenster.** Ihre Farbe war fest
+  eingetragen (`#ffffff` / `#000000`) und folgte dem Farbsatz nicht — die letzte übersehene
+  Stelle der Umstellung vom 27.11.2026. Jetzt nimmt sie die Farbe des Farbsatzes, im
+  Tag-Bild bleibt sie hell, im Abend- und Nachtbild dunkel.
+- **Die Hinweise waren im hellen Bild kaum lesbar.** Die gelben Hinweiszeilen (Nur-Lesen-Modus,
+  Kopie-Hinweis, ffmpeg-Hinweis, Übersetzungshinweis) hatten feste Farben: auf dem hellen
+  Grund maßen sie **1,80 bis 2,43 : 1** — vorgegeben sind 4,5 : 1. Jetzt hat jeder Farbsatz
+  eigene Hinweisfarben: hell **6,1 : 1**, abends 8,6 : 1, nachts 9,3 : 1.
+
+### Geändert
+
+- **Neue Bildschirmfotos** für Deutsch, Englisch und Chinesisch — mit der neuen Oberfläche
+  (runde Flächen, fünf Farbfassungen, geordnete Kopfleiste).
+
+### Geprüft
+
+- Die Farbprüfung sieht jetzt **auch den Quelltext** an: feste Farben an Widgets werden
+  gemeldet (Gegenprobe: ein eingesetztes `#ffffff` wird erkannt). 46 Prüfungen über fünf
+  Farbsätze, alle bestanden.
+
 ## 3.136.48 — 2026-11-29
 
 ### Neu
