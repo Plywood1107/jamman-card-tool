@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.140.0 — 2026-11-29
+
+### Geändert
+
+- **Rechtschreibung nach der geltenden Regel.** Ein Praxistest mit
+  [LanguageTool](https://languagetool.org) meldete „muß" als alte Schreibung. Korrigiert:
+  34 × muß, 2 × Muß, 43 × läßt, 8 × daß (dazu 6 Stellen im Textwerkzeug). Neue Prüfung
+  `pruefe_rechtschreibung.py` hält das fest.
+
+### Neu
+
+- **`pruefe_fehlermeldungen.py`**: prüft, ob eine sichtbare Fehlermeldung auch den nächsten
+  Schritt nennt, und schreibt alle 82 sichtbaren Meldungen als Liste zum Durchsehen nach
+  `notizen/meldungen-pruefen.txt`.
+
 ## 3.139.1 — 2026-11-29
 
 ### Behoben

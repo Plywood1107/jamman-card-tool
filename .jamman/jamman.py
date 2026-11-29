@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.139.1 (29.11.2026)"
+FASSUNG = "3.140.0 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1025,7 +1025,7 @@ def hoehe_bei_skala(skala, steigung=SKALA_STEIGUNG, grund=SKALA_GRUND):
 
 
 def waehle_skala(dpi, bildschirm_hoehe, rand=90):
-    """Wie stark muß die Oberfläche schrumpfen, damit sie auf den Bildschirm paßt?
+    """Wie stark muss die Oberfläche schrumpfen, damit sie auf den Bildschirm paßt?
 
     Anlaß 29.11.2026: „win10 vollbild immer noch kaputt". Das Fenster braucht bei Skala 1,0
     gemessene 803 Punkte; bei 150 % Skalierung sind das über 1200 Pixel — mehr, als ein
@@ -1093,7 +1093,7 @@ def _dateiname_sicher(name, ersatz="-"):
 
 
 def herausgeben(basis, ziel=None, melden=None):
-    """Eine Karte so herausgeben, daß sie ohne dieses Werkzeug lesbar bleibt.
+    """Eine Karte so herausgeben, dass sie ohne dieses Werkzeug lesbar bleibt.
 
     Anlaß (20.11.2026): Retroactive sagt seinen Nutzern, wann Schluß ist und wie
     sie umsteigen. Für eine JamMan-Karte heißt das: die Tonspuren mit ihren
@@ -1292,7 +1292,7 @@ def unbekanntes_geraet(pfad):
             q = os.path.join(p, name)
             if not ist_ordner(q):
                 continue
-            # muß wenigstens einen Patch-Ordner enthalten
+            # muss wenigstens einen Patch-Ordner enthalten
             try:
                 if any(n.lower().startswith("patch") for n in os.listdir(q)):
                     kandidaten.append(name)
@@ -3010,7 +3010,7 @@ TEXTE = {
          'Export everything …',
         'Wohin herausgeben?':
          'Export to where?',
-        'Erst eine Karte öffnen — dann läßt sie sich herausgeben.':
+        'Erst eine Karte öffnen — dann lässt sie sich herausgeben.':
          'Open a card first — then it can be exported.',
         'Herausgegeben nach: %s':
          'Exported to: %s',
@@ -3356,7 +3356,7 @@ TEXTE = {
          'Search …',
         'Text im Namen (leer lassen = alles zeigen):':
          'Text in the name (leave empty = show all):',
-        'Erst eine Karte oder eine geholte Kopie öffnen — dann läßt sich suchen.':
+        'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.':
          'Open a card or a fetched copy first — then you can search.',
         'Suchen':
          'Search',
@@ -3540,7 +3540,7 @@ TEXTE = {
          'Delete slot …',
         '%s ist nicht belegt — nichts zu löschen.':
          '%s is empty — nothing to delete.',
-        '%s wird aus %s gelöscht. Das läßt sich nicht rückgängig machen. Fortfahren?':
+        '%s wird aus %s gelöscht. Das lässt sich nicht rückgängig machen. Fortfahren?':
          '%s will be deleted from %s. This cannot be undone. Continue?',
         'Lösche':
          'Deleting',
@@ -3696,7 +3696,7 @@ TEXTE = {
         'Karte und interner Speicher': 'card and internal memory',
         '(für Rückgängig nötig)':
          '(needed for Undo)',
-        'Darunter ist die Sicherung für Rückgängig. Danach läßt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
+        'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
          'This includes the backup for Undo. The last write can then no longer be undone. Delete anyway?',
         'Sicherungen aufräumen …':
          'Clean up backups …',
@@ -3731,7 +3731,7 @@ TEXTE = {
         'Hole Beschreibungen': 'Fetching descriptions',
         'Es wurde kein Zielplatz eingegeben.':
          'No target slot was entered.',
-        'Der Zielplatz muß wie Patch01 … Patch200 heißen, nicht „%s“.':
+        'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.':
          'The target slot has to be named like Patch01 … Patch200, not “%s”.',
         'OK': 'OK',
         'Ein Vorgang läuft noch — bitte abwarten.':
@@ -3775,7 +3775,7 @@ TEXTE = {
          'Saving the old slot …',
         'Wandle die Datei …':
          'Converting the file …',
-        'Umwandeln fehlgeschlagen — die Datei muß 44,1 kHz, 16 Bit, Stereo werden.':
+        'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.':
          'Conversion failed — the file has to become 44.1 kHz, 16 bit, stereo.',
         'Leere den Platz …': 'Clearing the slot …',
         'Pedal spielt jetzt Bank/Patch:': 'The pedal now plays bank/patch:',
@@ -3872,7 +3872,7 @@ TEXTE = {
         'Im Hauptfenster öffnen?': 'Open in the main window?',
         'Gesichert': 'Saved',
         'Pedal über USB': 'Pedal over USB',
-        'Das USB-Modul fehlt: greenglass.py muß neben jamman.py liegen.': 'The USB module is missing: greenglass.py must sit next to jamman.py.',
+        'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'The USB module is missing: greenglass.py must sit next to jamman.py.',
         'Gesichert nach:': 'Saved to:',
         'Interner Speicher': 'Internal memory',
         'SD-Karte': 'SD card',
@@ -4536,7 +4536,7 @@ TEXTE = {
          'Tout exporter …',
         'Wohin herausgeben?':
          'Exporter vers où ?',
-        'Erst eine Karte öffnen — dann läßt sie sich herausgeben.':
+        'Erst eine Karte öffnen — dann lässt sie sich herausgeben.':
          "Ouvrez d'abord une carte — ensuite elle peut être exportée.",
         'Herausgegeben nach: %s':
          'Exporté vers : %s',
@@ -4882,7 +4882,7 @@ TEXTE = {
          'Rechercher …',
         'Text im Namen (leer lassen = alles zeigen):':
          'Texte dans le nom (vide = tout afficher) :',
-        'Erst eine Karte oder eine geholte Kopie öffnen — dann läßt sich suchen.':
+        'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.':
          "Ouvrez d'abord une carte ou une copie récupérée — ensuite la recherche fonctionne.",
         'Suchen':
          'Rechercher',
@@ -5066,7 +5066,7 @@ TEXTE = {
          "Supprimer l'emplacement …",
         '%s ist nicht belegt — nichts zu löschen.':
          "%s n'est pas occupé — rien à supprimer.",
-        '%s wird aus %s gelöscht. Das läßt sich nicht rückgängig machen. Fortfahren?':
+        '%s wird aus %s gelöscht. Das lässt sich nicht rückgängig machen. Fortfahren?':
          '%s sera supprimé de %s. Action irréversible. Continuer ?',
         'Lösche':
          'Suppression',
@@ -5220,7 +5220,7 @@ TEXTE = {
         'Karte und interner Speicher': 'carte et mémoire interne',
         '(für Rückgängig nötig)':
          '(nécessaire pour Annuler)',
-        'Darunter ist die Sicherung für Rückgängig. Danach läßt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
+        'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
          'Cela inclut la sauvegarde pour Annuler. La dernière écriture ne pourra plus être annulée. Supprimer quand même ?',
         'Sicherungen aufräumen …':
          'Nettoyer les sauvegardes …',
@@ -5255,7 +5255,7 @@ TEXTE = {
         'Hole Beschreibungen': 'Lecture des descriptions',
         'Es wurde kein Zielplatz eingegeben.':
          'Aucun emplacement cible n\'a été saisi.',
-        'Der Zielplatz muß wie Patch01 … Patch200 heißen, nicht „%s“.':
+        'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.':
          'L\'emplacement doit s\'appeler Patch01 … Patch200, et non « %s ».',
         'OK': 'OK',
         'Ein Vorgang läuft noch — bitte abwarten.':
@@ -5299,7 +5299,7 @@ TEXTE = {
          'Sauvegarde de l\'ancien emplacement …',
         'Wandle die Datei …':
          'Conversion du fichier …',
-        'Umwandeln fehlgeschlagen — die Datei muß 44,1 kHz, 16 Bit, Stereo werden.':
+        'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.':
          'Conversion échouée — le fichier doit devenir 44,1 kHz, 16 bits, stéréo.',
         'Leere den Platz …': 'Vidage de l\'emplacement …',
         'Pedal spielt jetzt Bank/Patch:': 'La pédale joue maintenant banque/patch :',
@@ -5398,7 +5398,7 @@ TEXTE = {
         'Im Hauptfenster öffnen?': 'Ouvrir dans la fenêtre principale ?',
         'Gesichert': 'Enregistré',
         'Pedal über USB': 'Pédale par USB',
-        'Das USB-Modul fehlt: greenglass.py muß neben jamman.py liegen.': 'Le module USB manque : greenglass.py doit se trouver à côté de jamman.py.',
+        'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'Le module USB manque : greenglass.py doit se trouver à côté de jamman.py.',
         'Gesichert nach:': 'Enregistré dans :',
         'Interner Speicher': 'Mémoire interne',
         'SD-Karte': 'Carte SD',
@@ -5970,7 +5970,7 @@ TEXTE = {
          'Exportarlo todo …',
         'Wohin herausgeben?':
          '¿Dónde exportar?',
-        'Erst eine Karte öffnen — dann läßt sie sich herausgeben.':
+        'Erst eine Karte öffnen — dann lässt sie sich herausgeben.':
          'Abre primero una tarjeta — entonces se puede exportar.',
         'Herausgegeben nach: %s':
          'Exportado a: %s',
@@ -6316,7 +6316,7 @@ TEXTE = {
          'Buscar …',
         'Text im Namen (leer lassen = alles zeigen):':
          'Texto en el nombre (vacío = mostrar todo):',
-        'Erst eine Karte oder eine geholte Kopie öffnen — dann läßt sich suchen.':
+        'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.':
          'Abre primero una tarjeta o una copia obtenida — entonces podrás buscar.',
         'Suchen':
          'Buscar',
@@ -6500,7 +6500,7 @@ TEXTE = {
          'Borrar plaza …',
         '%s ist nicht belegt — nichts zu löschen.':
          '%s está vacío: nada que borrar.',
-        '%s wird aus %s gelöscht. Das läßt sich nicht rückgängig machen. Fortfahren?':
+        '%s wird aus %s gelöscht. Das lässt sich nicht rückgängig machen. Fortfahren?':
          '%s se borrará de %s. No se puede deshacer. ¿Continuar?',
         'Lösche':
          'Borrando',
@@ -6656,7 +6656,7 @@ TEXTE = {
         'Karte und interner Speicher': 'tarjeta y memoria interna',
         '(für Rückgängig nötig)':
          '(necesaria para Deshacer)',
-        'Darunter ist die Sicherung für Rückgängig. Danach läßt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
+        'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
          'Incluye la copia para Deshacer. Después ya no se podrá deshacer la última escritura. ¿Borrar igualmente?',
         'Sicherungen aufräumen …':
          'Limpiar copias …',
@@ -6691,7 +6691,7 @@ TEXTE = {
         'Hole Beschreibungen': 'Leyendo descripciones',
         'Es wurde kein Zielplatz eingegeben.':
          'No se ha introducido ninguna ranura de destino.',
-        'Der Zielplatz muß wie Patch01 … Patch200 heißen, nicht „%s“.':
+        'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.':
          'La ranura debe llamarse como Patch01 … Patch200, no «%s».',
         'OK': 'OK',
         'Ein Vorgang läuft noch — bitte abwarten.':
@@ -6735,7 +6735,7 @@ TEXTE = {
          'Guardando la ranura anterior …',
         'Wandle die Datei …':
          'Convirtiendo el archivo …',
-        'Umwandeln fehlgeschlagen — die Datei muß 44,1 kHz, 16 Bit, Stereo werden.':
+        'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.':
          'Conversión fallida: el archivo debe quedar en 44,1 kHz, 16 bits, estéreo.',
         'Leere den Platz …': 'Vaciando la ranura …',
         'Pedal spielt jetzt Bank/Patch:': 'El pedal reproduce ahora banco/patch:',
@@ -6832,7 +6832,7 @@ TEXTE = {
         'Im Hauptfenster öffnen?': '¿Abrir en la ventana principal?',
         'Gesichert': 'Guardado',
         'Pedal über USB': 'Pedal por USB',
-        'Das USB-Modul fehlt: greenglass.py muß neben jamman.py liegen.': 'Falta el módulo USB: greenglass.py debe estar junto a jamman.py.',
+        'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'Falta el módulo USB: greenglass.py debe estar junto a jamman.py.',
         'Gesichert nach:': 'Guardado en:',
         'Interner Speicher': 'Memoria interna',
         'SD-Karte': 'Tarjeta SD',
@@ -7404,7 +7404,7 @@ TEXTE = {
          '全部导出 …',
         'Wohin herausgeben?':
          '导出到哪里？',
-        'Erst eine Karte öffnen — dann läßt sie sich herausgeben.':
+        'Erst eine Karte öffnen — dann lässt sie sich herausgeben.':
          '请先打开存储卡——然后才能导出。',
         'Herausgegeben nach: %s':
          '已导出到：%s',
@@ -7750,7 +7750,7 @@ TEXTE = {
          '搜索…',
         'Text im Namen (leer lassen = alles zeigen):':
          '名称中的文字（留空 = 全部显示）：',
-        'Erst eine Karte oder eine geholte Kopie öffnen — dann läßt sich suchen.':
+        'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.':
          '请先打开卡片或已获取的副本，然后才能搜索。',
         'Suchen':
          '搜索',
@@ -7934,7 +7934,7 @@ TEXTE = {
          '删除位置…',
         '%s ist nicht belegt — nichts zu löschen.':
          '%s 未被占用——无可删除。',
-        '%s wird aus %s gelöscht. Das läßt sich nicht rückgängig machen. Fortfahren?':
+        '%s wird aus %s gelöscht. Das lässt sich nicht rückgängig machen. Fortfahren?':
          '将从%s删除%s。此操作无法撤销。继续吗？',
         'Lösche':
          '正在删除',
@@ -8088,7 +8088,7 @@ TEXTE = {
         'Karte und interner Speicher': '卡与内部存储',
         '(für Rückgängig nötig)':
          '（撤销需要）',
-        'Darunter ist die Sicherung für Rückgängig. Danach läßt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
+        'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
          '其中包括撤销所需的备份。之后将无法撤销上一次写入。仍要删除吗？',
         'Sicherungen aufräumen …':
          '清理备份……',
@@ -8123,7 +8123,7 @@ TEXTE = {
         'Hole Beschreibungen': '正在读取描述',
         'Es wurde kein Zielplatz eingegeben.':
          '未输入目标位置。',
-        'Der Zielplatz muß wie Patch01 … Patch200 heißen, nicht „%s“.':
+        'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.':
          '目标位置必须命名为 Patch01 … Patch200，而不是“%s”。',
         'OK': '确定',
         'Ein Vorgang läuft noch — bitte abwarten.':
@@ -8167,7 +8167,7 @@ TEXTE = {
          '正在备份原位置……',
         'Wandle die Datei …':
          '正在转换文件……',
-        'Umwandeln fehlgeschlagen — die Datei muß 44,1 kHz, 16 Bit, Stereo werden.':
+        'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.':
          '转换失败——文件必须是 44,1 kHz、16 位、立体声。',
         'Leere den Platz …': '正在清空该位置……',
         'Pedal spielt jetzt Bank/Patch:': '踏板现在播放 Bank/Patch：',
@@ -8266,7 +8266,7 @@ TEXTE = {
         'Im Hauptfenster öffnen?': '在主窗口中打开？',
         'Gesichert': '已保存',
         'Pedal über USB': '通过 USB 连接踏板',
-        'Das USB-Modul fehlt: greenglass.py muß neben jamman.py liegen.': '缺少 USB 模块：greenglass.py 必须与 jamman.py 放在同一目录。',
+        'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': '缺少 USB 模块：greenglass.py 必须与 jamman.py 放在同一目录。',
         'Gesichert nach:': '已保存到：',
         'Interner Speicher': '内部存储',
         'SD-Karte': 'SD 卡',
@@ -9152,7 +9152,7 @@ def befehl_zuruecknehmen_einstellungen(basis, nummer, schreiben, quelle, wurzel=
     """Name, Stoppart, Rhythmus und Wiedergabe aus einer Sicherung zurückholen.
 
     Die Aufnahme bleibt dabei unberührt — sie war in dieser Sicherung nicht
-    enthalten. Damit läßt sich zum Beispiel ein Rückwärts-Lauf zurücknehmen
+    enthalten. Damit lässt sich zum Beispiel ein Rückwärts-Lauf zurücknehmen
     (19.11.2026).
     """
     alle = dict((n, pf) for n, _, pf in patches(basis))
@@ -9526,7 +9526,7 @@ def menu(karte):
 # Farbangaben. Auf dem Mac zeichnet Tk sie nativ-hell — im dunklen Fenster ein Bruch.
 # `ttk.Button` folgt einem eigenen Thema, kennt aber Angaben wie `bg`, `relief` oder
 # `padx` NICHT (sie würden mit TypeError abbrechen). Der Wrapper nimmt die alten
-# Angaben entgegen und läßt weg, was ttk nicht kennt — so bleibt jeder Aufruf gültig
+# Angaben entgegen und lässt weg, was ttk nicht kennt — so bleibt jeder Aufruf gültig
 # und es ändert sich nur das Aussehen.
 # ttk.Button kennt nur diese Angaben. Alles andere (bg, font, relief, padx …) würde mit
 # „unknown option" abbrechen — deshalb eine Erlaubnisliste statt einer Verbotsliste.
@@ -9620,7 +9620,7 @@ class RunderKnopf:
             self.leinwand.configure(width=self._breite)
         self.ist_knopf = True          # Merkmal für die Prüfskripte
         # Die Prüfskripte laufen über winfo_children(); dort steht die Zeichenfläche.
-        # Sie muß auf den Knopf zeigen, sonst findet die Prüfung ihn nicht
+        # Sie muss auf den Knopf zeigen, sonst findet die Prüfung ihn nicht
         # (28.11.2026: 4 statt 32 Knöpfe gezählt).
         self.leinwand.ist_knopf = True
         self.leinwand.knopf_objekt = self
@@ -9906,7 +9906,7 @@ def HAKEN(master, **angaben):
 
     `tk.Checkbutton` zeichnet macOS nativ-hell; im dunklen Fenster war das der letzte
     helle Fleck. ttk kennt `bg`/`activebackground`/`selectcolor` nicht — der Wrapper
-    nimmt sie entgegen und läßt sie weg.
+    nimmt sie entgegen und lässt sie weg.
     """
     import tkinter.ttk as ttk
 
@@ -10047,7 +10047,7 @@ def AUSWAHL(master, variable, *werte, **angaben):
 
     `tk.OptionMenu` zeichnet auf dem Mac nativ-hell; im dunklen Fenster war es der letzte
     helle Fleck. ttk.OptionMenu kennt `bg`/`fg`/`relief` nicht — der Wrapper nimmt sie
-    entgegen und läßt sie weg.
+    entgegen und lässt sie weg.
     """
     if os.environ.get("JAMMAN_KNOPF") == "klassisch":
         import tkinter.ttk as ttk
@@ -10070,7 +10070,7 @@ class RundesFeld:
         import tkinter as tk
 
         self._tk = tk
-        # Mindestens 64 px und so breit, daß die Ziffern Platz haben. `width` zählt wie bei
+        # Mindestens 64 px und so breit, dass die Ziffern Platz haben. `width` zählt wie bei
         # tk.Entry in Zeichen — daraus werden Pixel, plus Rand (29.11.2026: „Platz" war ein
         # winziges Kästchen).
         zeichen = int(width) if isinstance(width, (int, str)) else 8
@@ -10346,7 +10346,7 @@ def farbsatz_anwenden(fenster):
                               or getattr(kind, "auswahl_objekt", None)
                               or getattr(kind, "feld_objekt", None))
                     if objekt is not None:
-                        # Die Zeichenfläche selbst muß mit! Sonst bleibt die ALTE Fläche
+                        # Die Zeichenfläche selbst muss mit! Sonst bleibt die ALTE Fläche
                         # stehen, und die geglätteten Ecken werden gegen die falsche Farbe
                         # verblendet (Gesamttest 29.11.2026: 41 Flächen falsch).
                         kind.configure(bg=FARBE_HINTERGRUND)
@@ -10354,7 +10354,7 @@ def farbsatz_anwenden(fenster):
                             objekt.flaeche = FARBE_KNOPF
                             objekt.rand = FARBE_RAHMEN
                             objekt.schrift = FARBE_SCHRIFT
-                        # Das INNERE Eingabefeld muß mit: es wurde mit den Farben des alten
+                        # Das INNERE Eingabefeld muss mit: es wurde mit den Farben des alten
                         # Satzes erzeugt und blieb beim Wechsel dunkel (29.11.2026: „win10
                         # suchfelder im tag modus aufdringlich schwarz").
                         if hasattr(objekt, "eingabe"):
@@ -10538,7 +10538,7 @@ def bericht_fenster(haupfenster, text):
         status.config(text=meldung)
 
     def als_issue():
-        """Bericht als GitHub-Issue vorbereiten — abschicken muß der Nutzer.
+        """Bericht als GitHub-Issue vorbereiten — abschicken muss der Nutzer.
 
         Anlaß (19.11.2026): Es soll nichts von allein an den Autor gehen.
         Der Bericht enthält Systemdaten und Dateipfade; wer ihn schicken will,
@@ -10868,8 +10868,8 @@ def funktionstest(sprachen=None, still=False):
 
     # 2b. Spalten der Liste bündig? (20.11.2026)
     # Anlaß: Die Breiten standen fest im Code und paßten nur für deutsche
-    # Wörter; „immédiatement" schob die Spalten ineinander. Geprüft wird, daß
-    # sich jede Zeile mit denselben Breiten wieder auseinandernehmen läßt.
+    # Wörter; „immédiatement" schob die Spalten ineinander. Geprüft wird, dass
+    # sich jede Zeile mit denselben Breiten wieder auseinandernehmen lässt.
     _alte_sprache = SPRACHE
     for sprache in ("de", "en", "fr", "es", "zh"):
         try:
@@ -11652,7 +11652,7 @@ def starte_neu(fenster=None, verzoegerung=400):
 
     Diagnose: `neustart-angefordert.txt` schreibt, WANN und WOMIT neu gestartet wurde;
     die neue Instanz schreibt `neustart-erreicht.txt`. Fehlt die zweite Datei, ist der
-    Neustart nicht angekommen — das läßt sich dann ohne Raten klären.
+    Neustart nicht angekommen — das lässt sich dann ohne Raten klären.
     """
     import subprocess as _sp
     ordner = os.path.dirname(os.path.abspath(sys.argv[0]))
@@ -11962,7 +11962,7 @@ def _aktualisieren(melden=None):
                 if _ist_versteckt(name):
                     continue
                 ziel = os.path.join(ziel_ordner, _ziel_fuer(name, ziel_ordner))
-                # Im Archiv steht der VOLLE Name (mit oberem Ordner) — gelesen werden muß
+                # Im Archiv steht der VOLLE Name (mit oberem Ordner) — gelesen werden muss
                 # er, geschrieben wird der abgeschnittene. Anlaß 29.11.2026: hier scheiterte
                 # jede Aktualisierung mit „There is no item named '.jamman/jamman.py'".
                 voll = (stamm + "/" + name) if stamm else name
@@ -12247,7 +12247,7 @@ def _patch_holen(g, pfad, ziel, stopp=None, nur=None, protokoll=None,
 def _patch_schreiben(g, quell_ordner, ziel_pfad, meldung=None, stopp=None):
     """Einen Ordner vom Rechner ins Pedal schreiben (rekursiv).
 
-    Schreibt Datei für Datei und meldet den Fortschritt. Vorher muß der
+    Schreibt Datei für Datei und meldet den Fortschritt. Vorher muss der
     Aufrufer sichern, was am Ziel schon liegt — diese Funktion überschreibt.
     """
     for eintrag in sorted(os.listdir(quell_ordner)):
@@ -12432,7 +12432,7 @@ def _datei_ersetzen(g, pfad, daten, stopp=None):
     """Eine laufende Programmdatei ersetzen, ohne sie zu überschreiben.
 
     Anlaß (18.11.2026): „Das Pedal meldet einen Fehler: Resource busy" — QNX
-    läßt eine Datei nicht überschreiben, solange sie läuft. Deshalb erst
+    lässt eine Datei nicht überschreiben, solange sie läuft. Deshalb erst
     daneben schreiben (…neu), dann umbenennen; klappt das nicht, wird die
     laufende Datei nach …alt weggeschoben und die neue an ihren Platz gelegt.
     """
@@ -13178,7 +13178,7 @@ def usb_fenster(haupfenster, oeffne_karte=None):
         g_modul = _greenglass()
     except Exception as e:
         messagebox.showerror(T("Pedal über USB"),
-                             T("Das USB-Modul fehlt: greenglass.py muß neben jamman.py liegen.")
+                             T("Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.")
                              + "\n" + str(e))
         return
     # Wenn beim Aufbau etwas schiefgeht, soll es zu sehen sein und nicht
@@ -13725,7 +13725,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
         basis = karte
         if not basis:
             messagebox.showinfo(T("Herausgeben"),
-                                T("Erst eine Karte öffnen — dann läßt sie sich "
+                                T("Erst eine Karte öffnen — dann lässt sie sich "
                                   "herausgeben."))
             return
         ziel_ordner = fdialog.askdirectory(parent=haupfenster,
@@ -13858,7 +13858,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
                 continue
             if einzigartig.get(name):
                 # Hier liegen Patches, die es sonst nirgends gibt — die
-                # Vorgabe läßt sie stehen (19.11.2026).
+                # Vorgabe lässt sie stehen (19.11.2026).
                 continue
             anzeige.selection_set(i)
         zaehlen()
@@ -13878,7 +13878,7 @@ def fenster_aufraeumen(ziel, haupfenster, sichern=None, karte=None):
         menge = sum(g for _, _, _, g in weg) / 1048576.0
         if any(name == "vor-ueberschreiben" for _, name, _, _ in weg) and not _frage_ja(f,
                 T("Sicherungen aufräumen"),
-                T("Darunter ist die Sicherung für Rückgängig. Danach läßt "
+                T("Darunter ist die Sicherung für Rückgängig. Danach lässt "
                   "sich der letzte Schreibvorgang nicht mehr zurücknehmen. "
                   "Trotzdem löschen?")):
             return
@@ -14685,7 +14685,7 @@ def _platz_pruefen(fenster, platz):
     if not treffer:
         treffer = _re.match(r"^(\d{1,3})$", platz)
     if not treffer or not (1 <= int(treffer.group(1)) <= 200):
-        _hinweis(fenster, T("Der Zielplatz muß wie Patch01 … Patch200 heißen, "
+        _hinweis(fenster, T("Der Zielplatz muss wie Patch01 … Patch200 heißen, "
                             "nicht „%s“.") % platz)
         return None
     nummer = int(treffer.group(1))
@@ -15523,7 +15523,7 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
             return
         speicher = T("internen Speicher") if wahl.get() == "intern" else T("der Karte")
         if not _frage_ja(f, T("Platz löschen"),
-                         T("%s wird aus %s gelöscht. Das läßt sich nicht "
+                         T("%s wird aus %s gelöscht. Das lässt sich nicht "
                            "rückgängig machen. Fortfahren?") % (platz, speicher)):
             return
         mitlaufen_stoppen()
@@ -15904,7 +15904,7 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
                         meldungen.put(("anleitung", ffmpeg_anleitung()))
                     else:
                         meldungen.put(("text", T("Umwandeln fehlgeschlagen — die "
-                                                 "Datei muß 44,1 kHz, 16 Bit, "
+                                                 "Datei muss 44,1 kHz, 16 Bit, "
                                                  "Stereo werden.")))
                     return
                 try:
@@ -16028,7 +16028,7 @@ def _usb_fenster_bauen(haupfenster, g_modul, oeffne_karte=None):
     KNOPF(reihe1, text=T("Schließen"), command=schliessen).pack(side="right")
 
     def geschuetzt(befehl):
-        """Einen Befehl so aufrufen, daß ein Fehler als Meldung erscheint.
+        """Einen Befehl so aufrufen, dass ein Fehler als Meldung erscheint.
 
         Am 16.11.2026 blieb „Audio in den Speicher schreiben“ wirkungslos:
         im Menübefehl fehlte ein Import, die Ausnahme landete nur im
@@ -16233,7 +16233,7 @@ def schrift_grundlage(fenster):
 
 def gui(karte):
     """Oberfläche. Der Ton läuft nebenher: kein Warten, Stopp jederzeit."""
-    # Drei Zeilen im Terminal, damit man sieht, daß es läuft und was es sieht
+    # Drei Zeilen im Terminal, damit man sieht, dass es läuft und was es sieht
     # (18.11.2026: beim Start aus dem Terminal blieb es sonst völlig still).
     print("  " + T("JamMan Card Tool") + " " + FASSUNG)
     try:
@@ -16284,14 +16284,14 @@ def gui(karte):
     global GUI_FENSTER
     # Farbsatz zuerst: die Widgets lesen die Farben beim Bauen.
     # Wurde dieses Fenster durch einen Neustart nach einer Aktualisierung gestartet?
-    # Dann eine Marke schreiben — so läßt sich ohne Raten prüfen, ob der Neustart ankam.
+    # Dann eine Marke schreiben — so lässt sich ohne Raten prüfen, ob der Neustart ankam.
     try:
         _ordner = os.path.dirname(os.path.abspath(sys.argv[0]))
         if os.path.exists(os.path.join(_ordner, "neustart-angefordert.txt")):
             with open(os.path.join(_ordner, "neustart-erreicht.txt"), "w",
                       encoding="utf-8") as _f:
                 _f.write("%s\n" % datetime.now().isoformat(timespec="seconds"))
-    except Exception:          # bewusst: die Marke ist Diagnose, kein Muß
+    except Exception:          # bewusst: die Marke ist Diagnose, kein Muss
         pass
 
     farbsatz_anfang()
@@ -16424,7 +16424,7 @@ def gui(karte):
             knopf.pack(side="right", padx=(0, 12),
                        before=knopf_selbsttest.leinwand)
             update_hinweis["knopf"] = knopf
-        except Exception:              # bewusst: der Hinweis ist Zusatz, kein Muß
+        except Exception:              # bewusst: der Hinweis ist Zusatz, kein Muss
             pass
         _status(T("Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.")
                 % tag)
@@ -16433,7 +16433,7 @@ def gui(karte):
         """Meldet eine neuere Fassung — und installiert sie, wenn gewünscht.
 
         „Automatisch" heißt: ohne Rückfrage holen und einsetzen, danach einmal
-        sagen, daß ein Neustart nötig ist. Abschaltbar über die Einstellung
+        sagen, dass ein Neustart nötig ist. Abschaltbar über die Einstellung
         update_auto = nein (Häkchen „Update beim Start").
         """
         try:
@@ -16732,7 +16732,7 @@ def gui(karte):
     tk.Label(fenster, textvariable=pfad_var, bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack()
 
-    # Bei einer geholten Kopie ausdrücklich sagen, daß Änderungen hier nur
+    # Bei einer geholten Kopie ausdrücklich sagen, dass Änderungen hier nur
     # den Rechner betreffen (17.11.2026).
     kopie_hinweis = tk.StringVar(value="")
     if ist_kopie(basis):
@@ -16852,7 +16852,7 @@ def gui(karte):
              fg=FARBE_LEISE, font=schrift(11)).pack(side="left")
     such_var = tk.StringVar(value="")
     # Weißes Feld mit Rahmen und größerer Schrift: auf Windows war das Feld
-    # (dunkel auf dunkel, ohne Rahmen) so flach, daß man nicht sah, ob etwas
+    # (dunkel auf dunkel, ohne Rahmen) so flach, dass man nicht sah, ob etwas
     # darin steht — getippt wurde, aber nichts erschien (18.11.2026).
     such_eingabe = FELD(such_zeile, textvariable=such_var, width=26,
                             relief="solid", borderwidth=1, font=schrift(11))
@@ -16877,7 +16877,7 @@ def gui(karte):
     sort_menue.pack(side="left")
 
     # Ein Knopf und die Eingabetaste als zweiter Weg: am 18.11.2026 wirkte die
-    # Suche auf Windows, als täte sie nichts — so läßt sich prüfen, ob es am
+    # Suche auf Windows, als täte sie nichts — so lässt sich prüfen, ob es am
     # Tippen (trace) oder am Filtern liegt.
     such_knopf = KNOPF(such_zeile, haupt=True, text=T("Suchen"),
                            command=lambda: zeilen_anwenden())
@@ -17026,7 +17026,7 @@ def gui(karte):
         """Sicherungsordner: gemerkt, sonst ~/JamMan-Sicherung (wird angelegt).
 
         Gefragt wird nur, wenn der gemerkte Ordner nicht mehr da ist und sich
-        auch der Standardordner nicht anlegen läßt (19.11.2026).
+        auch der Standardordner nicht anlegen lässt (19.11.2026).
         """
         ziel = einstellung_lesen("sicherung_pfad")
         if not ziel:
@@ -17118,7 +17118,7 @@ def gui(karte):
             if such_var.get().strip():
                 try:
                     status_var.set(T("Erst eine Karte oder eine geholte Kopie "
-                                     "öffnen — dann läßt sich suchen."))
+                                     "öffnen — dann lässt sich suchen."))
                 except Exception:
                     pass
             return
@@ -17465,7 +17465,7 @@ def gui(karte):
             vorher = zustand["nummern"][i[0]]
         zeilen = []
         zustand["nummern"] = []
-        # „Neu laden“ muß auch dann helfen, wenn der gemerkte Ordner
+        # „Neu laden“ muss auch dann helfen, wenn der gemerkte Ordner
         # verschwunden ist — etwa weil die Karte erst nach dem Start
         # eingesteckt wurde (16.11.2026: Knopf wirkte wirkungslos).
         if not zustand["basis"] or not os.path.isdir(zustand["basis"]):
@@ -19006,7 +19006,7 @@ def gui(karte):
 
     # Selbsttest nach einem Update (19.11.2026): einmal, im Hintergrund, mit
     # demselben Bericht wie der Knopf. Läuft als eigener Prozeß, weil der
-    # Selbsttest selbst Fenster baut und das im Hauptfaden laufen muß.
+    # Selbsttest selbst Fenster baut und das im Hauptfaden laufen muss.
     def _selbsttest_nach_update():
         import subprocess as _sp
         import sys as _sys
@@ -19650,7 +19650,7 @@ TEXTE["it"] = {
     '%s ist nicht belegt — nichts zu löschen.': '%s non è occupato — niente da eliminare.',
     '%s ist schon belegt. Der Patch wird vorher auf den Rechner gesichert und dann überschrieben. Fortsetzen?': '%s è già occupato. Il Patch viene prima salvato sul computer e poi sovrascritto. Continuare?',
     '%s kam unvollständig (%d von %d Bytes).': '%s è arrivato incompleto (%d di %d byte).',
-    '%s wird aus %s gelöscht. Das läßt sich nicht rückgängig machen. Fortfahren?': "%s viene eliminato da %s. L'operazione non può essere annullata. Continuare?",
+    '%s wird aus %s gelöscht. Das lässt sich nicht rückgängig machen. Fortfahren?': "%s viene eliminato da %s. L'operazione non può essere annullata. Continuare?",
     '%s wird durch die Sicherung ersetzt. Fortsetzen?': '%s viene sostituito dal backup. Continuare?',
     '%s%s%s als neue JamList eintragen? Die Bibliothek wird dabei verändert — vorher eine Kopie anlegen.': 'Aggiungere %s%s%s come nuova JamList? La libreria viene modificata — creare prima una copia.',
     '(Vorschlag)': '(Proposta)',
@@ -19749,9 +19749,9 @@ TEXTE["it"] = {
     'Browser ließ sich nicht öffnen.': 'Non è stato possibile aprire il browser.',
     'DATEIEN': 'FILE',
     'Darstellung': 'Aspetto',
-    'Darunter ist die Sicherung für Rückgängig. Danach läßt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': "Sotto c'è il backup per l'annullamento. Dopo, l'ultima scrittura non potrà più essere annullata. Eliminare comunque?",
+    'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': "Sotto c'è il backup per l'annullamento. Dopo, l'ultima scrittura non potrà più essere annullata. Eliminare comunque?",
     'Das Aktualisieren ist gescheitert: %s': "L'aggiornamento non è riuscito: %s",
-    'Das USB-Modul fehlt: greenglass.py muß neben jamman.py liegen.': 'Manca il modulo USB: greenglass.py deve trovarsi accanto a jamman.py.',
+    'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'Manca il modulo USB: greenglass.py deve trovarsi accanto a jamman.py.',
     'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'Lo strumento verifica se stesso: crea una scheda di prova, preme ogni pulsante ed esegue i comandi sui file.\n\nDurante la prova si aprono e chiudono brevemente delle finestre. Il pedale resta intatto, nulla viene modificato sulle tue schede.\n\nDurata: qualche secondo. Continuare?',
     'Das Werkzeug wurde unerwartet beendet.': 'Lo strumento è stato chiuso in modo imprevisto.',
     'Das ist kein Fehler des Werkzeugs - die Karte oder': 'Non è un errore dello strumento - la scheda o',
@@ -19776,7 +19776,7 @@ TEXTE["it"] = {
     'Der Name darf nicht leer sein.': 'Il nome non può essere vuoto.',
     'Der Vorgang reagiert nicht — Fenster schließen und neu öffnen.': "L'operazione non risponde — chiudere la finestra e riaprirla.",
     'Der Zielordner ist noch nicht angelegt.': 'La cartella di destinazione non è ancora stata creata.',
-    'Der Zielplatz muß wie Patch01 … Patch200 heißen, nicht „%s“.': 'Lo slot di destinazione deve chiamarsi come Patch01 … Patch200, non «%s».',
+    'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.': 'Lo slot di destinazione deve chiamarsi come Patch01 … Patch200, non «%s».',
     'Die Datei %s fehlt.': 'Manca il file %s.',
     'Die Datei gehört nicht zur Fassung %s.': 'Il file non appartiene alla versione %s.',
     'Die Datei ist %s lang — das Pedal nimmt höchstens 10 Minuten je Loop an. Bitte im Hauptfenster kürzen oder teilen.': 'Il file dura %s — il pedale accetta al massimo 10 minuti per loop. Accorciarlo o dividerlo nella finestra principale.',
@@ -19816,9 +19816,9 @@ TEXTE["it"] = {
     'Erst Sicherungen in der Liste markieren.': "Prima seleziona i backup nell'elenco.",
     'Erst ein Protokoll markieren.': 'Prima seleziona un protocollo.',
     'Erst eine Datei markieren.': 'Prima seleziona un file.',
-    'Erst eine Karte oder eine geholte Kopie öffnen — dann läßt sich suchen.': 'Prima apri una scheda o una copia scaricata — poi è possibile cercare.',
+    'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.': 'Prima apri una scheda o una copia scaricata — poi è possibile cercare.',
     'Erst eine Karte wählen.': 'Prima scegli una scheda.',
-    'Erst eine Karte öffnen — dann läßt sie sich herausgeben.': 'Prima apri una scheda — poi è possibile espellerla.',
+    'Erst eine Karte öffnen — dann lässt sie sich herausgeben.': 'Prima apri una scheda — poi è possibile espellerla.',
     'Erst einen Patch in der Liste wählen.': "Prima scegli un Patch nell'elenco.",
     'Erst einen Patch wählen.': 'Prima scegli un Patch.',
     'Erst „Neu laden“ drücken.': 'Prima premi «Ricarica».',
@@ -20263,7 +20263,7 @@ TEXTE["it"] = {
     'Trockenlauf — nichts umbenannt. Mit --schreiben ausführen.': 'Prova a vuoto — nulla rinominato. Esegui con --schreiben.',
     'Trockenlauf — nichts zurückgeholt. Mit --schreiben ausführen.': 'Prova a vuoto — nulla ripristinato. Esegui con --schreiben.',
     'Umbenennen': 'Rinomina',
-    'Umwandeln fehlgeschlagen — die Datei muß 44,1 kHz, 16 Bit, Stereo werden.': 'Conversione non riuscita — il file deve diventare 44,1 kHz, 16 bit, stereo.',
+    'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.': 'Conversione non riuscita — il file deve diventare 44,1 kHz, 16 bit, stereo.',
     'UndoRedo = Rückgängig/Wiederholen · Reverse = Rückwärts · Tempo = Tempo antippen': 'UndoRedo = Annulla/Ripeti · Reverse = Indietro · Tempo = batti il tempo',
     'Unerwarteter Fehler': 'Errore imprevisto',
     'Unerwarteter Fehler: %s': 'Errore imprevisto: %s',
@@ -20644,7 +20644,7 @@ TEXTE["pt"] = {
     '%s ist nicht belegt — nichts zu löschen.': '%s não está ocupado — nada a apagar.',
     '%s ist schon belegt. Der Patch wird vorher auf den Rechner gesichert und dann überschrieben. Fortsetzen?': '%s já está ocupado. O patch é salvo antes no computador e depois sobrescrito. Continuar?',
     '%s kam unvollständig (%d von %d Bytes).': '%s chegou incompleto (%d de %d bytes).',
-    '%s wird aus %s gelöscht. Das läßt sich nicht rückgängig machen. Fortfahren?': '%s será apagado de %s. Isso não pode ser desfeito. Continuar?',
+    '%s wird aus %s gelöscht. Das lässt sich nicht rückgängig machen. Fortfahren?': '%s será apagado de %s. Isso não pode ser desfeito. Continuar?',
     '%s wird durch die Sicherung ersetzt. Fortsetzen?': '%s será substituído pelo backup. Continuar?',
     '%s%s%s als neue JamList eintragen? Die Bibliothek wird dabei verändert — vorher eine Kopie anlegen.': '%s%s%s registrar como nova JamList? A biblioteca será alterada — faça uma cópia antes.',
     '(Vorschlag)': '(sugestão)',
@@ -20743,9 +20743,9 @@ TEXTE["pt"] = {
     'Browser ließ sich nicht öffnen.': 'Não foi possível abrir o navegador.',
     'DATEIEN': 'ARQUIVOS',
     'Darstellung': 'Exibição',
-    'Darunter ist die Sicherung für Rückgängig. Danach läßt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': 'Abaixo está o backup para desfazer. Depois disso, a última gravação não pode mais ser desfeita. Apagar mesmo assim?',
+    'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': 'Abaixo está o backup para desfazer. Depois disso, a última gravação não pode mais ser desfeita. Apagar mesmo assim?',
     'Das Aktualisieren ist gescheitert: %s': 'A atualização falhou: %s',
-    'Das USB-Modul fehlt: greenglass.py muß neben jamman.py liegen.': 'Falta o módulo USB: greenglass.py deve ficar ao lado de jamman.py.',
+    'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'Falta o módulo USB: greenglass.py deve ficar ao lado de jamman.py.',
     'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'A ferramenta se testa sozinha: cria um cartão de teste, pressiona cada botão e executa os comandos de arquivo.\n\nDurante isso, janelas abrem e fecham por um instante. O pedal não é tocado e nada nos seus cartões é alterado.\n\nLeva alguns segundos. Continuar?',
     'Das Werkzeug wurde unerwartet beendet.': 'A ferramenta foi encerrada inesperadamente.',
     'Das ist kein Fehler des Werkzeugs - die Karte oder': 'Isso não é um erro da ferramenta - o cartão ou',
@@ -20770,7 +20770,7 @@ TEXTE["pt"] = {
     'Der Name darf nicht leer sein.': 'O nome não pode ficar vazio.',
     'Der Vorgang reagiert nicht — Fenster schließen und neu öffnen.': 'O processo não responde — feche a janela e abra novamente.',
     'Der Zielordner ist noch nicht angelegt.': 'A pasta de destino ainda não foi criada.',
-    'Der Zielplatz muß wie Patch01 … Patch200 heißen, nicht „%s“.': 'O espaço de destino deve se chamar Patch01 … Patch200, não „%s“.',
+    'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.': 'O espaço de destino deve se chamar Patch01 … Patch200, não „%s“.',
     'Die Datei %s fehlt.': 'O arquivo %s está faltando.',
     'Die Datei gehört nicht zur Fassung %s.': 'O arquivo não pertence à versão %s.',
     'Die Datei ist %s lang — das Pedal nimmt höchstens 10 Minuten je Loop an. Bitte im Hauptfenster kürzen oder teilen.': 'O arquivo tem %s — o pedal aceita no máximo 10 minutos por loop. Encurte ou divida na janela principal.',
@@ -20810,9 +20810,9 @@ TEXTE["pt"] = {
     'Erst Sicherungen in der Liste markieren.': 'Primeiro marque backups na lista.',
     'Erst ein Protokoll markieren.': 'Primeiro marque um registro.',
     'Erst eine Datei markieren.': 'Primeiro marque um arquivo.',
-    'Erst eine Karte oder eine geholte Kopie öffnen — dann läßt sich suchen.': 'Primeiro abra um cartão ou uma cópia obtida — aí é possível buscar.',
+    'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.': 'Primeiro abra um cartão ou uma cópia obtida — aí é possível buscar.',
     'Erst eine Karte wählen.': 'Primeiro escolha um cartão.',
-    'Erst eine Karte öffnen — dann läßt sie sich herausgeben.': 'Primeiro abra um cartão — aí é possível exportá-lo.',
+    'Erst eine Karte öffnen — dann lässt sie sich herausgeben.': 'Primeiro abra um cartão — aí é possível exportá-lo.',
     'Erst einen Patch in der Liste wählen.': 'Primeiro escolha um patch na lista.',
     'Erst einen Patch wählen.': 'Primeiro escolha um patch.',
     'Erst „Neu laden“ drücken.': 'Primeiro pressione „Recarregar“.',
@@ -21257,7 +21257,7 @@ TEXTE["pt"] = {
     'Trockenlauf — nichts umbenannt. Mit --schreiben ausführen.': 'Simulação — nada foi renomeado. Execute com --schreiben.',
     'Trockenlauf — nichts zurückgeholt. Mit --schreiben ausführen.': 'Simulação — nada foi restaurado. Execute com --schreiben.',
     'Umbenennen': 'Renomear',
-    'Umwandeln fehlgeschlagen — die Datei muß 44,1 kHz, 16 Bit, Stereo werden.': 'Falha na conversão — o arquivo precisa ficar em 44,1 kHz, 16 bits, estéreo.',
+    'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.': 'Falha na conversão — o arquivo precisa ficar em 44,1 kHz, 16 bits, estéreo.',
     'UndoRedo = Rückgängig/Wiederholen · Reverse = Rückwärts · Tempo = Tempo antippen': 'UndoRedo = Desfazer/Refazer · Reverse = Reverso · Tempo = marcar o tempo',
     'Unerwarteter Fehler': 'Erro inesperado',
     'Unerwarteter Fehler: %s': 'Erro inesperado: %s',
@@ -21638,7 +21638,7 @@ TEXTE["ja"] = {
     '%s ist nicht belegt — nichts zu löschen.': '%s は空いています。削除するものはありません。',
     '%s ist schon belegt. Der Patch wird vorher auf den Rechner gesichert und dann überschrieben. Fortsetzen?': '%s は既に使用中です。Patchは事前にパソコンへバックアップしてから上書きします。続行しますか？',
     '%s kam unvollständig (%d von %d Bytes).': '%s は不完全でした（%d / %d バイト）。',
-    '%s wird aus %s gelöscht. Das läßt sich nicht rückgängig machen. Fortfahren?': '%s を %s から削除します。この操作は元に戻せません。続行しますか？',
+    '%s wird aus %s gelöscht. Das lässt sich nicht rückgängig machen. Fortfahren?': '%s を %s から削除します。この操作は元に戻せません。続行しますか？',
     '%s wird durch die Sicherung ersetzt. Fortsetzen?': '%s をバックアップで置き換えます。続行しますか？',
     '%s%s%s als neue JamList eintragen? Die Bibliothek wird dabei verändert — vorher eine Kopie anlegen.': '%s%s%s を新しいJamListとして登録しますか？ライブラリが変更されます。事前にコピーを作成してください。',
     '(Vorschlag)': '（提案）',
@@ -21737,9 +21737,9 @@ TEXTE["ja"] = {
     'Browser ließ sich nicht öffnen.': 'ブラウザーを開けませんでした。',
     'DATEIEN': 'ファイル',
     'Darstellung': '外観',
-    'Darunter ist die Sicherung für Rückgängig. Danach läßt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': 'この下にあるのは元に戻すためのバックアップです。削除すると、最後の書き込みを元に戻せなくなります。それでも削除しますか？',
+    'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?': 'この下にあるのは元に戻すためのバックアップです。削除すると、最後の書き込みを元に戻せなくなります。それでも削除しますか？',
     'Das Aktualisieren ist gescheitert: %s': '更新に失敗しました: %s',
-    'Das USB-Modul fehlt: greenglass.py muß neben jamman.py liegen.': 'USBモジュールがありません: greenglass.py は jamman.py と同じ場所に置く必要があります。',
+    'Das USB-Modul fehlt: greenglass.py muss neben jamman.py liegen.': 'USBモジュールがありません: greenglass.py は jamman.py と同じ場所に置く必要があります。',
     'Das Werkzeug prüft sich selbst: es legt eine Testkarte an, drückt jeden Knopf und spielt die Dateibefehle durch.\n\nDabei gehen kurz Fenster auf und zu. Das Pedal bleibt unberührt, es wird nichts an deinen Karten geändert.\n\nDauert ein paar Sekunden. Fortfahren?': 'このツールは自己点検を行います。テスト用のカードを作成し、すべてのボタンを押して、ファイル操作のコマンドを一通り実行します。\n\nその間、ウィンドウが短時間開いたり閉じたりします。ペダルには触れず、お使いのカードも変更されません。\n\n数秒かかります。続行しますか？',
     'Das Werkzeug wurde unerwartet beendet.': 'ツールが予期せず終了しました。',
     'Das ist kein Fehler des Werkzeugs - die Karte oder': 'これはツールの不具合ではありません。カード、または',
@@ -21764,7 +21764,7 @@ TEXTE["ja"] = {
     'Der Name darf nicht leer sein.': '名前を空にすることはできません。',
     'Der Vorgang reagiert nicht — Fenster schließen und neu öffnen.': '処理が応答しません。ウィンドウを閉じて、開き直してください。',
     'Der Zielordner ist noch nicht angelegt.': '保存先フォルダーがまだ作成されていません。',
-    'Der Zielplatz muß wie Patch01 … Patch200 heißen, nicht „%s“.': '移動先のスロット名は Patch01 … Patch200 の形式である必要があります（「%s」は不可）。',
+    'Der Zielplatz muss wie Patch01 … Patch200 heißen, nicht „%s“.': '移動先のスロット名は Patch01 … Patch200 の形式である必要があります（「%s」は不可）。',
     'Die Datei %s fehlt.': 'ファイル %s がありません。',
     'Die Datei gehört nicht zur Fassung %s.': 'このファイルはバージョン %s のものではありません。',
     'Die Datei ist %s lang — das Pedal nimmt höchstens 10 Minuten je Loop an. Bitte im Hauptfenster kürzen oder teilen.': 'ファイルの長さは %s です。ペダルはループあたり最大10分までしか受け付けません。メインウィンドウで短くするか、分割してください。',
@@ -21804,9 +21804,9 @@ TEXTE["ja"] = {
     'Erst Sicherungen in der Liste markieren.': '先にリスト内のバックアップを選択してください。',
     'Erst ein Protokoll markieren.': '先にログを選択してください。',
     'Erst eine Datei markieren.': '先にファイルを選択してください。',
-    'Erst eine Karte oder eine geholte Kopie öffnen — dann läßt sich suchen.': '先にカードか取得したコピーを開いてください — 開くと検索できます。',
+    'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.': '先にカードか取得したコピーを開いてください — 開くと検索できます。',
     'Erst eine Karte wählen.': '先にカードを選択してください。',
-    'Erst eine Karte öffnen — dann läßt sie sich herausgeben.': '先にカードを開いてください — 開くと書き出せます。',
+    'Erst eine Karte öffnen — dann lässt sie sich herausgeben.': '先にカードを開いてください — 開くと書き出せます。',
     'Erst einen Patch in der Liste wählen.': '先にリスト内のPatchを選択してください。',
     'Erst einen Patch wählen.': '先にPatchを選択してください。',
     'Erst „Neu laden“ drücken.': '先に「再読み込み」を押してください。',
@@ -22251,7 +22251,7 @@ TEXTE["ja"] = {
     'Trockenlauf — nichts umbenannt. Mit --schreiben ausführen.': '試運転 — 何も名前を変更していません。--schreiben を付けて実行してください。',
     'Trockenlauf — nichts zurückgeholt. Mit --schreiben ausführen.': '試運転 — 何も復元していません。--schreiben を付けて実行してください。',
     'Umbenennen': '名前変更',
-    'Umwandeln fehlgeschlagen — die Datei muß 44,1 kHz, 16 Bit, Stereo werden.': '変換に失敗しました — ファイルを 44,1 kHz、16 Bit、ステレオにする必要があります。',
+    'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.': '変換に失敗しました — ファイルを 44,1 kHz、16 Bit、ステレオにする必要があります。',
     'UndoRedo = Rückgängig/Wiederholen · Reverse = Rückwärts · Tempo = Tempo antippen': 'UndoRedo = 元に戻す/やり直し · Reverse = 逆再生 · Tempo = テンポをタップ',
     'Unerwarteter Fehler': '予期しないエラー',
     'Unerwarteter Fehler: %s': '予期しないエラー: %s',
