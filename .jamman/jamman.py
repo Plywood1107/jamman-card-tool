@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.54 (29.11.2026)"
+FASSUNG = "3.136.55 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2878,6 +2878,8 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Bitte die neueste Fassung einmal von Hand laden:': 'Please download the newest version once by hand:',
+        'Das Aktualisieren ist gescheitert: %s': 'The update failed: %s',
         'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'Version %s is available — one click in the top bar fetches it.',
         'Neu: %s': 'New: %s',
         'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': 'No means: the tool only tells you, and you decide with one click in the top bar.',
@@ -4399,6 +4401,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Bitte die neueste Fassung einmal von Hand laden:': 'Veuillez télécharger une fois la dernière version à la main :',
+        'Das Aktualisieren ist gescheitert: %s': 'La mise à jour a échoué : %s',
         'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'La version %s est disponible — un clic dans la barre la récupère.',
         'Neu: %s': 'Nouveau : %s',
         'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': "Non signifie : l'outil vous prévient seulement, et vous décidez d'un clic dans la barre.",
@@ -5828,6 +5832,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Bitte die neueste Fassung einmal von Hand laden:': 'Descargue una vez a mano la última versión:',
+        'Das Aktualisieren ist gescheitert: %s': 'La actualización ha fallado: %s',
         'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': 'La versión %s está disponible: un clic en la barra la descarga.',
         'Neu: %s': 'Nuevo: %s',
         'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': 'No significa: el programa solo avisa, y usted decide con un clic en la barra.',
@@ -7257,6 +7263,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Bitte die neueste Fassung einmal von Hand laden:': '请手动下载一次最新版本：',
+        'Das Aktualisieren ist gescheitert: %s': '更新失败：%s',
         'Neue Fassung %s ist verfügbar — ein Klick in der Kopfleiste holt sie.': '版本 %s 可用——点击顶部栏即可获取。',
         'Neu: %s': '新版本：%s',
         'Nein heißt: das Werkzeug meldet nur, und Sie entscheiden mit einem Klick in der Kopfleiste.': '否：程序只提示，您在顶部栏点击决定。',
@@ -11524,18 +11532,39 @@ def paket_programmpfad(archiv):
     Wird von `aktualisieren()` benutzt und von `werkzeuge/pruefe_aktualisierung.py` geprüft —
     damit die Selbstaktualisierung nach jeder Änderung am Paketaufbau nachweislich noch geht.
     """
-    namen = [n.replace("\\", "/") for n in archiv.namelist()]
+    namen = [n.replace("\\", "/") for n in archiv.namelist()
+             if not n.endswith("/") and not n.startswith("__MACOSX")]
     stamm = paket_wurzel(namen)
     if stamm:
         namen = [n[len(stamm) + 1:] if n.startswith(stamm + "/") else n for n in namen]
-    if ".jamman/jamman.py" in namen:
-        return stamm, ".jamman/jamman.py"
-    if "jamman.py" in namen:
-        return stamm, "jamman.py"
+    # Nicht auf einen festen Namen verlassen: ältere Pakete hatten die Programmdatei unter
+    # „programm/jamman.py", manche unter „jamman/jamman.py". Gesucht wird der Eintrag, der
+    # auf „jamman.py" endet — der kürzeste Pfad gewinnt (29.11.2026: Julius bekam beim
+    # Aktualisieren „There is no item named 'jamman/jamman.py' in the archive").
+    # Nur bekannte Ablagen: flach, .jamman/, programm/, jamman/. Ein beliebig tiefer Pfad
+    # würde beim Ersetzen Unterordner im Programmverzeichnis anlegen — deshalb nicht raten.
+    erlaubt = ("jamman.py", ".jamman/jamman.py", "programm/jamman.py", "jamman/jamman.py")
+    for name in erlaubt:
+        if name in namen:
+            return stamm, name
     return None, None
 
 
 def aktualisieren(melden=None):
+    """Holt die neueste Fassung und ersetzt die Programmdateien.
+
+    Fängt jeden Fehler und gibt ihn als Text zurück — ein „Unerwarteter Fehler" mit
+    englischem KeyError hilft niemandem (29.11.2026 gesehen).
+    """
+    try:
+        return _aktualisieren(melden)
+    except Exception as fehler:
+        return False, (T("Das Aktualisieren ist gescheitert: %s") % fehler
+                       + "\n\n" + T("Bitte die neueste Fassung einmal von Hand laden:") + "\n"
+                       + "https://github.com/Suilui1/jamman-card-tool/releases/latest")
+
+
+def _aktualisieren(melden=None):
     """Holt die neueste Fassung und ersetzt die Programmdateien.
 
     Gibt (erfolg, text) zurück. Die Einstellungen des Nutzers liegen in

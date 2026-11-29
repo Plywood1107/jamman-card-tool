@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.136.55 — 2026-11-29
+
+### Behoben
+
+- **Die Selbstaktualisierung suchte die Programmdatei unter einem festen Namen** und scheiterte
+  bei älteren Ablagen mit „There is no item named 'jamman/jamman.py' in the archive". Jetzt
+  werden alle bekannten Ablagen erkannt (flach, `.jamman/`, `programm/`, `jamman/`, Paket in
+  einem Ordner) — ein unbekannter, tiefer Pfad wird bewußt **nicht** geraten.
+- **Ein Fehler beim Aktualisieren erscheint nicht mehr als „Unerwarteter Fehler" mit
+  englischem Text**, sondern als verständlicher Satz mit dem Weg zur neuesten Fassung.
+
+### Geprüft
+
+- Prüfung mit sechs Paketformen; Gegenprobe: ohne Ordner-Erkennung fällt das Ordner-Paket durch.
+- 30 Prüfungen in einem Lauf, alle bestanden.
+
 ## 3.136.54 — 2026-11-29
 
 ### Behoben
