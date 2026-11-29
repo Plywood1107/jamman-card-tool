@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.51 (29.11.2026)"
+FASSUNG = "3.136.52 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11471,6 +11471,41 @@ def _alte_aufteilung_wegraeumen(wurzel):
             pass
 
 
+def paket_wurzel(namen):
+    """Gemeinsamer oberer Ordner eines ZIP — oder "" wenn die Dateien flach liegen.
+
+    Anlaß 29.11.2026: Seit 3.136.50 liegen alle Einträge in einem Ordner
+    („jamman-card-tool-<Fassung>/"), damit der Windows-Explorer beim Entpacken einen Ordner
+    anlegt. Die Selbstaktualisierung suchte aber weiter `.jamman/jamman.py` gaaanz oben und
+    hätte jede neue Fassung abgelehnt („andere Ordneraufteilung"). Deshalb wird der obere
+    Ordner jetzt erkannt und abgeschnitten — beide Formen funktionieren.
+    """
+    sauber = [n.replace("\\", "/") for n in namen if not n.startswith("__MACOSX")]
+    erste = {n.split("/")[0] for n in sauber if "/" in n}
+    flach = [n for n in sauber if "/" not in n and not n.endswith("/")]
+    if len(erste) == 1 and not flach:
+        return erste.pop()
+    return ""
+
+
+def paket_programmpfad(archiv):
+    """Findet das Programm im ZIP — flach oder in einem oberen Ordner.
+
+    Rückgabe: (stamm, pfad). Ist nichts gefunden, (None, None).
+    Wird von `aktualisieren()` benutzt und von `werkzeuge/pruefe_aktualisierung.py` geprüft —
+    damit die Selbstaktualisierung nach jeder Änderung am Paketaufbau nachweislich noch geht.
+    """
+    namen = [n.replace("\\", "/") for n in archiv.namelist()]
+    stamm = paket_wurzel(namen)
+    if stamm:
+        namen = [n[len(stamm) + 1:] if n.startswith(stamm + "/") else n for n in namen]
+    if ".jamman/jamman.py" in namen:
+        return stamm, ".jamman/jamman.py"
+    if "jamman.py" in namen:
+        return stamm, "jamman.py"
+    return None, None
+
+
 def aktualisieren(melden=None):
     """Holt die neueste Fassung und ersetzt die Programmdateien.
 
@@ -11576,12 +11611,12 @@ def aktualisieren(melden=None):
             kaputt = archiv.testzip()
             if kaputt:
                 return False, T("Die Datei ist beschädigt (%s).") % kaputt
+            stamm, programm_pfad = paket_programmpfad(archiv)
             namen = [n.replace("\\", "/") for n in archiv.namelist()]
-            if ".jamman/jamman.py" in namen:
-                programm_pfad = ".jamman/jamman.py"
-            elif "jamman.py" in namen:
-                programm_pfad = "jamman.py"
-            else:
+            if stamm:
+                namen = [n[len(stamm) + 1:] if n.startswith(stamm + "/") else n
+                         for n in namen]
+            if not programm_pfad:
                 # Anlaß (19.11.2026): Wer 3.117 oder älter hat, bekam beim
                 # Aktualisieren nur „In der Datei fehlt jamman.py." — ohne
                 # Hinweis, was zu tun ist.
@@ -11590,7 +11625,9 @@ def aktualisieren(melden=None):
                     "Bitte einmal von Hand herunterladen:\n%s") % stand["url"]
 
             # Gehört das Paket wirklich zur angekündigten Fassung?
-            quelle = archiv.read(programm_pfad).decode("utf-8", "replace")
+            quelle = archiv.read(
+                (stamm + "/" + programm_pfad) if stamm else programm_pfad
+            ).decode("utf-8", "replace")
             treffer = re.search(r'FASSUNG\s*=\s*"([^"]+)"', quelle)
             # Nur die ersten beiden Zahlen vergleichen: in FASSUNG steht
             # „3.109 (17.11.2026)", im Tag nur „3.109".

@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.136.52 — 2026-11-29
+
+### Behoben
+
+- **Die Selbstaktualisierung hätte seit 3.136.50 keine neue Fassung mehr angenommen.** Sie
+  suchte die Programmdatei ganz oben im Paket; seit die Dateien in einem Ordner liegen
+  (damit Windows einen Ordner anlegt), hätte sie mit „andere Ordneraufteilung" abgebrochen.
+  Jetzt versteht sie **beide** Formen — flach und im Ordner.
+
+### Geprüft
+
+- Eigene Prüfung mit künstlichen Paketen: flach, im Ordner, leer, gemischt — alle vier
+  richtig bewertet; dazu eine Gegenprobe, die den Ordnername-Fall absichtlich verfehlt.
+- 30 Prüfungen in einem Lauf, alle bestanden.
+
 ## 3.136.51 — 2026-11-29
 
 ### Behoben
