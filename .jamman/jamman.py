@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.53 (29.11.2026)"
+FASSUNG = "3.136.54 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -9514,16 +9514,25 @@ class RunderKnopf:
         # Breite: viele Aufrufe geben Zeichen an (wie tk.Button) — grob in Pixel umrechnen.
         # Ohne Angabe wird sie aus dem Text gemessen; sonst wäre der Knopf 1 Pixel breit
         # und die Ecken unsichtbar (28.11.2026 genau so gemessen: „1x28").
+        # Mehrzeilige Beschriftungen (knopf_text bricht lange Texte um): Höhe aus der
+        # Zeilenzahl, Breite aus der LÄNGSTEN Zeile. Vorher wurde die ganze Zeichenkette
+        # gemessen und die Höhe blieb bei einer Zeile — dadurch stand
+        # „Zurücknehmen (letzter Schritt)" über den Rand (Julius, 29.11.2026: „die Klammern
+        # sind zu eng").
+        zeilen = (self._text or "").split("\n")
         try:
             import tkinter.font as tkfont
-            masse = tkfont.nametofont("TkDefaultFont").measure(self._text or " ")
+            _schrift = tkfont.nametofont("TkDefaultFont")
+            masse = max(_schrift.measure(z) for z in zeilen)
+            zeilen_hoehe = _schrift.metrics("linespace") * len(zeilen) + 12
         except Exception:
-            masse = len(self._text or " ") * 8
+            masse = max(len(z) for z in zeilen) * 8
+            zeilen_hoehe = 15 * len(zeilen) + 12
         # Luft je Seite: 15 px. Bei angegebener Breite gilt der größere Wert — sonst wird
         # die Beschriftung abgeschnitten („Suchen" stand am Rand, 29.11.2026).
         noetig = masse + 30
         self._breite = max(60, breite * 8, noetig) if breite else max(80, noetig)
-        self._hoehe = hoehe or HOEHE_MINDEST
+        self._hoehe = hoehe or max(HOEHE_MINDEST, zeilen_hoehe)
         self.flaeche = FARBE_KNOPF
         self.rand = FARBE_RAHMEN
         self.schrift = FARBE_SCHRIFT
@@ -16604,7 +16613,22 @@ def gui(karte):
     # Mit der Zeichenfläche kam das Mausrad auf diesem Rechner nicht mehr
     # durch (am 10.11.2026 mehrfach bestätigt). Der Einfügestrich wird
     # stattdessen als markierte Zeile "hier ablegen" eingeblendet.
-    ZEILE_H = 24
+    # Bei knappem Bildschirm enger bauen. Anlaß 29.11.2026: unter Windows (125 % Skalierung)
+    # war die unterste Knopfreihe hinter der Taskleiste abgeschnitten — die festen Teile
+    # (Liste, Wellenform, vier Knopfreihen, Fußzeile) brauchten mehr Höhe, als übrig war.
+    # Entscheidend ist nicht die Pixelzahl, sondern wieviel Platz in Tk-Einheiten bleibt:
+    # bei 125 % Skalierung (dpi 120) sind 1080 Pixel nur 864 Punkte, und die Schriften sind
+    # größer. Deshalb wird durch die Skalierung geteilt.
+    try:
+        _bildschirm = fenster.winfo_screenheight()
+    except Exception:
+        _bildschirm = 1000
+    _skalierung = (dpi / 96.0) if dpi else 1.0
+    try:
+        KNAPP = (_bildschirm / _skalierung) < 900
+    except Exception:
+        KNAPP = _bildschirm < 900
+    ZEILE_H = 20 if KNAPP else 24
     such_var.trace_add("write", lambda *a: zeilen_anwenden())
     def sortierung_wechseln(*_):
         zeilen_anwenden()
@@ -16633,7 +16657,7 @@ def gui(karte):
     # Wellenform zum Scrubben, unter der Liste
     spuren = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
     spuren.pack(fill="x", padx=14, pady=(6, 0))
-    leinwand = tk.Canvas(spuren, height=84, bg=FARBE_LISTE,
+    leinwand = tk.Canvas(spuren, height=48 if KNAPP else 84, bg=FARBE_LISTE,
                          highlightthickness=0, borderwidth=0)
     leinwand.pack(fill="x")
     zeit_var = tk.StringVar(value=T("kein Patch gewählt"))
@@ -18245,7 +18269,7 @@ def gui(karte):
     # --- Knöpfe: zwei Reihen, damit nichts abgeschnitten wird ---------------
     def knopfreihe(zeile):
         rahmen2 = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
-        rahmen2.pack(fill="x", padx=14, pady=2)
+        rahmen2.pack(fill="x", padx=14, pady=0 if KNAPP else 2)
         return rahmen2
 
     knopf_stopp = None

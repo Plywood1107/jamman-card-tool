@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.136.54 — 2026-11-29
+
+### Behoben
+
+- **Zweizeilige Knopfbeschriftungen standen über den Rand.** „Zurücknehmen (letzter Schritt)",
+  „Sicherungen verwalten …" und „Pegeländerung zurücknehmen …" werden umgebrochen, bekamen
+  aber nur die Höhe **einer** Zeile. Jetzt richtet sich die Höhe nach der Zeilenzahl und die
+  Breite nach der längsten Zeile.
+- **Unter Windows war die unterste Knopfreihe hinter der Taskleiste abgeschnitten.** Das
+  Werkzeug baut bei knappem Platz jetzt enger (kleinere Listenzeilen und Wellenform, engere
+  Knopfreihen) — „knapp" heißt: der Platz in Bildschirm-Einheiten geteilt durch die
+  Skalierung ist unter 900. Bei 125 % Skalierung greift das sofort.
+
+### Geprüft
+
+- Neue Prüfungen: jede Beschriftung muß in ihren Knopf passen (auch mehrzeilig), und das
+  Fenster muß auf den Bildschirm passen. Gegenprobe mit fester Höhe 28: die Prüfung meldet
+  genau die drei Knöpfe.
+- 30 Prüfungen in einem Lauf, alle bestanden.
+
 ## 3.136.53 — 2026-11-29
 
 ### Neu
