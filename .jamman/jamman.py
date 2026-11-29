@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.4 (29.11.2026)"
+FASSUNG = "3.145.5 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11046,86 +11046,85 @@ def funktionstest(sprachen=None, still=False):
                 # deutsch und französisch abgeschnitten; gefunden hat es der
                 # Nutzer mit dem Auge, nicht der Test. Jetzt mißt er mit.
                 try:
-                    if True:   # bewußter Block; die Bedingung hält die Einrückung flach
-                        # Kurz warten, damit das Fenster seine Nachmessung
-                        # (nach 200 ms) noch machen kann, bevor gemessen wird.
-                        # Zwei Messungen mit Abstand: Ein einzelner Blick
-                        # traf das Fenster mitten im Nachmessen und meldete
-                        # eine Abschneidung, die eine Zehntelsekunde später weg
-                        # war (20.11.2026 hat das eine Veröffentlichung
-                        # angehalten).
-                        for _ in range(4):
+                    # Kurz warten, damit das Fenster seine Nachmessung
+                    # (nach 200 ms) noch machen kann, bevor gemessen wird.
+                    # Zwei Messungen mit Abstand: Ein einzelner Blick
+                    # traf das Fenster mitten im Nachmessen und meldete
+                    # eine Abschneidung, die eine Zehntelsekunde später weg
+                    # war (20.11.2026 hat das eine Veröffentlichung
+                    # angehalten).
+                    for _ in range(4):
+                        self.update()
+                        time.sleep(0.05)
+                    enge = []
+                    def breiten_sammeln(w):
+                        art = w.winfo_class()
+                        if art in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton", "Radiobutton",
+                                   "Label", "Menubutton"):
+                            try:
+                                if not w.winfo_ismapped():
+                                    return
+                                text = str(w.cget("text")).strip()
+                                if not text:
+                                    return
+                                if w.winfo_width() < w.winfo_reqwidth() - 1:
+                                    enge.append(text.splitlines()[0][:28])
+                            except Exception:
+                                pass
+                        for kind in w.winfo_children():
+                            breiten_sammeln(kind)
+                    breiten_sammeln(self)
+                    # Unsichtbare Bedienelemente: Wer in einer Zeile zu
+                    # weit rechts liegt, wird vom Fenster abgeschnitten und
+                    # ist dann gar nicht gezeichnet (19.11.2026: das neue
+                    # Häkchen „Selbsttest nach Update" war unsichtbar).
+                    unsichtbar = []
+
+                    def sichtbarkeit(w, im_dialog=False):
+                        art = w.winfo_class()
+                        if art in ("Toplevel", "Tk"):
+                            im_dialog = True
+                        if art in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton", "Radiobutton",
+                                   "Menubutton"):
+                            try:
+                                text = str(w.cget("text")).strip()
+                                if (text and not im_dialog
+                                        and not w.winfo_ismapped()):
+                                    unsichtbar.append(text.splitlines()[0][:28])
+                            except Exception:
+                                pass
+                        for kind in w.winfo_children():
+                            sichtbarkeit(kind, im_dialog)
+
+                    sichtbarkeit(self)
+                    if unsichtbar:
+                        enge.extend(unsichtbar)
+                    if enge:
+                        # Gegenprobe: bleibt es nach kurzer Zeit bestehen?
+                        for _ in range(6):
                             self.update()
                             time.sleep(0.05)
-                        enge = []
-                        def breiten_sammeln(w):
-                            art = w.winfo_class()
-                            if art in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton", "Radiobutton",
-                                       "Label", "Menubutton"):
+                        zweiter = []
+                        def nochmal(w):
+                            if w.winfo_class() in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton",
+                                                   "Radiobutton", "Label",
+                                                   "Menubutton"):
                                 try:
-                                    if not w.winfo_ismapped():
-                                        return
                                     text = str(w.cget("text")).strip()
-                                    if not text:
-                                        return
-                                    if w.winfo_width() < w.winfo_reqwidth() - 1:
-                                        enge.append(text.splitlines()[0][:28])
+                                    if (w.winfo_ismapped() and text
+                                            and w.winfo_width() < w.winfo_reqwidth() - 1):
+                                        zweiter.append(text.splitlines()[0][:28])
                                 except Exception:
                                     pass
                             for kind in w.winfo_children():
-                                breiten_sammeln(kind)
-                        breiten_sammeln(self)
-                        # Unsichtbare Bedienelemente: Wer in einer Zeile zu
-                        # weit rechts liegt, wird vom Fenster abgeschnitten und
-                        # ist dann gar nicht gezeichnet (19.11.2026: das neue
-                        # Häkchen „Selbsttest nach Update" war unsichtbar).
-                        unsichtbar = []
-
-                        def sichtbarkeit(w, im_dialog=False):
-                            art = w.winfo_class()
-                            if art in ("Toplevel", "Tk"):
-                                im_dialog = True
-                            if art in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton", "Radiobutton",
-                                       "Menubutton"):
-                                try:
-                                    text = str(w.cget("text")).strip()
-                                    if (text and not im_dialog
-                                            and not w.winfo_ismapped()):
-                                        unsichtbar.append(text.splitlines()[0][:28])
-                                except Exception:
-                                    pass
-                            for kind in w.winfo_children():
-                                sichtbarkeit(kind, im_dialog)
-
-                        sichtbarkeit(self)
-                        if unsichtbar:
-                            enge.extend(unsichtbar)
-                        if enge:
-                            # Gegenprobe: bleibt es nach kurzer Zeit bestehen?
-                            for _ in range(6):
-                                self.update()
-                                time.sleep(0.05)
-                            zweiter = []
-                            def nochmal(w):
-                                if w.winfo_class() in ("Button", "TButton", "RunderKnopf", "TCheckbutton", "Checkbutton",
-                                                       "Radiobutton", "Label",
-                                                       "Menubutton"):
-                                    try:
-                                        text = str(w.cget("text")).strip()
-                                        if (w.winfo_ismapped() and text
-                                                and w.winfo_width() < w.winfo_reqwidth() - 1):
-                                            zweiter.append(text.splitlines()[0][:28])
-                                    except Exception:
-                                        pass
-                                for kind in w.winfo_children():
-                                    nochmal(kind)
-                            nochmal(self)
-                            if not zweiter:
-                                enge = []
-                        if enge:
-                            fehler_liste.append(
-                                T("abgeschnittene Beschriftung: %s")
-                                % ", ".join(sorted(set(enge))[:5]))
+                                nochmal(kind)
+                        nochmal(self)
+                        if not zweiter:
+                            enge = []
+                    if enge:
+                        fehler_liste.append(
+                            T("abgeschnittene Beschriftung: %s")
+                            % ", ".join(sorted(set(enge))[:5]))
                 except Exception:
                     pass
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.145.5 — 2026-11-29
+
+### Geändert
+
+- **Konstante Bedingung im Selbsttest aufgelöst** (`if True:` mit 79 Zeilen Block) — der Block ist
+  jetzt gerade eingerückt, ohne Scheinbedingung.
+- **Unbenutzte Zuweisung** in `greenglass.py` entfernt.
+
 ## 3.145.4 — 2026-11-29
 
 ### Geändert (CodeQL-Qualitätsbefunde)

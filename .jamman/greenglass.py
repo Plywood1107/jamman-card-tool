@@ -331,7 +331,6 @@ class JamManUSB:
                     self.port.schliessen()
                 except Exception:
                     pass
-                geraet = None      # z. B. Errno 6 nach dem Aus- und Einschalten
         self.geraet = self._erstes_pedal()
         self.port = _Port(self.geraet)
         self.kopf = self.who_am_i()
