@@ -86,7 +86,7 @@ JamMan-Windows.bat funktionstest           # Windows
 ./JamMan-Linux.sh funktionstest            # Linux
 ```
 
-`--alle-sprachen` runs it in all five languages. The result is "keine
+`--alle-sprachen` runs it in all seven languages. The result is "keine
 Befunde" (nothing found) or a list; the findings also go to
 `jamman-fehler.log` so they can be sent in.
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.137.0 — 2026-11-29
+
+### Neu
+
+- **Zwei weitere Sprachen: Italienisch und Portugiesisch (Brasilien).** Damit startet das
+  Werkzeug in sieben Sprachen — erkannt aus der Systemsprache, ohne Einstellung. Beide sind als
+  vorläufig gekennzeichnet (`Traduzione provvisoria`, `Tradução provisória`); Korrekturen von
+  Muttersprachlern sind willkommen.
+- **Prüfblatt für Übersetzer.** `werkzeuge/uebersetzungsblatt.py` schreibt alle 987 Texte als
+  Tabelle (deutsch · acht Sprachen · Spalte für Korrekturen) nach `notizen/` — als Tabelle und
+  als lesbare HTML-Seite. Damit läßt sich eine Übersetzung wirklich abnehmen.
+
+### Geprüft
+
+- Neue Prüfungen: `pruefe_uebersetzung.py` (Lücken, Platzhalter, Zahlen, Längen),
+  `pruefe_laengen.py` (passen alle Knöpfe in jeder Sprache?), `pruefe_sprache_start.py`
+  (startet das Fenster in der Systemsprache? auch bei unbekannter Sprache englisch).
+- Alle 30 Prüfungen bestanden; in allen sieben Sprachen passen alle 30 Knöpfe.
+
 ## 3.136.63 — 2026-11-29
 
 ### Geändert
