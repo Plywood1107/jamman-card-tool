@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.141.1 — 2026-11-29
+
+### Behoben
+
+- **In einer chinesischen Meldung stand `\n` als Text** statt als Zeilenumbruch — der Nutzer
+  hätte „…备份。\n  淡出…" gelesen. Gefunden von **Weblate**, nicht von meinen Prüfungen:
+  dessen Prüfung „newline-count"/„escaped_newline" schlägt genau darauf an.
+
+### Neu
+
+- **Weblate läuft lokal** (`werkzeuge/weblate/`, Anleitung im README). Projekt `jamman-text`
+  mit den Komponenten `jamman` (987 Texte) und `textwerkzeug` (56 Texte), acht Sprachen.
+  Nach dem Einlesen: 1054 Prüfbefunde; nach Abschalten der reinen Ausrichtungsprüfungen
+  (Einrückung, doppelte Leerzeichen) bleiben 115 — davon 71 unverändert (Fachbegriffe wie
+  „fade", „loop", „Tempo"), 40 Wiederverwendungen, 28 Widersprüche zwischen den beiden
+  Werkzeugen, 5 Zeilenumbruch-Abweichungen.
+
 ## 3.141.0 — 2026-11-29
 
 ### Geändert
