@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.139.0 — 2026-11-29
+
+### Geändert
+
+- **Lesbarkeit auf AAA (WCAG 2.2) gehoben — Text erreicht jetzt 7,0 : 1 in allen fünf
+  Farbsätzen.** Vorher lagen neun Textpaare bei 4,7 bis 6,9 : 1 (AA). Nachgezogen: der leise
+  Text (auf Fläche, Liste und Knopf), der Hinweis (auf Fläche und Hinweisfläche), der Ton und
+  die Auswahlschrift; die Auswahlfarbe wurde so gewählt, daß die Schrift darauf 7 : 1 erreicht.
+  **Der Preis, offen gesagt:** „leiser" Text ist jetzt weniger leise — bei AAA muß auch
+  Nebentext 7 : 1 haben, die Farbabstufung wird dadurch flacher.
+
+### Geprüft
+
+- Neue Prüfung `pruefe_aaa.py`: 135 Kontrastpaare beider Werkzeuge gegen ihre Grenze
+  (Text 7,0 · große Schrift 4,5 · Flächen 3,0) — alle erfüllt.
+- `farben_pruefen.py` prüft jetzt gegen 7,0 : 1 statt 4,5 : 1 (46 Prüfungen, alle bestanden).
+
 ## 3.138.0 — 2026-11-29
 
 ### Neu

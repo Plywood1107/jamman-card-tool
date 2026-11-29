@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.138.0 (29.11.2026)"
+FASSUNG = "3.139.0 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10203,39 +10203,39 @@ def stil_setzen(fenster):
 # nachts mit ABSICHTlich niedrigerem Kontrast (10,5:1), damit nichts blendet.
 FARBSAETZE = {
     "tag": {
-        "hinweis": "#7a5410", "hinweis_flaeche": "#f0e6cd",
+        "hinweis": "#64440d", "hinweis_flaeche": "#f0e6cd",
         "name": "Tag",
         "hintergrund": "#f6f3ec", "karte": "#ffffff", "knopf": "#e8e3d8",
         "liste": "#fffdf8", "rahmen": "#8f8677", "schrift": "#1b1916",
-        "leise": "#554e44", "auswahl": "#1f5fa8", "ton": "#1f7a44",
+        "leise": "#4e473e", "auswahl": "#1d589c", "ton": "#185d34",
     },
     "abend": {
-        "hinweis": "#e0b060", "hinweis_flaeche": "#3a3320",
+        "hinweis": "#eebb66", "hinweis_flaeche": "#3a3320",
         "name": "Abend",
         "hintergrund": "#1c1b19", "karte": "#252320", "knopf": "#3a3733",
         "liste": "#151412", "rahmen": "#7a7268", "schrift": "#e9e2d6",
-        "leise": "#b0a79c", "auswahl": "#c8873a", "ton": "#8fc98a",
+        "leise": "#d3c8bb", "auswahl": "#d28f40", "ton": "#8fc98a",
     },
     "nacht": {
-        "hinweis": "#dfae5d", "hinweis_flaeche": "#33301f",
+        "hinweis": "#e7b560", "hinweis_flaeche": "#33301f",
         "name": "Nacht",
         "hintergrund": "#121110", "karte": "#1a1816", "knopf": "#2b2825",
         "liste": "#0c0b0a", "rahmen": "#6b635a", "schrift": "#c9c0b4",
-        "leise": "#a89f94", "auswahl": "#a8783c", "ton": "#7fbf85",
+        "leise": "#bdb3a6", "auswahl": "#c89352", "ton": "#7fbf85",
     },
     "kunstlicht-neutral": {
-        "hinweis": "#ddb066", "hinweis_flaeche": "#2a2f36",
+        "hinweis": "#e3b469", "hinweis_flaeche": "#2a2f36",
         "name": "Kunstlicht neutral",
         "hintergrund": "#20242a", "karte": "#282d34", "knopf": "#39404a",
         "liste": "#171a1f", "rahmen": "#727a86", "schrift": "#e8ebef",
-        "leise": "#a6afba", "auswahl": "#4a86c8", "ton": "#6fc79a",
+        "leise": "#cbd6e4", "auswahl": "#60a1e8", "ton": "#6fc79a",
     },
     "kunstlicht-warm": {
         "hinweis": "#e2b574", "hinweis_flaeche": "#342f26",
         "name": "Kunstlicht warm",
         "hintergrund": "#262320", "karte": "#2e2a26", "knopf": "#413a32",
         "liste": "#1b1916", "rahmen": "#7d7264", "schrift": "#efe8dc",
-        "leise": "#b8ac9c", "auswahl": "#c8873a", "ton": "#8fc98a",
+        "leise": "#daccb9", "auswahl": "#d28f40", "ton": "#8fc98a",
     },
 }
 
