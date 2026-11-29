@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.142.1 (29.11.2026)"
+FASSUNG = "3.142.2 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -3347,7 +3347,7 @@ TEXTE = {
         'kein Pedal':
          'no pedal',
         'Beschreibung …':
-         'Description …',
+         'Description …',
         'Rückwärts: ohne ffmpeg keine Hörprobe — das Pedal spielt es trotzdem rückwärts.':
          'Reverse: without ffmpeg there is no preview — the pedal still plays it backwards.',
         'Tempo':
@@ -4533,7 +4533,7 @@ TEXTE = {
         'Herausgeben':
          'Exporter',
         'Alles herausgeben …':
-         'Tout exporter …',
+         'Tout exporter …',
         'Wohin herausgeben?':
          'Exporter vers où ?',
         'Erst eine Karte öffnen — dann lässt sie sich herausgeben.':
@@ -4573,17 +4573,17 @@ TEXTE = {
         'Speicherkarte des %s':
          'Carte mémoire du %s',
         'Bericht erstellen …':
-         'Créer un rapport …',
+         'Créer un rapport …',
         'Strukturbericht':
          'Rapport de structure',
         'Der Bericht ließ sich nicht schreiben: %s':
          "Le rapport n'a pas pu être écrit : %s",
         'Nur-Lesen-Modus: unbekanntes Gerät „%s“. Die Karte wird gelesen; geschrieben wird nichts, weil der Aufbau nicht belegt ist. Mit „Bericht erstellen …“ können Sie ihn belegen.':
-         "Mode lecture seule : appareil inconnu « %s ». La carte est lue ; rien n'est écrit car la structure n'est pas vérifiée. « Signaler la structure … » fournit cette preuve.",
+         "Mode lecture seule : appareil inconnu « %s ». La carte est lue ; rien n'est écrit car la structure n'est pas vérifiée. « Signaler la structure … » fournit cette preuve.",
         'Bericht geschrieben: %s':
          'Rapport écrit : %s',
         'Enthalten: Ordnernamen und die XML-Dateien, ohne Musik und ohne Ihre Texte (Patch-Namen sind durch … ersetzt). %d XML-Dateien.':
-         'Contient : les noms de dossiers et les fichiers XML, sans audio et sans vos textes (noms de patches remplacés par …). %d fichiers XML.',
+         'Contient : les noms de dossiers et les fichiers XML, sans audio et sans vos textes (noms de patches remplacés par …). %d fichiers XML.',
         'Bitte schicken Sie diese Datei an mich oder hängen Sie sie an ein GitHub-Issue — dann kann ich den Aufbau prüfen und das Gerät freigeben.':
          "Envoyez-moi ce fichier ou joignez-le à un ticket GitHub — je pourrai alors vérifier la structure et valider l'appareil.",
         'Spalten (%s): %s':
@@ -4629,7 +4629,7 @@ TEXTE = {
         'Hier liegen einmal die Zusatzstarter und die Textdateien.\nDer Selbsttest im Werkzeug schreibt seinen Bericht dorthin, wo das Programm liegt: .jamman/.\n':
          'Ce dossier contient les lanceurs supplémentaires et les fichiers texte.\nLe test de fonctionnement écrit son rapport là où se trouve le programme : .jamman/.\n',
         '  Ordner aufgeräumt — das Werkzeug startet neu …':
-         "  Dossiers rangés — l'outil redémarre …",
+         "  Dossiers rangés — l'outil redémarre …",
         'Diese Fassung liegt in einer anderen Ordneraufteilung. Bitte einmal von Hand herunterladen:\n%s':
          'Cette version utilise une autre arborescence. Merci de la télécharger une fois à la main :\n%s',
         'Diese Fassung des Werkzeugs kann sich nicht selbst aktualisieren (neue Ordneraufteilung). Bitte einmal von Hand herunterladen:\n%s':
@@ -4645,7 +4645,7 @@ TEXTE = {
         'Selbsttest':
          'Test de fonctionnement',
         'Selbsttest …':
-         'Test de fonctionnement …',
+         'Test de fonctionnement …',
         'Bericht des Selbsttests':
          'Rapport du test',
         'Kopieren':
@@ -4701,17 +4701,17 @@ TEXTE = {
         'Patch%d aus dieser Sicherung wiederherstellen?\n\n  %s\n\nDamit lässt sich zum Beispiel ein Fade zurücknehmen. Der jetzige Stand wird vorher gesichert.':
          "Restaurer le patch %d depuis cette sauvegarde ?\n\n  %s\n\nCela permet par exemple d'annuler un fondu. L'état actuel est sauvegardé avant.",
         'Einstellungen schreiben …':
-         'écrire les réglages …',
+         'écrire les réglages …',
         'Aufnahme bearbeiten …':
-         "traiter l'enregistrement …",
+         "traiter l'enregistrement …",
         'fertig':
          'terminé',
         'einen Moment …':
-         'un instant …',
+         'un instant …',
         'Sicherung anlegen …':
-         'créer une sauvegarde …',
+         'créer une sauvegarde …',
         'Liste neu lesen …':
-         'relire la liste …',
+         'relire la liste …',
         '  Keine Eingabe möglich — Ende.':
          '  Aucune entrée possible — fin.',
         'Sicherungen löschen':
@@ -4763,7 +4763,7 @@ TEXTE = {
         '%s aus diesem Protokoll werden umgekehrt:\n\n%s\n\nNur diese Patches werden vorher gesichert. Fortfahren?':
          '%s de ce journal sont inversés :\n\n%s\n\nSeuls ces patchs sont sauvegardés avant. Continuer ?',
         'Pegeländerung zurücknehmen …':
-         'Annuler le changement de niveau …',
+         'Annuler le changement de niveau …',
         '  Trockenlauf — nichts geändert.':
          '  Essai à blanc — rien de modifié.',
         '  Jetziger Stand gesichert: %s':
@@ -4789,13 +4789,13 @@ TEXTE = {
         'Blättern':
          'Navigation',
         'Normierung zurücknehmen …':
-         'Annuler la normalisation …',
+         'Annuler la normalisation …',
         'auf −1 dB Spitze normalisieren':
          'normaliser à −1 dB crête',
         'Anhebung höchstens auf 0 dB':
          "limiter l'amplification à 0 dB au plus",
         'Sicherungen verwalten …':
-         'Gérer les sauvegardes …',
+         'Gérer les sauvegardes …',
         'Lücken bei den Plätzen %s%s — „Lücken schließen“ rückt die folgenden Plätze nach vorn.':
          'Lacunes aux emplacements %s%s — « Combler les lacunes » fait avancer les emplacements suivants.',
         'Zurücknehmen (letzter Schritt)':
@@ -4805,11 +4805,11 @@ TEXTE = {
         'ältere markieren':
          'marquer les plus anciennes',
         'Anderer Ordner …':
-         'Autre dossier …',
+         'Autre dossier …',
         'Neue Sicherung anlegen (alles sichern)':
          'Créer une nouvelle sauvegarde (tout)',
         'Sicherungen …':
-         'Sauvegardes …',
+         'Sauvegardes …',
         'Ordner mit den Sicherungen':
          'Dossier des sauvegardes',
         'Sammelsicherung':
@@ -4863,7 +4863,7 @@ TEXTE = {
         'Die Datei ist unvollständig: %d statt %d Bytes.':
          'Le fichier est incomplet : %d au lieu de %d octets.',
         'Neue Fassung %s wird geholt …':
-         'Récupération de la version %s …',
+         'Récupération de la version %s …',
         'Fassung %s ist installiert. Bitte das Fenster schließen und neu starten.':
          'La version %s est installée. Veuillez fermer la fenêtre et redémarrer.',
         'Update beim Start':
@@ -4879,7 +4879,7 @@ TEXTE = {
         'Tempo':
          'Tempo',
         'Suchen …':
-         'Rechercher …',
+         'Rechercher …',
         'Text im Namen (leer lassen = alles zeigen):':
          'Texte dans le nom (vide = tout afficher) :',
         'Erst eine Karte oder eine geholte Kopie öffnen — dann lässt sich suchen.':
@@ -4901,19 +4901,19 @@ TEXTE = {
         'Ordner mit der geholten Firmware':
          'Dossier de la firmware récupérée',
         'In diesem Ordner liegt keine Firmware (usr/JamManUI, usr/loopengine …).':
-         'Ce dossier ne contient pas de firmware (usr/JamManUI, usr/loopengine …).',
+         'Ce dossier ne contient pas de firmware (usr/JamManUI, usr/loopengine …).',
         'Firmware übernehmen':
          'Appliquer la firmware',
         'Firmware übernehmen …':
-         'Appliquer la firmware …',
+         'Appliquer la firmware …',
         'Firmware dieses Pedals holen …':
-         'Récupérer la firmware de cette pédale …',
+         'Récupérer la firmware de cette pédale …',
         '%s kam unvollständig (%d von %d Bytes).':
          '%s est arrivé incomplet (%d sur %d octets).',
         '%d Firmware-Dateien werden jetzt in das Pedal geschrieben. Vorher wird der jetzige Stand gesichert.\n\nEin Abbruch mittendrin kann das Pedal unbrauchbar machen — es gibt keinen Weg zurück.\n\nWirklich schreiben?':
          "%d fichiers de firmware vont être écrits dans la pédale. L'état actuel est sauvegardé avant.\n\nUne interruption peut rendre la pédale inutilisable — aucun retour.\n\nÉcrire vraiment ?",
         'Sichere den jetzigen Stand …':
-         "Sauvegarde de l'état actuel …",
+         "Sauvegarde de l'état actuel …",
         'Gesichert: %d Dateien nach %s':
          'Sauvegardé : %d fichiers dans %s',
         'Firmware geholt: %d Dateien':
@@ -4931,9 +4931,9 @@ TEXTE = {
         'Hole':
          'Récupération',
         'JamList aus JamManager XT holen …':
-         'Récupérer la JamList de JamManager XT …',
+         'Récupérer la JamList de JamManager XT …',
         'Setlist als JamList ablegen …':
-         'Enregistrer la setlist comme JamList …',
+         'Enregistrer la setlist comme JamList …',
         'Setlist speichern':
          'Enregistrer la setlist',
         'Bibliothek von JamManager XT':
@@ -4963,9 +4963,9 @@ TEXTE = {
         'Speicherabbild speichern':
          "Enregistrer l'image mémoire",
         'Speicherabbild aufnehmen …':
-         'Prendre une image mémoire …',
+         'Prendre une image mémoire …',
         'Speicherabbilder vergleichen …':
-         'Comparer les images mémoire …',
+         'Comparer les images mémoire …',
         'Speicherabbilder vergleichen':
          'Comparer les images mémoire',
         'Erstes Speicherabbild':
@@ -4987,7 +4987,7 @@ TEXTE = {
         'Aufruf:':
          'Appel :',
         'Lese den Verzeichnisbaum …':
-         "Lecture de l'arborescence …",
+         "Lecture de l'arborescence …",
         'Speicherabbild: %d Einträge':
          'Image mémoire : %d entrées',
         'Speicherabbild geschrieben:\n%s':
@@ -5027,7 +5027,7 @@ TEXTE = {
         'Plätze aufrücken':
          'Combler les trous',
         'Plätze aufrücken …':
-         'Combler les trous …',
+         'Combler les trous …',
         'Es gibt keine Lücken — die Plätze sind schon lückenlos belegt.':
          "Il n'y a pas de trous — les emplacements sont déjà contigus.",
         '%d Patches rücken in %s nach vorn: %s%s\n\nJeder bewegte Platz wird vorher auf den Rechner gesichert. Setlists im Pedal, die auf Platznummern zeigen, stimmen danach nicht mehr. Fortfahren?':
@@ -5063,7 +5063,7 @@ TEXTE = {
         'Welcher Platz soll gelöscht werden? (z. B. 30 oder Patch30)':
          'Quel emplacement supprimer ? (p. ex. 30 ou Patch30)',
         'Platz löschen …':
-         "Supprimer l'emplacement …",
+         "Supprimer l'emplacement …",
         '%s ist nicht belegt — nichts zu löschen.':
          "%s n'est pas occupé — rien à supprimer.",
         '%s wird aus %s gelöscht. Das lässt sich nicht rückgängig machen. Fortfahren?':
@@ -5119,7 +5119,7 @@ TEXTE = {
         '%d Patches ohne Ton — nur die Beschreibung ist geholt.':
          '%d patches sans audio — seule la description a été récupérée.',
         'Ganzen Ordner aufs Pedal …':
-         'Tout le dossier vers la pédale …',
+         'Tout le dossier vers la pédale …',
         'Ordner mit Patch-Ordnern wählen':
          'Choisir un dossier contenant des dossiers de patch',
         'Ganzen Ordner aufs Pedal':
@@ -5131,7 +5131,7 @@ TEXTE = {
         'der Karte':
          'la carte',
         'Im Ordner liegen keine Patch-Ordner (erwartet: Patch01 … Patch200).':
-         'Le dossier ne contient aucun dossier de patch (attendu : Patch01 … Patch200).',
+         'Le dossier ne contient aucun dossier de patch (attendu : Patch01 … Patch200).',
         'Fertig: %d Patches geschrieben, %d übersprungen, %d vorher gesichert':
          'Terminé : %d patches écrits, %d ignorés, %d sauvegardés avant',
         'Übertragen: %d Dateien · unverändert übersprungen: %d':
@@ -5183,7 +5183,7 @@ TEXTE = {
         'Zur Fassung %s gibt es keine Datei zum Herunterladen.':
          "La version %s n'a pas de fichier à télécharger.",
         'Lade Fassung %s …':
-         'Téléchargement de la version %s …',
+         'Téléchargement de la version %s …',
         'Herunterladen fehlgeschlagen: %s':
          'Téléchargement échoué : %s',
         'Die heruntergeladene Datei ist kein gültiges ZIP.':
@@ -5223,7 +5223,7 @@ TEXTE = {
         'Darunter ist die Sicherung für Rückgängig. Danach lässt sich der letzte Schreibvorgang nicht mehr zurücknehmen. Trotzdem löschen?':
          'Cela inclut la sauvegarde pour Annuler. La dernière écriture ne pourra plus être annulée. Supprimer quand même ?',
         'Sicherungen aufräumen …':
-         'Nettoyer les sauvegardes …',
+         'Nettoyer les sauvegardes …',
         'Sicherungen aufräumen':
          'Nettoyer les sauvegardes',
         'Sicherungen im Zielordner':
@@ -5263,7 +5263,7 @@ TEXTE = {
         'Verbindung neu aufbauen':
          'Reconnecter',
         'Verbindung wird neu aufgebaut …':
-         'Reconnexion …',
+         'Reconnexion …',
         'Lesen und Schreiben über USB. Vor jedem Überschreiben wird der alte Platz auf den Rechner gesichert.':
          'Lecture et écriture par USB. Avant tout écrasement, l\'ancien emplacement est sauvegardé sur l\'ordinateur.',
         'Über USB fließen etwa 1,3 MB/s. Für eine ganze Karte ist ein Kartenleser viel schneller. Schreiben verändert die Karte — vorher wird gesichert.':
@@ -5282,13 +5282,13 @@ TEXTE = {
         'Schreiben': 'Écrire',
         'Setlists': 'Setlists',
         'Pedal': 'Pédale',
-        'Ins Hauptfenster holen …': 'Charger dans la fenêtre principale …',
-        'Einzelnen Patch sichern …': 'Enregistrer un seul patch …',
-        'Patch-Ordner aufs Pedal …': 'Dossier de patch sur la pédale …',
+        'Ins Hauptfenster holen …': 'Charger dans la fenêtre principale …',
+        'Einzelnen Patch sichern …': 'Enregistrer un seul patch …',
+        'Patch-Ordner aufs Pedal …': 'Dossier de patch sur la pédale …',
         'Übernommen.': 'Appliqué.',
         'Pedal spielt jetzt:': 'La pédale joue maintenant :',
         'Audio aufs Pedal …':
-         'Audio sur la pédale …',
+         'Audio sur la pédale …',
         'Audio aufs Pedal':
          'Audio sur la pédale',
         'Audiodatei wählen':
@@ -5298,18 +5298,18 @@ TEXTE = {
         'Sichere den alten Platz …':
          'Sauvegarde de l\'ancien emplacement …',
         'Wandle die Datei …':
-         'Conversion du fichier …',
+         'Conversion du fichier …',
         'Umwandeln fehlgeschlagen — die Datei muss 44,1 kHz, 16 Bit, Stereo werden.':
          'Conversion échouée — le fichier doit devenir 44,1 kHz, 16 bits, stéréo.',
         'Leere den Platz …': 'Vidage de l\'emplacement …',
         'Pedal spielt jetzt Bank/Patch:': 'La pédale joue maintenant banque/patch :',
         'Karte erkannt:': 'Carte détectée :',
         'Als ZIP sichern …':
-         'Enregistrer en ZIP …',
+         'Enregistrer en ZIP …',
         'Als ZIP sichern':
          'Enregistrer en ZIP',
         'Sichere als ZIP …':
-         'Enregistrement en ZIP …',
+         'Enregistrement en ZIP …',
         'Sichere:':
          'Enregistrement :',
         'Fehler beim Sichern:':
@@ -5321,7 +5321,7 @@ TEXTE = {
         'Es gibt nichts rückgängig zu machen.':
          'Il n\'y a rien à annuler.',
         'Fußschalter …':
-         'Commande au pied …',
+         'Commande au pied …',
         'Fußschalter':
          'Commande au pied',
         'Tastenbelegung des Pedals':
@@ -5337,7 +5337,7 @@ TEXTE = {
         'Liste als Textdatei sichern':
          'Enregistrer la liste en fichier texte',
         'Liste als Textdatei …':
-         'Liste en fichier texte …',
+         'Liste en fichier texte …',
         'Mitlaufen':
          'Suivi',
         'Mitlaufen an — am Pedal einen Patch wählen.':
@@ -5347,11 +5347,11 @@ TEXTE = {
         'Rückgängig':
          'Annuler',
         'Setlist holen …':
-         'Charger la setlist …',
+         'Charger la setlist …',
         'Setlist laden':
          'Charger la setlist',
         'Setlist sichern …':
-         'Enregistrer la setlist …',
+         'Enregistrer la setlist …',
         'Setlist sichern':
          'Enregistrer la setlist',
         'Setlist.txt':
@@ -5367,31 +5367,31 @@ TEXTE = {
         '%s ist schon belegt. Der Patch wird vorher auf den Rechner gesichert und dann überschrieben. Fortsetzen?':
          '%s est déjà occupé. Ce patch sera d\'abord enregistré sur l\'ordinateur, puis écrasé. Continuer ?',
         'Schreibe aufs Pedal …':
-         'Écriture sur la pédale …',
+         'Écriture sur la pédale …',
         'Schreibe:':
          'Écriture :',
         'Fehler beim Schreiben:':
          'Erreur d\'écriture :',
         'Patch aufs Pedal schreiben …':
-         'Écrire le patch sur la pédale …',
+         'Écrire le patch sur la pédale …',
         '(Vorschlag)': '(proposition)',
         'Ziel:': 'Destination :',
         'noch nicht gewählt': 'pas encore choisi',
-        'Ziel ändern …': 'Changer la destination …',
+        'Ziel ändern …': 'Changer la destination …',
         'Aufräumen':
          'Nettoyer',
         'Die angefangene Kopie entfernen? Nur die gerade geholten Dateien werden gelöscht, der Ordner bleibt.':
          'Supprimer la copie inachevée ? Seuls les fichiers venant d\'être récupérés sont supprimés ; le dossier reste.',
         'Aufgeräumt:':
          'Nettoyé :',
-        'Hole Beschreibungen …': 'Lecture des descriptions …',
-        'Wird abgebrochen …': 'Annulation …',
+        'Hole Beschreibungen …': 'Lecture des descriptions …',
+        'Wird abgebrochen …': 'Annulation …',
         'Über USB fließen etwa 1,3 MB/s. Für eine ganze Karte ist ein Kartenleser viel schneller — steckt die Karte im Pedal, bleibt nur dieser Weg.':
          'Par USB, le débit est d\'environ 1,3 Mo/s. Pour une carte entière, un lecteur de cartes est bien plus rapide — si la carte est dans la pédale, c\'est la seule voie.',
         'Abbrechen': 'Annuler',
         'Abgebrochen.': 'Annulé.',
         'Fehler beim Öffnen:': 'Erreur à l\'ouverture :',
-        'Alle ins Hauptfenster holen …': 'Tout charger dans la fenêtre principale …',
+        'Alle ins Hauptfenster holen …': 'Tout charger dans la fenêtre principale …',
         'Zielordner wählen': 'Choisir le dossier de destination',
         'Hole Patch': 'Lecture du patch',
         'Fertig:': 'Terminé :',
@@ -5406,11 +5406,11 @@ TEXTE = {
         '(ohne Namen)': '(sans nom)',
         'Fehler beim Lesen:': 'Erreur de lecture :',
         'Erst „Neu laden“ drücken.': 'Appuyez d\'abord sur « Recharger ».',
-        'Lädt …': 'Chargement …',
+        'Lädt …': 'Chargement …',
         'Nur lesen: das Pedal wird nicht verändert.': 'Lecture seule : la pédale n\'est pas modifiée.',
         'Ordner zum Sichern wählen': 'Choisir un dossier de sauvegarde',
-        'Patch sichern …': 'Enregistrer le patch …',
-        'Verbinde mit dem Pedal …': 'Connexion à la pédale …',
+        'Patch sichern …': 'Enregistrer le patch …',
+        'Verbinde mit dem Pedal …': 'Connexion à la pédale …',
         'Spenden': 'Faire un don',
         'Für dieses Werkzeug ist noch kein Spendenlink eingetragen.': "Aucun lien de don n'est encore renseigné pour cet outil.",
         'Er steht in jamman.py in der Zeile SPENDEN_LINK.': 'Il se place dans jamman.py, ligne SPENDEN_LINK.',
@@ -5453,7 +5453,7 @@ TEXTE = {
         'Trockenlauf — nichts getauscht. Mit --schreiben ausführen.': 'Simulation — rien échangé. Exécuter avec --schreiben.',
         'Trockenlauf — nichts gelöscht. Mit --schreiben ausführen.': 'Simulation — rien supprimé. Exécuter avec --schreiben.',
         'Keine Patches auf der Karte.': 'Aucun patch sur la carte.',
-        'Suche musikalisch brauchbare Schnittstellen …': 'Recherche de points de coupe musicaux …',
+        'Suche musikalisch brauchbare Schnittstellen …': 'Recherche de points de coupe musicaux …',
         'Kopf:         WAV-Kopf auf einfaches PCM umgeschrieben': 'En-tête : en-tête WAV réécrit en PCM simple',
         'Alle Ordner heißen schon so. Nichts zu tun.': 'Tous les dossiers portent déjà ce nom. Rien à faire.',
         'Hinweis: diese gibt es auf der Karte nicht und werden neu angelegt:': 'Remarque : ceux-ci ne sont pas sur la carte et seront créés :',
@@ -5628,7 +5628,7 @@ TEXTE = {
         "  Datei:  %s": "    Fichier : %s",
         "  Dauer:  %s": "    Durée : %s",
         "  Teile:  %d × etwa %s": "    Parties : %d × environ %s",
-        "  Suche musikalisch brauchbare Schnittstellen …": "    Recherche de points de coupe utilisables …",
+        "  Suche musikalisch brauchbare Schnittstellen …": "    Recherche de points de coupe utilisables …",
         "  Hinweis: keine brauchbaren Pausen gefunden (%s) -": "    Remarque : aucune pause utilisable (%s) —",
         "           es wird gleichmäßig geschnitten.": "             coupe régulière à la place.",
         "  Pause an der Naht wird herausgenommen": "    La pause à la jonction est retirée",
@@ -5670,7 +5670,7 @@ TEXTE = {
         "  Zuordnung liegt in: %s": "    La correspondance est dans : %s",
         "  %d Apple-Dateien auf der Karte. Mit --schreiben entfernen.": "    %d fichiers Apple sur la carte. Les retirer avec --schreiben.",
         "  Fertig.": "    Terminé.",
-        "  Spielt \"%s\" (%s) … (Strg+C hält an)": "    Lecture de « %s » (%s) … (Ctrl+C arrête)",
+        "  Spielt \"%s\" (%s) … (Strg+C hält an)": "    Lecture de « %s » (%s) … (Ctrl+C arrête)",
         "  Ziel: %.1f dB Lautheit (RMS), Spitze höchstens %.1f dB": "    Cible : %.1f dB de sonie (RMS), crête au plus %.1f dB",
         "  Patches: %d": "    Patches : %d",
         "  %-10s %-24s %8s": "    %-10s %-24s %8s",

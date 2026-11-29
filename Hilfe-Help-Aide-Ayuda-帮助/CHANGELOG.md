@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.142.2 — 2026-11-29
+
+### Geändert
+
+- **Vor Auslassungspunkten steht im Französischen ein geschütztes Leerzeichen** (U+00A0), damit
+  die Zeile dort nicht umbricht — 57 Stellen. Gefunden von LanguageTool (Regel
+  „POINTS_SUSPENSIONS_SPACE").
+
+### Ehrlich
+
+- Der erste Anlauf traf mit dem Suchmuster auch die deutschen **Schlüssel** im französischen
+  Block und beschädigte sie (63 fehlende Schlüssel). Zurückgenommen und wertweise neu gemacht.
+
 ## 3.142.1 — 2026-11-29
 
 ### Behoben
