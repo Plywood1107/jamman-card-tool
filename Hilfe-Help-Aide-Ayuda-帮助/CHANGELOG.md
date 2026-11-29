@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.145.6 — 2026-11-29
+
+### Geändert
+
+- **Keine Versionsnummern mehr in Ordnernamen.** Zwei Stellen betroffen:
+  - Das Paket heißt jetzt **`jamman-card-tool.zip`** (vorher `jamman-bruecke-<Fassung>.zip`).
+    Beim Entpacken entstand dadurch ein Ordner `jamman-bruecke-3.145.5` — nach jedem Update
+    ein weiterer.
+  - Die Sicherung vor einer Aktualisierung liegt in **`sicherung-vor-update`** (vorher
+    `sicherung-vor-<alte Fassung>`).
+
 ## 3.145.5 — 2026-11-29
 
 ### Geändert

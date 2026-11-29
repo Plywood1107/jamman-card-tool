@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.5 (29.11.2026)"
+FASSUNG = "3.145.6 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11991,8 +11991,9 @@ def _aktualisieren(melden=None):
                                % stand["tag"])
 
             # Alte Fassung sichern, bevor etwas überschrieben wird
-            sicherung = os.path.join(ziel_ordner,
-                                     "sicherung-vor-" + eigene_fassung())
+            # Neutraler Ordnername (29.11.2026): „sicherung-vor-3.144.1" hinterließ bei
+            # jedem Update einen weiteren Ordner mit Versionsnummer.
+            sicherung = os.path.join(ziel_ordner, "sicherung-vor-update")
             for name in namen:
                 if name.endswith("/") or "__pycache__" in name:
                     continue
