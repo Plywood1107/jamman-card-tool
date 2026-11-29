@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.138.0 — 2026-11-29
+
+### Neu
+
+- **Japanisch.** Das Werkzeug startet damit in acht Sprachen. Die Fassung ist als vorläufig
+  gekennzeichnet（暫定訳です）; Korrekturen von Muttersprachlern sind willkommen.
+- **Die Sprachprüfung ist strenger und leiser geworden:** Sie erkennt jetzt auch, wenn eine
+  japanische oder chinesische Übersetzung noch deutsch ist (dafür zählt, ob CJK-Zeichen
+  vorkommen), prüft Platzhalter **in der Reihenfolge** — und meldet Längen nur noch als eine
+  Zeile je Sprache statt als Liste. Dabei fiel ein echter Fehler auf: In einer japanischen
+  Meldung waren `%d` und `%s` vertauscht (das hätte beim Anzeigen einen Fehler geworfen).
+  Das Einbauwerkzeug bricht bei solchen Abweichungen jetzt ab, statt die Stelle zu überspringen.
+
+### Geprüft
+
+- 30 Prüfungen im Werkzeug, 16 in der Sprachprüfung, 27 beim Sprachstart, alle bestanden.
+  In allen acht Sprachen passen alle 30 Knöpfe.
+
 ## 3.137.0 — 2026-11-29
 
 ### Neu

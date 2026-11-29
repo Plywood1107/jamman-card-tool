@@ -90,7 +90,7 @@ Firmware übertragen    nur auf ausdrückliche Bestätigung, vorher Sicherung
 ## 6. Was wo geprüft wird
 
 ```
-Selbsttest im Werkzeug   Knöpfe, Dialoge, Dateibefehle, sieben Sprachen
+Selbsttest im Werkzeug   Knöpfe, Dialoge, Dateibefehle, acht Sprachen
                          (jamman.py funktionstest --alle-sprachen)
 ruff                     Namen, Importe, tote Stellen (ruff.toml)
 texte_pruefen.py         Vollständigkeit der Übersetzungen
