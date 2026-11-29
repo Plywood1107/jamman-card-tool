@@ -84,7 +84,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.136.58 (29.11.2026)"
+FASSUNG = "3.136.59 (29.11.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2908,6 +2908,7 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Fassung %s ist installiert — das Fenster startet neu.': 'Version %s is installed — the window restarts.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Display:       %dx%d pixels · scaling %s · interface %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Please download the newest version once by hand:',
         'Das Aktualisieren ist gescheitert: %s': 'The update failed: %s',
@@ -4432,6 +4433,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Fassung %s ist installiert — das Fenster startet neu.': 'La version %s est installée — la fenêtre redémarre.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Affichage :    %dx%d pixels · échelle %s · interface %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Veuillez télécharger une fois la dernière version à la main :',
         'Das Aktualisieren ist gescheitert: %s': 'La mise à jour a échoué : %s',
@@ -5864,6 +5866,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Fassung %s ist installiert — das Fenster startet neu.': 'La versión %s está instalada: la ventana se reinicia.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Pantalla:      %dx%d píxeles · escala %s · interfaz %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': 'Descargue una vez a mano la última versión:',
         'Das Aktualisieren ist gescheitert: %s': 'La actualización ha fallado: %s',
@@ -7296,6 +7299,7 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Fassung %s ist installiert — das Fenster startet neu.': '版本 %s 已安装——窗口将重新启动。',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  显示:          %dx%d 像素 · 缩放 %s · 界面 %d %%',
         'Bitte die neueste Fassung einmal von Hand laden:': '请手动下载一次最新版本：',
         'Das Aktualisieren ist gescheitert: %s': '更新失败：%s',
@@ -11575,6 +11579,37 @@ def _alte_aufteilung_wegraeumen(wurzel):
             shutil.move(os.path.join(wurzel, name), os.path.join(ziel, name))
         except OSError:
             pass
+
+
+def starte_neu(fenster=None, verzoegerung=400):
+    """Nach einer Aktualisierung selbst neu starten.
+
+    Anlaß 29.11.2026: Julius — „win10 tool startet nach update nicht selbst". Die
+    Aktualisierung setzte die Dateien ein und bat dann, das Fenster zu schließen und neu zu
+    starten. Das soll das Werkzeug selbst tun: neuen Prozeß starten, alten schließen.
+    """
+    import subprocess as _sp
+    try:
+        programm = os.path.abspath(sys.argv[0])
+        if not os.path.exists(programm):
+            return False
+        befehl = [sys.executable, programm, *sys.argv[1:]]
+        zusatz = {}
+        if WINDOWS:
+            # Ohne Konsolenfenster starten, wenn möglich (sonst blitzt eine schwarze Konsole).
+            fensterlos = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
+            if os.path.exists(fensterlos):
+                befehl[0] = fensterlos
+            zusatz["creationflags"] = 0x00000008          # DETACHED_PROCESS
+        _sp.Popen(befehl, cwd=os.getcwd(), close_fds=True, **zusatz)
+    except Exception:                  # bewusst: Aufrufer zeigt dann den Hinweis
+        return False
+    if fenster is not None:
+        try:
+            fenster.after(verzoegerung, fenster.destroy)
+        except Exception:
+            pass
+    return True
 
 
 def paket_wurzel(namen):
@@ -16233,6 +16268,10 @@ def gui(karte):
             if not stand["ok"]:
                 messagebox.showinfo(T("Nicht aktualisiert"), stand["text"])
                 return
+            if starte_neu(fenster):
+                _status(T("Fassung %s ist installiert — das Fenster startet neu.")
+                        % eigene_fassung())
+                return
             if frage_ja_nein(fenster, T("Aktualisiert"),
                                    stand["text"] + "\n\n"
                                    + T("Fenster jetzt schließen?")):
@@ -16305,10 +16344,11 @@ def gui(karte):
                     return
                 _status(stand["text"])
                 if stand["ok"]:
-                    messagebox.showinfo(
-                        T("Aktualisiert"),
-                        T("Fassung %s ist installiert. Bitte das Fenster "
-                          "schließen und neu starten.") % tag)
+                    if not starte_neu(fenster):
+                        messagebox.showinfo(
+                            T("Aktualisiert"),
+                            T("Fassung %s ist installiert. Bitte das Fenster "
+                              "schließen und neu starten.") % tag)
             threading.Thread(target=lauf, daemon=True).start()
             fenster.after(300, nachsehen)
         except Exception:

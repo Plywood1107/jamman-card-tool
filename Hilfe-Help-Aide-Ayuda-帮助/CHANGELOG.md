@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.136.59 — 2026-11-29
+
+### Behoben
+
+- **Nach einer Aktualisierung startete das Werkzeug nicht von selbst** (gemeldet: „win10 tool
+  startet nach update nicht selbst"). Es setzte die Dateien ein und bat dann, das Fenster zu
+  schließen und neu zu starten. Jetzt startet es sich **selbst neu**: neuer Prozeß mit
+  denselben Argumenten, unter Windows ohne Konsolenfenster, danach schließt sich das alte
+  Fenster. Schlägt der Neustart fehl, kommt wie bisher der Hinweis.
+
+### Geprüft
+
+- Neustart mit einem Probeskript gemessen: neuer Prozeß läuft (Beweisdatei geschrieben),
+  Rückgabe „erfolgreich".
+- 30 Prüfungen in einem Lauf, alle bestanden.
+
 ## 3.136.58 — 2026-11-29
 
 ### Geändert
