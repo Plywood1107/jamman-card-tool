@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.29 (01.12.2026)"
+FASSUNG = "3.145.30 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11568,7 +11568,78 @@ def _pad(text, breite, links=True):
 
 
 
-def spalten_layout(kopf, felder, mindest=None, schrift_obj=None,
+class Messschrift:
+    """Textbreiten über Tk messen (tk.call — in jeder Tk-Fassung vorhanden)."""
+    def __init__(self, widget, schriftart):
+        self.widget = widget
+        self.name = (" ".join(str(x) for x in schriftart)
+                     if isinstance(schriftart, (tuple, list)) else str(schriftart))
+
+    def measure(self, text) -> int:
+        return int(self.widget.tk.call("font", "measure", self.name, text))
+
+
+def spalten_punkte(felder, schrift_obj, kopf, gesamt=0):
+    """Zielstellen der Spalten in Punkten — für Kopfzeile UND Datenzeilen.
+
+    Anlaß 1.12.2026: Auffüllen nach ZEICHEN driftet in Japanisch, weil Kanji breiter
+    gezeichnet werden als zwei Zeichenzellen — in der Kopfzeile steht in JEDER Spalte ein
+    Kanji, in den Daten nur in einigen. Deshalb wird in PUNKTEN aufgefüllt. Das geht erst
+    jetzt, weil Kopfzeile und Liste dieselbe Schrift benutzen (vorher 12 gegen 13 — daran
+    sind alle früheren Versuche gescheitert).
+    """
+    abstand = schrift_obj.measure(" ")
+    breiten = []
+    for spalte in range(len(felder[0]) if felder else 0):
+        werte = [str(f[spalte]) for f in felder if len(f) > spalte]
+        if kopf and len(kopf) > spalte:
+            werte.append(str(kopf[spalte]))
+        breiten.append(max([schrift_obj.measure(w) for w in werte] or [0]) + abstand * 2)
+    deckel = {0: 130, 1: 380, 2: 120, 3: 130, 4: 110, 5: 110, 6: 110}
+    for nummer, grenze in deckel.items():
+        if nummer < len(breiten):
+            breiten[nummer] = min(breiten[nummer], grenze)
+    # RESTLICHE FENSTERBREITE NUTZEN (1.12.2026, Julius: »unterhalb der Versionsnummer ist
+    # viel Raum … zwischen Name und Dauer wäre Platz zum Verschieben«): Ist die Tabelle
+    # schmaler als die Liste, wird der Überschuß verteilt — 60 % an die Namensspalte, der
+    # Rest gleichmäßig. Damit füllt die Tabelle das Fenster, und lange Titel haben Platz.
+    if gesamt and sum(breiten) < gesamt:
+        rest = gesamt - sum(breiten)
+        for nummer in range(len(breiten)):
+            anteil = 0.6 if nummer == 1 else 0.4 / max(1, len(breiten) - 1)
+            breiten[nummer] += rest * anteil
+    ziele, x = [], 0
+    for breite in breiten:
+        ziele.append(x)
+        x += breite
+    return ziele
+
+
+def _kuerzen(text, breite, schrift_obj):
+    text = str(text)
+    if schrift_obj.measure(text) <= breite:
+        return text
+    while text and schrift_obj.measure(text + "…") > breite:
+        text = text[:-1]
+    return text + "…"
+
+
+def zeile_punkte(werte, ziele, schrift_obj):
+    """Eine Zeile so bauen, daß jede Spalte an ihrer Zielstelle beginnt."""
+    zeile = ""
+    for nummer, wert in enumerate(werte):
+        if nummer >= len(ziele):
+            zeile += str(wert)
+            break
+        while schrift_obj.measure(zeile) < ziele[nummer]:
+            zeile += " "
+        grenze = (ziele[nummer + 1] - ziele[nummer] - schrift_obj.measure(" ")) \
+            if nummer + 1 < len(ziele) else schrift_obj.measure(str(wert))
+        zeile += _kuerzen(wert, grenze, schrift_obj)
+    return zeile
+
+
+def spalten_layout(kopf, felder, mindest=None, schrift_obj=None, gesamt=0,
                    kopf_schrift=None, liste_schrift=None):
     """Kopfzeile und Datenzeilen der Liste bündig setzen.
 
@@ -11586,7 +11657,11 @@ def spalten_layout(kopf, felder, mindest=None, schrift_obj=None,
     if kopf is not None:
         anzahl = max(anzahl, len(kopf))
     if mindest is None:
-        mindest = [7, 20, 8, 8, 8, 6, 7]
+        # Breitere Vorgaben (1.12.2026, Julius): »unterhalb der Versionsnummer ist viel
+        # Raum, wenn Dauer, Stoppart … sich nach rechts verteilen, wäre auch Platz für
+        # lange Titel«. Die Tabelle füllt jetzt die Fensterbreite; die Namensspalte hat
+        # 46 Zeichen Raum (vorher 20).
+        mindest = [8, 40, 10, 12, 10, 10, 10]
     breiten = []
     for spalte in range(anzahl):
         werte = [_anzeigebreite(f[spalte]) for f in felder if len(f) > spalte]
@@ -11596,6 +11671,15 @@ def spalten_layout(kopf, felder, mindest=None, schrift_obj=None,
         breiten.append(max([vorgabe, *werte]))
     # Die letzte Spalte wird nicht aufgefüllt (dahinter kann noch Text stehen)
     kopfzeile = None
+    # Mit Schrift: in PUNKTEN auffüllen — Kopf und Zeilen gleich (siehe oben).
+    if schrift_obj is not None and felder:
+        try:
+            ziele = spalten_punkte(felder, schrift_obj, kopf, gesamt)
+            zeilen = [zeile_punkte(f, ziele, schrift_obj) for f in felder]
+            kopfzeile = zeile_punkte(kopf, ziele, schrift_obj) if kopf else None
+            return kopfzeile, zeilen
+        except Exception:
+            pass
     if kopf is not None:
         teile = []
         for spalte, text in enumerate(kopf):
@@ -17043,8 +17127,11 @@ def gui(karte):
     # gemeinsame Zeichenrechnung von Kopf- und Datenzeile.
     # Kopfzeile: Stand 1.12.2026 (vor dem großen Test) — eigenes Label, Schrift 12,
     # Einzug 14, gemeinsame Zeichenrechnung mit den Datenzeilen.
+    # GLEICHE SCHRIFT WIE DIE LISTE (1.12.2026): Kopfzeile 12, Liste 13 — daran ist jede
+    # Ausrichtung gescheitert. Mit derselben Schrift und derselben Zeichenrechnung stehen
+    # die Wörter über den Werten, ohne daß etwas gemessen wird.
     tk.Label(fenster, textvariable=kopf_var,
-        font=schrift(12), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
+        font=schrift(13), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
         anchor="w", justify="left").pack(fill="x", padx=14)
 
     # Suchen und sortieren (17.11.2026: die Liste ließ sich nur in
@@ -17743,9 +17830,17 @@ def gui(karte):
         # dieselbe; damit können beide nie wieder auseinanderlaufen.
         # ZWEI Schriften, wie sie gezeichnet werden (1.12.2026): Kopfzeile schrift(12),
         # Liste schrift(13). Jede wird mit ihrer eigenen Schrift gemessen.
+        _mess = None
+        try:
+            _mess = Messschrift(fenster, liste.cget("font"))
+        except Exception:
+            _mess = None
         kopfzeile, gesetzt = spalten_layout(
             [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"), T("Wdg."),
-             T("Tempo"), T("Rhythmus")], felder)
+             T("Tempo"), T("Rhythmus")], felder, schrift_obj=_mess,
+            # Feste Näherung statt winfo_width(): Beim Aufbau ist die Liste noch
+            # nicht gezeichnet (Breite 0), dann bliebe der Platz ungenutzt.
+            gesamt=976)
         try:
             kopf_var.set(kopfzeile or "")
         except Exception:

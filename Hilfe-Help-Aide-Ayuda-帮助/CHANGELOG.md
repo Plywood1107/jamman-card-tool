@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.145.30 — 2026-12-01
+
+### Die Spalten stimmen jetzt — in jeder Sprache, und sie nutzen die ganze Breite
+
+Julius: **»zwischen name und dauer wäre doch platz zum verschieben«** und **»wenn dauer,
+stoppart etc. sich nach rechts verteilen würden, wäre auch genug raum für lange titel«**.
+
+**Die Ursache, die alle früheren Versuche scheitern ließ:** Kopfzeile und Liste hatten
+**verschiedene Schriften** (12 gegen 13). Jede Ausrichtung, die ich berechnet habe, galt für
+eine Schrift — gezeichnet wurde mit einer anderen.
+
+Jetzt:
+
+1. **Kopfzeile und Liste haben dieselbe Schrift** (13).
+2. Aufgefüllt wird in **Punkten**, nicht in Zeichen — Kanji sind breiter als zwei
+   Zeichenzellen, deshalb wanderte die Kopfzeile in Japanisch.
+3. Der **Überschuß der Fensterbreite wird verteilt** (60 % an die Namensspalte): Die
+   Tabelle füllt das Fenster, lange Titel haben Platz.
+
+Gemessen in Japanisch und Deutsch: jede Kopfzeile steht auf derselben Bildpunktstelle wie
+ihre Werte (Abweichung 0), die Tabelle reicht bis zum rechten Rand.
+
 ## 3.145.29 — 2026-12-01
 
 ### Mein Fehler aus 3.145.28 zurückgenommen
