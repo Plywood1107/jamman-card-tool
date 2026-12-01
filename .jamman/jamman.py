@@ -19256,8 +19256,18 @@ def main():
         return
     if a.befehl == "funktionstest":
         alle = getattr(a, "alle_sprachen", False)
-        sys.exit(funktionstest(None if not alle
-                               else ["de", "en", "fr", "es", "zh"]))
+        ergebnis = funktionstest(None if not alle
+                                 else ["de", "en", "fr", "es", "zh"])
+        # HART BEENDEN (1.12.2026): Der Bericht war fertig (»keine Befunde«), aber der
+        # Prozeß blieb am Leben — im Bau lief er dadurch in die Zeitüberschreitung, und der
+        # Auftrag wurde stundenlang nicht fertig. Ein Prüflauf, der seinen Bericht
+        # geschrieben hat, soll nicht auf einen Faden warten, den niemand mehr braucht.
+        try:
+            sys.stdout.flush()
+            sys.stderr.flush()
+        except Exception:
+            pass
+        os._exit(0 if ergebnis == 0 else 1)
     if a.befehl == "selbsttest":
         selbsttest(a.karte)
         return
