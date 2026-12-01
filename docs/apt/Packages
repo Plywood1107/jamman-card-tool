@@ -1,0 +1,15 @@
+Package: jamman-card-tool
+Version: 3.145.6
+Section: sound
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-tk
+Recommends: python3-serial
+Maintainer: Julius Krause <suilui@julius-k.de>
+Homepage: https://www.julius-k.de/tool/
+Description: Speicherkarte des JamMan Solo XT am Rechner verwalten
+ Ordnet Patches, prüft WAV-Dateien, sichert die Karte und verwaltet den internen
+ Speicher — auch über USB. Ersatz für JamManager XT.
+Filename: pool/jamman-card-tool_3.145.6_all.deb
+Size: 1855996
+SHA256: b34ab703c0304903f23a3e11ff3d2d8c6200152b284dab67110f349e17b266fa
