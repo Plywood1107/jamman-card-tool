@@ -1,0 +1,123 @@
+name: bauen
+
+# Baut das Debian-Paket und die apt-Paketquelle des JamMan Card Tools.
+#
+# Anlaß 1.12.2026: Julius — »geht das auch mit dem jamman tool«. Für Text schwärzen gibt es
+# seit heute eine signierte apt-Quelle (Update mit `apt upgrade`). Dasselbe hier: bei jedem
+# Kennzeichen (Tag v*) entsteht ein .deb, es wird an die Veröffentlichung gehängt und die
+# Paketquelle unter https://suilui1.github.io/jamman-card-tool/ erneuert.
+#
+# Das ZIP für alle Systeme bleibt, wie es ist — dieser Ablauf fügt das Linux-Paket hinzu.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    name: Debian-Paket
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Paket bauen
+        run: |
+          sh tools/baue_deb.sh bau
+          dpkg-deb -c bau/*.deb | head -20
+      - name: Prüfen (entpacken und starten)
+        run: |
+          set -e
+          rm -rf /tmp/entpackt
+          dpkg-deb -x bau/*.deb /tmp/entpackt
+          test -x /tmp/entpackt/usr/bin/jamman-card-tool || { echo "Startbefehl fehlt"; exit 1; }
+          test -f /tmp/entpackt/usr/share/metainfo/de.juliusk.jamman-card-tool.metainfo.xml || { echo "Metadaten fehlen"; exit 1; }
+          test -f /tmp/entpackt/usr/lib/jamman-card-tool/LICENSE || { echo "Lizenz fehlt"; exit 1; }
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb python3-tk
+          Xvfb :99 -screen 0 1366x768x24 &
+          sleep 3
+          cd /tmp/entpackt/usr/lib/jamman-card-tool
+          DISPLAY=:99 timeout 12 sh ./JamMan-Linux.sh > /tmp/start.log 2>&1 || true
+          grep -qiE "Traceback|TclError" /tmp/start.log && { cat /tmp/start.log; exit 1; } || true
+          echo "Start ohne Fehler"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jamman-card-tool-deb
+          path: bau/*.deb
+          retention-days: 3
+
+  apt_quelle:
+    name: Paketquelle
+    needs: [deb]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: pakete
+          merge-multiple: true
+      - name: Paketquelle bauen
+        run: |
+          set -e
+          python3 tools/baue_apt_quelle.py --quelle pakete --ziel repo
+          ls -l repo repo/pool
+      - name: Paketquelle signieren
+        env:
+          SCHLUESSEL: ${{ secrets.APT_SIGNIERSCHLUESSEL }}
+        run: |
+          set -e
+          if [ -z "$SCHLUESSEL" ]; then
+            echo "::error::Geheimnis APT_SIGNIERSCHLUESSEL fehlt — Signatur unmöglich"
+            exit 1
+          fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -m 700 -p "$GNUPGHOME"
+          printf '%s' "$SCHLUESSEL" | gpg --batch --import
+          FPR=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')
+          echo "Signaturschlüssel: $FPR"
+          cd repo
+          gpg --batch --yes --armor --export "$FPR" > key.asc
+          gpg --batch --yes --digest-algo SHA256 --default-key "$FPR" \
+              --clearsign --output InRelease Release
+          gpg --batch --yes --digest-algo SHA256 --default-key "$FPR" \
+              --armor --detach-sign --output Release.gpg Release
+          gpg --verify InRelease
+      - name: In den Zweig »apt« schieben
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          cd repo
+          git init -q -b apt .
+          git config user.name "Bau-Automat"
+          git config user.email "bau@julius-k.de"
+          git add -A
+          git commit -q -m "Paketquelle: ${{ github.ref_name }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" apt
+
+  veroeffentlichen:
+    name: Paket an die Veröffentlichung hängen
+    needs: [deb]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: pakete
+          merge-multiple: true
+      - name: Anhängen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          for datei in pakete/*.deb; do
+            echo "Hänge $datei an ${{ github.ref_name }}"
+            gh release upload "${{ github.ref_name }}" "$datei" --clobber \
+              --repo "${{ github.repository }}"
+          done
