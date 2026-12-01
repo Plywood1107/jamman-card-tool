@@ -46,31 +46,36 @@ JamMan Card Tool $FASSUNG — so installieren
 1. »JamMan Card Tool.app« mit der Maus auf den Ordner »Programme« ziehen.
 2. Das Fenster schließen. Das Programm steht jetzt im Programme-Ordner.
 
-Beim ersten Start
------------------
-macOS sagt: »… kann nicht geöffnet werden, weil Apple nicht prüfen kann«.
-Das ist normal für Programme, die nicht bei Apple angemeldet sind.
+Beim ersten Start — ab macOS 15, also auch macOS 26 und 27
+----------------------------------------------------------
+Doppelklick auf das Symbol. macOS meldet: »… kann nicht geöffnet werden, weil Apple
+nicht prüfen kann, ob sie Schadsoftware enthält.« Das ist normal für Programme, die
+nicht bei Apple angemeldet sind.
 
-   Rechtsklick auf das Symbol → »Öffnen« → im Dialog noch einmal »Öffnen«.
+Dann:
+  a) Apfelmenü → Systemeinstellungen
+  b) Datenschutz & Sicherheit → Abschnitt »Sicherheit«
+  c) Dort steht die Meldung zum Programm mit dem Knopf »Dennoch öffnen«
+  d) »Dennoch öffnen« → mit Touch ID oder Paßwort bestätigen
+  e) Das Programm noch einmal starten — ab jetzt mit Doppelklick.
 
-Danach startet es mit Doppelklick.
+Bis macOS 14 half statt dessen: rechte Maustaste → »Öffnen« → im Dialog noch einmal
+»Öffnen«. Seit macOS 15 fehlt dieser zweite Knopf.
 
 Wichtig
 -------
 Die Programmdateien müssen neben dem Programm liegen. Wenn du das Bündel
 verschiebst, verschiebe den ganzen Ordner — nicht nur das Symbol.
 
-Automatische Aktualisierung
----------------------------
-Das Werkzeug kann sich selbst erneuern (Menü → »Neueste Fassung holen«). Das geht nur,
-wenn die Programmdateien in DEINEM Ordner liegen — also z. B. in »Programme« in deinem
-Benutzerordner (Finder → Gehe zu → Benutzer → Programme), nicht im systemweiten
-/Applications. Dort fehlt das Schreibrecht, und das Werkzeug meldet dann, daß es sich
-hier nicht ersetzen kann. Von Hand aktualisieren geht immer: neue Fassung laden,
-Ordner ersetzen.
-
 Nötig ist Python 3 mit tkinter (auf dem Mac meist schon vorhanden).
 Für MP3 und M4A zusätzlich ffmpeg (brew install ffmpeg) — WAV geht ohne.
+
+Automatische Aktualisierung
+---------------------------
+Das Werkzeug erneuert sich selbst (Menü → »Neueste Fassung holen«). Das geht nur, wenn
+die Programmdateien in DEINEM Ordner liegen — z. B. »Programme« im Benutzerordner,
+nicht im systemweiten /Applications. Dort fehlt das Schreibrecht, und das Werkzeug
+meldet, daß es sich hier nicht ersetzen kann.
 
 Quelltext: https://github.com/Suilui1/jamman-card-tool
 TXT
