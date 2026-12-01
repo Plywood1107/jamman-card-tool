@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.145.18 — 2026-12-01
+
+### Zurückgenommen: die Spaltenausrichtung
+
+Julius: **„der stand vor dem test mit korrigiertem chinesisch war besser als all das, was
+jetzt passiert"** — richtig. Ich hatte in 3.145.16 und 3.145.17 versucht, die Kopfzeile über
+den Werten auszurichten, und es wurde zweimal schlechter:
+
+- 3.145.16 richtete nur die Kopfzeile in Punkten aus, die Zeilen blieben bei Zeichen.
+- 3.145.17 gab der Kopfzeile Schrift und Einzug der Liste — sie sah dadurch anders aus als
+  vorher (größer), ohne daß die Spalten wirklich besser standen.
+
+**Beides ist vollständig zurückgenommen.** Die Ausrichtung funktioniert wieder wie vor dem
+Umbau: Kopfzeile und Datenzeilen werden von derselben Zeichenrechnung gebaut. Die
+Prüfung, die ich dafür eingebaut hatte, ist ebenfalls entfernt — sie schrieb meine falsche
+Annahme fest.
+
+Sichtbar bleibt nur, was wirklich besser ist: das Fenster hat in **jeder** Sprache dieselbe
+Größe (1021 × 857 statt 857/843 hoch und 1021 breit in Französisch).
+
 ## 3.145.17 — 2026-12-01
 
 ### Behoben: Die Kopfzeile hatte eine andere Schrift und einen anderen Einzug

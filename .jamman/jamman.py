@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.17 (01.12.2026)"
+FASSUNG = "3.145.18 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11581,50 +11581,6 @@ def _pad(text, breite, links=True):
     return text + " " * fehlt if links else " " * fehlt + text
 
 
-def layout_in_pixeln(kopf, felder, schrift_obj):
-    """Kopfzeile UND Datenzeilen auf dieselben Bildpunkt-Spalten setzen.
-
-    Anlaß 1.12.2026: Julius sah im japanischen Fenster die Kopfzeile neben den Werten.
-    Gemessen (Millimeterarbeit, nicht geraten): Die Zeichenrechnung ergibt in Japanisch
-    -15 bis -37 Punkte Abweichung, in Deutsch 0 — weil die Ersatzschrift für Kanji breiter
-    ist als zwei Zeichenzellen, und die Kopfzeile hat in JEDER Spalte Kanji, die Datenzeile
-    nur in einigen. Dieselbe Messung an der Fassung 3.145.12 zeigt denselben Versatz: er ist
-    alt, nicht durch die Prüfungen entstanden.
-
-    Hier bekommt jede Spalte eine Zielstelle in Punkten; aufgefüllt wird mit Leerzeichen,
-    und zwar mit der Zahl, die der Zielstelle am nächsten kommt (ein Leerzeichen ist die
-    kleinste Einheit — deshalb bleibt ein Rest von höchstens einem halben Leerzeichen).
-    """
-    if kopf is None and not felder:
-        return None, []
-    spalten = max([len(kopf or [])] + [len(f) for f in felder])
-    abstand = schrift_obj.measure(" ")
-    start = schrift_obj.measure("  ")
-    breiten = []
-    for spalte in range(spalten):
-        werte = [str(f[spalte]) for f in felder if len(f) > spalte]
-        if kopf and len(kopf) > spalte:
-            werte.append(str(kopf[spalte]))
-        breiten.append(max([schrift_obj.measure(w) for w in werte] or [0]))
-    ziele = [start + sum(breiten[:i]) + abstand * i for i in range(spalten)]
-
-    def setze(werte):
-        zeile = "  "
-        for spalte, wert in enumerate(werte):
-            zeile += str(wert)
-            if spalte == len(werte) - 1:
-                break
-            # nächste Annäherung an die Zielstelle mit Leerzeichen
-            while schrift_obj.measure(zeile) + abstand <= ziele[spalte + 1]:
-                zeile += " "
-            if (abs(schrift_obj.measure(zeile) + abstand - ziele[spalte + 1])
-                    < abs(schrift_obj.measure(zeile) - ziele[spalte + 1])):
-                zeile += " "
-        return zeile
-
-    return (setze(kopf) if kopf else None), [setze(f) for f in felder]
-
-
 def spalten_layout(kopf, felder, mindest=None, schrift_obj=None):
     """Kopfzeile und Datenzeilen der Liste bündig setzen.
 
@@ -11651,12 +11607,6 @@ def spalten_layout(kopf, felder, mindest=None, schrift_obj=None):
         vorgabe = mindest[spalte] if spalte < len(mindest) else 4
         breiten.append(max([vorgabe, *werte]))
     # Die letzte Spalte wird nicht aufgefüllt (dahinter kann noch Text stehen)
-    # Mit Schrift: Kopf und Zeilen gemeinsam in Punkten ausrichten (siehe oben).
-    if schrift_obj is not None:
-        try:
-            return layout_in_pixeln(kopf, felder, schrift_obj)
-        except Exception:
-            pass                        # Rückfall: Zeichenrechnung
     kopfzeile = None
     if kopf is not None:
         teile = []
@@ -17100,12 +17050,13 @@ def gui(karte):
     # Kopfzeile als Variable: sie richtet sich nach denselben Breiten wie die
     # Datenzeilen (20.11.2026).
     kopf_var = tk.StringVar(value="")
-    # NAME GEBEN (1.12.2026): Die Kopfzeile braucht dieselbe Schrift wie die Liste, sonst
-    # stehen ihre Spalten nicht über den Werten. Dafür muß das Widget ansprechbar sein.
-    kopf_widget = tk.Label(fenster, textvariable=kopf_var,
+    # ZURÜCKGENOMMEN (1.12.2026): Ich hatte Schrift und Einzug hier verändert, um die
+    # Spalten auszurichten — Julius: »der stand vor dem test war besser als all das, was
+    # jetzt passiert«. Also wieder wie vorher: Schrift 12, Einzug 14, Ausrichtung durch die
+    # gemeinsame Zeichenrechnung von Kopf- und Datenzeile.
+    tk.Label(fenster, textvariable=kopf_var,
         font=schrift(12), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
-        anchor="w", justify="left")
-    kopf_widget.pack(fill="x", padx=14)
+        anchor="w", justify="left").pack(fill="x", padx=14)
 
     # Suchen und sortieren (17.11.2026: die Liste ließ sich nur in
     # Ordnerreihenfolge ansehen — bei 200 Plätzen zu wenig).
@@ -17796,31 +17747,9 @@ def gui(karte):
         # benutzte 10. Deshalb konnte die Ausrichtung nicht stimmen (Julius: »das stimmt
         # nicht!«). Jetzt liest die Messung die Schrift der Liste und die Kopfzeile bekommt
         # dieselbe; damit können beide nie wieder auseinanderlaufen.
-        _mess_schrift = None
-        try:
-            import tkinter.font as _tkfont
-            _listen_schrift = liste.cget("font")
-            # Die Kopfzeile ist ein Label im Hauptfenster (kopf_widget). Es bekommt dieselbe
-            # Schrift UND denselben linken Einzug wie der Text in der Liste — sonst steht
-            # die ganze Kopfzeile um die Differenz verschoben (Label padx=14, Liste ~2:
-            # Julius sah »das stimmt nicht!«). Der Einzug wird am Widget gemessen.
-            try:
-                kopf_widget.configure(font=_listen_schrift)
-            except (NameError, Exception):
-                pass
-            try:
-                liste.update_idletasks()
-                _kasten = liste.bbox(0)
-                if _kasten:
-                    kopf_widget.configure(padx=_kasten[0])
-            except Exception:
-                pass
-            _mess_schrift = _tkfont.Font(root=fenster, font=_listen_schrift)
-        except Exception:
-            _mess_schrift = None
         kopfzeile, gesetzt = spalten_layout(
             [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"), T("Wdg."),
-             T("Tempo"), T("Rhythmus")], felder, schrift_obj=_mess_schrift)
+             T("Tempo"), T("Rhythmus")], felder)
         try:
             kopf_var.set(kopfzeile or "")
         except Exception:
