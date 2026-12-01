@@ -109,9 +109,70 @@ jobs:
           done
           exit 1
 
+  windows:
+    name: Windows-Installer
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Paketdateien sammeln
+        shell: bash
+        run: |
+          set -e
+          mkdir -p paket
+          cp JamMan-Windows.bat starte-jamman.vbs jamman.ico LICENSE README.de.md README.md paket/
+          cp -R .jamman paket/.jamman
+          cp -R "Hilfe-Help-Aide-Ayuda-帮助" "paket/Hilfe-Help-Aide-Ayuda-帮助"
+          rm -rf paket/.jamman/__pycache__ paket/.jamman/*.log
+      - name: Inno Setup holen
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $datei = "innosetup-7.1.1-x64.exe"
+          $setup = Join-Path $env:TEMP $datei
+          Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/$datei" `
+            -OutFile $setup -UseBasicParsing -TimeoutSec 300
+          Start-Process -FilePath $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+      - name: Installer bauen
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $fassung = (Select-String -Path .jamman/jamman.py -Pattern 'FASSUNG = "([0-9.]+)').Matches[0].Groups[1].Value
+          $iscc = Get-ChildItem "C:\Program Files (x86)","C:\Program Files" -Filter ISCC.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe nicht gefunden" }
+          & $iscc.FullName "/DAppVersion=$fassung" "tools\windows.iss"
+          Get-ChildItem dist-installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jamman-windows-setup
+          path: dist-installer/*.exe
+          retention-days: 3
+
+  macos:
+    name: macOS-Installer
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: DMG bauen
+        run: |
+          sh tools/baue_mac_dmg.sh bau
+          ls -l bau
+      - name: DMG prüfen (anhängen und Inhalt ansehen)
+        run: |
+          set -e
+          hdiutil attach -quiet -nobrowse -mountpoint /tmp/dmg bau/JamMan-Card-Tool-macos.dmg
+          ls -a /tmp/dmg
+          test -x "/tmp/dmg/JamMan Card Tool.app/Contents/MacOS/start" || { echo "Startdatei fehlt"; exit 1; }
+          test -f /tmp/dmg/.jamman/jamman.py || { echo "Programmdateien fehlen"; exit 1; }
+          hdiutil detach -quiet /tmp/dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jamman-macos-dmg
+          path: bau/*.dmg
+          retention-days: 3
+
   veroeffentlichen:
     name: Paket an die Veröffentlichung hängen
-    needs: [deb]
+    needs: [deb, windows, macos]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -126,7 +187,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          for datei in pakete/*.deb; do
+          for datei in pakete/*.deb pakete/*.exe pakete/*.dmg; do
             echo "Hänge $datei an ${{ github.ref_name }}"
             gh release upload "${{ github.ref_name }}" "$datei" --clobber \
               --repo "${{ github.repository }}"
