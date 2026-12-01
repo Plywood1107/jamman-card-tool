@@ -10852,7 +10852,10 @@ def _funktionstest_einzeln(sprachen):
             except subprocess.TimeoutExpired:
                 aus.seek(0)
                 fehler.seek(0)
-                print(T("  [BEFUND] %s: Zeitüberschreitung nach 90 Sekunden") % sprache)
+                # Ohne T(): Das ist eine Meldung des PRÜFLAUFS, keine Bedienoberfläche. Der
+                # Wächter »Texte vollständig übersetzt« verlangt für jedes T() einen
+                # Katalogeintrag — für eine Entwicklerdiagnose ist das unnötig.
+                print("  [BEFUND] %s: Zeitüberschreitung nach 90 Sekunden" % sprache)
                 print(aus.read().decode("utf-8", "replace"), end="")
                 print(fehler.read().decode("utf-8", "replace")[-2000:], end="")
                 gesamt = 1
