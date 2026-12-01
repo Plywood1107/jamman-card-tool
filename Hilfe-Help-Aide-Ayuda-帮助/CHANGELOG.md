@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.145.16 — 2026-12-01
+
+### Behoben: Kopfzeile stand in Japanisch und Chinesisch neben den Werten
+
+Julius: **»das japanisch war vor dem test nicht versetzt«**. Nachgemessen an der Fassung
+**3.145.12** (also VOR allen Änderungen dieses Tages): Die Abweichung zwischen Kopfzeile und
+Datenzeile beträgt in Japanisch **-15 bis -37 Punkte**, in Deutsch 0. Der Versatz ist also
+alt — er ist nur bisher nicht aufgefallen.
+
+Ursache: Die Spalten wurden nach **Zeichen** aufgefüllt. Die Ersatzschrift zeichnet Kanji
+breiter als zwei Zeichenzellen, und die Kopfzeile hat in JEDER Spalte Kanji, die Datenzeile
+nur in einigen — dadurch wandert die Kopfzeile.
+
+Behoben: Kopfzeile und Datenzeilen werden jetzt **gemeinsam in Bildpunkten** ausgerichtet.
+Gemessene Abweichung danach: deutsch/englisch/französisch/italienisch/spanisch/portugiesisch
+**0 Punkte**, japanisch und chinesisch **3 Punkte** (ein halbes Leerzeichen — genauer geht es
+nicht, weil nur ganze Leerzeichen aufgefüllt werden können).
+
+Dazu neu: `jamman_fenster_pruefen.py` mißt diese Abweichung in allen acht Sprachen und
+schlägt über 6 Punkten an.
+
 ## 3.145.15 — 2026-12-01
 
 ### Neu

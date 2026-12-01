@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.15 (01.12.2026)"
+FASSUNG = "3.145.16 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11581,38 +11581,48 @@ def _pad(text, breite, links=True):
     return text + " " * fehlt if links else " " * fehlt + text
 
 
-def kopfzeile_nach_pixeln(kopf, breiten, felder, schrift_obj):
-    """Kopfzeile über den Datenspalten ausrichten — in PIXELN gemessen.
+def layout_in_pixeln(kopf, felder, schrift_obj):
+    """Kopfzeile UND Datenzeilen auf dieselben Bildpunkt-Spalten setzen.
 
-    Anlaß 1.12.2026: Julius sah im chinesischen Fenster einen Versatz zwischen Kopfzeile
-    und Werten. Ursache: Die Kopfzeile wurde nach ZEICHEN aufgefüllt. Chinesische Zeichen
-    belegen in der Ersatzschrift aber nicht genau zwei Zeichenbreiten, und die Kopfzeile
-    hat in JEDER Spalte chinesische Zeichen, die Datenzeile nur in einigen — dadurch
-    wandert die Kopfzeile nach rechts. Hier wird mit der echten Schrift gemessen.
+    Anlaß 1.12.2026: Julius sah im japanischen Fenster die Kopfzeile neben den Werten.
+    Gemessen (Millimeterarbeit, nicht geraten): Die Zeichenrechnung ergibt in Japanisch
+    -15 bis -37 Punkte Abweichung, in Deutsch 0 — weil die Ersatzschrift für Kanji breiter
+    ist als zwei Zeichenzellen, und die Kopfzeile hat in JEDER Spalte Kanji, die Datenzeile
+    nur in einigen. Dieselbe Messung an der Fassung 3.145.12 zeigt denselben Versatz: er ist
+    alt, nicht durch die Prüfungen entstanden.
+
+    Hier bekommt jede Spalte eine Zielstelle in Punkten; aufgefüllt wird mit Leerzeichen,
+    und zwar mit der Zahl, die der Zielstelle am nächsten kommt (ein Leerzeichen ist die
+    kleinste Einheit — deshalb bleibt ein Rest von höchstens einem halben Leerzeichen).
     """
-    if not kopf:
-        return None
-    # Wie die Datenzeilen aufgefüllt werden: je Spalte der längste Wert
-    zellen = []
-    for spalte in range(len(breiten)):
+    if kopf is None and not felder:
+        return None, []
+    spalten = max([len(kopf or [])] + [len(f) for f in felder])
+    abstand = schrift_obj.measure(" ")
+    start = schrift_obj.measure("  ")
+    breiten = []
+    for spalte in range(spalten):
         werte = [str(f[spalte]) for f in felder if len(f) > spalte]
-        zellen.append(max(werte, key=lambda w: schrift_obj.measure(w)) if werte else "")
-    # Zwei Leerzeichen am Anfang, dann je Spalte Zellenbreite + ein Leerzeichen
-    ziel, x = [], schrift_obj.measure("  ")
-    for spalte, breite in enumerate(breiten):
-        ziel.append(x)
-        breite_px = schrift_obj.measure(zellen[spalte].ljust(breite))
-        x += breite_px + schrift_obj.measure(" ")
-    gebaut = "  "
-    for spalte, text in enumerate(kopf):
-        if spalte == len(kopf) - 1:
-            gebaut += str(text)
-            break
-        gebaut += str(text)
-        while schrift_obj.measure(gebaut) < ziel[spalte + 1] - schrift_obj.measure(" "):
-            gebaut += " "
-        gebaut += " "
-    return gebaut
+        if kopf and len(kopf) > spalte:
+            werte.append(str(kopf[spalte]))
+        breiten.append(max([schrift_obj.measure(w) for w in werte] or [0]))
+    ziele = [start + sum(breiten[:i]) + abstand * i for i in range(spalten)]
+
+    def setze(werte):
+        zeile = "  "
+        for spalte, wert in enumerate(werte):
+            zeile += str(wert)
+            if spalte == len(werte) - 1:
+                break
+            # nächste Annäherung an die Zielstelle mit Leerzeichen
+            while schrift_obj.measure(zeile) + abstand <= ziele[spalte + 1]:
+                zeile += " "
+            if (abs(schrift_obj.measure(zeile) + abstand - ziele[spalte + 1])
+                    < abs(schrift_obj.measure(zeile) - ziele[spalte + 1])):
+                zeile += " "
+        return zeile
+
+    return (setze(kopf) if kopf else None), [setze(f) for f in felder]
 
 
 def spalten_layout(kopf, felder, mindest=None, schrift_obj=None):
@@ -11641,13 +11651,14 @@ def spalten_layout(kopf, felder, mindest=None, schrift_obj=None):
         vorgabe = mindest[spalte] if spalte < len(mindest) else 4
         breiten.append(max([vorgabe, *werte]))
     # Die letzte Spalte wird nicht aufgefüllt (dahinter kann noch Text stehen)
-    kopfzeile = None
-    if kopf is not None and schrift_obj is not None:
+    # Mit Schrift: Kopf und Zeilen gemeinsam in Punkten ausrichten (siehe oben).
+    if schrift_obj is not None:
         try:
-            kopfzeile = kopfzeile_nach_pixeln(kopf, breiten, felder, schrift_obj)
+            return layout_in_pixeln(kopf, felder, schrift_obj)
         except Exception:
-            kopfzeile = None
-    if kopfzeile is None and kopf is not None:
+            pass                        # Rückfall: Zeichenrechnung
+    kopfzeile = None
+    if kopf is not None:
         teile = []
         for spalte, text in enumerate(kopf):
             if spalte == len(kopf) - 1:
@@ -17777,8 +17788,8 @@ def gui(karte):
         # Bündig setzen: Breiten nach dem längsten Wert DIESER Sprache
         # (20.11.2026 — vorher standen sie fest im Code und paßten nur deutsch).
         felder = [(r[1], r[2], r[3], r[4], r[5], r[6], r[7]) for r in rohdaten]
-        # Schrift zum Messen: dieselbe, mit der Liste und Kopfzeile gezeichnet werden
-        # (Menlo/Consolas/DejaVu Sans Mono). Ohne Tk bleibt es beim Zeichen-Auffüllen.
+        # Schrift zum Messen: dieselbe, mit der Liste und Kopfzeile gezeichnet werden.
+        # Ohne Tk bleibt es bei der Zeichenrechnung (dann wie früher).
         _mess_schrift = None
         try:
             import tkinter.font as _tkfont
