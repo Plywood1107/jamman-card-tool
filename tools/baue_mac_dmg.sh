@@ -75,10 +75,10 @@ B) Das .dmg — zum Ziehen
 
 Update über eine BESTEHENDE Installation
 ---------------------------------------
-Ist das Programm schon installiert, genügt Doppelklick und Paßwort — die Freigabe
-(Systemeinstellungen → »Dennoch öffnen«) gilt nur für die ERSTE Installation. macOS
-fragt nur dann wieder, wenn das Programm zwischenzeitlich entfernt oder neu geladen
-wurde.
+Das gilt für BEIDE Wege — für das .pkg genauso wie für das .dmg: Ist das Programm schon
+installiert, genügt Doppelklick und Paßwort. Die Freigabe (Systemeinstellungen →
+»Dennoch öffnen«) braucht es nur bei der ERSTEN Installation. macOS fragt nur dann
+wieder, wenn das Programm zwischenzeitlich entfernt oder neu geladen wurde.
 
 Warum das so ist
 ----------------

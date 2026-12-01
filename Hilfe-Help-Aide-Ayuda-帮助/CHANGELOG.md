@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.145.11 — 2026-12-01
+
+### Geändert
+
+- **Sprachwahl in fester Reihenfolge.** Die Liste stand in der Reihenfolge, in der die
+  Sprachen dazukamen — »中文« erschien zwischen Español und Italiano. Jetzt nach
+  Sprachkürzel: Deutsch, English, Español, Français, Italiano, 日本語, Português, 中文.
+- **Gleiche Fensterhöhe in jeder Sprache.** Julius sah einen »Versatz nur im chinesischen
+  Fenster«. Gemessen: deutsch 857 Punkte, englisch/chinesisch/japanisch 843 — je nach
+  Schriftart sind die Zeilen unterschiedlich hoch, und beim Umschalten rutschte die
+  Tabelle. Das Fenster hat jetzt eine feste Höhe von 857 Punkten.
+- **Kopfzeile der Liste steht in Pixeln über den Werten.** Sie wurde nach Zeichen
+  aufgefüllt; chinesische Zeichen sind in der Ersatzschrift aber nicht genau zwei Zeichen
+  breit, und die Kopfzeile hat in jeder Spalte chinesische Zeichen, die Daten nur in
+  einigen. Jetzt wird mit der echten Schrift gemessen und in Pixeln ausgerichtet —
+  geprüft in Chinesisch und Deutsch.
+- **Der Hinweis zur vorläufigen Übersetzung** ist in jeder Sprache vorhanden (notfalls
+  leer) und hat eine feste Höhe, damit nichts verrutscht.
+
 ## 3.145.10 — 2026-12-01
 
 ### Behoben

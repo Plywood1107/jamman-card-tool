@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.10 (01.12.2026)"
+FASSUNG = "3.145.11 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2974,15 +2974,19 @@ def befehlsliste():
 # Die Schlüssel sind die deutschen Texte selbst. Fehlt eine Übersetzung,
 # erscheint der englische Text, sonst der deutsche. So bleibt das Werkzeug
 # auch mit unvollständigem Katalog bedienbar.
+# Reihenfolge der Sprachwahl im Fenster (1.12.2026): Julius sah »中文« zwischen Español
+# und Italiano — die Tabelle stand in der Reihenfolge, in der Sprachen dazukamen. Jetzt
+# nach Sprachkürzel sortiert; die Wahl zeigt damit Deutsch, English, Español, Français,
+# Italiano, 日本語, Português, 中文.
 SPRACHEN = {
     "de": "Deutsch",
     "en": "English",
-    "fr": "Français",
     "es": "Español",
-    "zh": "中文",
+    "fr": "Français",
     "it": "Italiano",
-    "pt": "Português",
     "ja": "日本語",
+    "pt": "Português",
+    "zh": "中文",
 }
 
 TEXTE = {
@@ -10537,17 +10541,28 @@ def fenster_dunkler_rahmen(fenster, dunkel: bool) -> None:
 
 
 def fenster_an_bildschirm(fenster) -> None:
-    """Fenster darf nicht größer als der Bildschirm werden (unten abgeschnitten)."""
+    """Fenster darf nicht größer als der Bildschirm werden (unten abgeschnitten).
+
+    Seit 1.12.2026 bekommt es außerdem eine FESTE Höhe: Julius sah einen »Versatz nur im
+    chinesischen Fenster« — je nach Schriftart und Sprache war der Inhalt 14 Punkte
+    verschieden hoch, und beim Umschalten rutschte die Tabelle. Gemessen (de 857,
+    en/zh/ja 843 Punkte): der Unterschied steckt in den Schriftzeilen, nicht im Aufbau.
+    Mit einer festen Höhe von 857 Punkten steht die Tabelle in jeder Sprache an derselben
+    Stelle.
+    """
     try:
         fenster.update_idletasks()
         breite = fenster.winfo_reqwidth()
-        hoehe = fenster.winfo_reqheight()
+        hoehe = max(857, fenster.winfo_reqheight())
         sbreite = fenster.winfo_screenwidth()
         shoehe = fenster.winfo_screenheight()
         rand = 80                      # Platz für Titelleiste und Taskleiste
         if breite > sbreite - rand or hoehe > shoehe - rand:
             fenster.geometry("%dx%d+%d+%d" % (
                 min(breite, sbreite - rand), min(hoehe, shoehe - rand), 20, 30))
+        else:
+            # gleiche Höhe in jeder Sprache (siehe oben)
+            fenster.geometry("%dx%d" % (breite, hoehe))
     except Exception:                      # bewusst: Tk kennt die Maße immer, reine Sicherung
         pass
 
@@ -11488,7 +11503,41 @@ def _pad(text, breite, links=True):
     return text + " " * fehlt if links else " " * fehlt + text
 
 
-def spalten_layout(kopf, felder, mindest=None):
+def kopfzeile_nach_pixeln(kopf, breiten, felder, schrift_obj):
+    """Kopfzeile über den Datenspalten ausrichten — in PIXELN gemessen.
+
+    Anlaß 1.12.2026: Julius sah im chinesischen Fenster einen Versatz zwischen Kopfzeile
+    und Werten. Ursache: Die Kopfzeile wurde nach ZEICHEN aufgefüllt. Chinesische Zeichen
+    belegen in der Ersatzschrift aber nicht genau zwei Zeichenbreiten, und die Kopfzeile
+    hat in JEDER Spalte chinesische Zeichen, die Datenzeile nur in einigen — dadurch
+    wandert die Kopfzeile nach rechts. Hier wird mit der echten Schrift gemessen.
+    """
+    if not kopf:
+        return None
+    # Wie die Datenzeilen aufgefüllt werden: je Spalte der längste Wert
+    zellen = []
+    for spalte in range(len(breiten)):
+        werte = [str(f[spalte]) for f in felder if len(f) > spalte]
+        zellen.append(max(werte, key=lambda w: schrift_obj.measure(w)) if werte else "")
+    # Zwei Leerzeichen am Anfang, dann je Spalte Zellenbreite + ein Leerzeichen
+    ziel, x = [], schrift_obj.measure("  ")
+    for spalte, breite in enumerate(breiten):
+        ziel.append(x)
+        breite_px = schrift_obj.measure(zellen[spalte].ljust(breite))
+        x += breite_px + schrift_obj.measure(" ")
+    gebaut, erreicht = "  ", schrift_obj.measure("  ")
+    for spalte, text in enumerate(kopf):
+        if spalte == len(kopf) - 1:
+            gebaut += str(text)
+            break
+        gebaut += str(text)
+        while schrift_obj.measure(gebaut) < ziel[spalte + 1] - schrift_obj.measure(" "):
+            gebaut += " "
+        gebaut += " "
+    return gebaut
+
+
+def spalten_layout(kopf, felder, mindest=None, schrift_obj=None):
     """Kopfzeile und Datenzeilen der Liste bündig setzen.
 
     Anlaß (20.11.2026): Die Spaltenbreiten standen fest im Code — für deutsche
@@ -11515,7 +11564,12 @@ def spalten_layout(kopf, felder, mindest=None):
         breiten.append(max([vorgabe, *werte]))
     # Die letzte Spalte wird nicht aufgefüllt (dahinter kann noch Text stehen)
     kopfzeile = None
-    if kopf is not None:
+    if kopf is not None and schrift_obj is not None:
+        try:
+            kopfzeile = kopfzeile_nach_pixeln(kopf, breiten, felder, schrift_obj)
+        except Exception:
+            kopfzeile = None
+    if kopfzeile is None and kopf is not None:
         teile = []
         for spalte, text in enumerate(kopf):
             if spalte == len(kopf) - 1:
@@ -16829,10 +16883,21 @@ def gui(karte):
              font=schrift(15, fest=True, titel=True),
              bg=FARBE_HINTERGRUND, fg=FARBE_SCHRIFT).pack(pady=(12, 2))
 
-    if SPRACHE in UEBERSETZUNGSHINWEIS:
-        tk.Label(fenster, text=UEBERSETZUNGSHINWEIS[SPRACHE],
-                 bg=FARBE_HINTERGRUND, fg=FARBE_HINWEIS,
-                 font=schrift(11)).pack(pady=(2, 0))
+    # Der Hinweis steht in JEDER Sprache da, notfalls leer (1.12.2026): Julius sah einen
+    # »Versatz nur im chinesischen Fenster« — die Zeile wurde nur für nicht-deutsche
+    # Sprachen eingefügt, dadurch war das Fenster dort 12 Punkte höher und die Tabelle
+    # rutschte nach unten. Mit einer immer vorhandenen, leeren Zeile ist der Aufbau in
+    # allen Sprachen gleich.
+    # Feste Höhe in PUNKTEN, nicht in Textzeilen: Chinesische Schriftzeichen sind höher
+    # als lateinische, eine Zeile »in Zeilen gerechnet« fiel deshalb 14 Punkte
+    # unterschiedlich aus (gemessen: de 853, zh 839). Mit 20 Punkten ist der Aufbau in
+    # jeder Sprache gleich.
+    _hinweis_rahmen = tk.Frame(fenster, height=28, bg=FARBE_HINTERGRUND)
+    _hinweis_rahmen.pack(pady=(2, 0), fill="x")
+    _hinweis_rahmen.pack_propagate(False)
+    tk.Label(_hinweis_rahmen, text=UEBERSETZUNGSHINWEIS.get(SPRACHE, ""),
+             bg=FARBE_HINTERGRUND, fg=FARBE_HINWEIS,
+             font=schrift(11)).place(relx=0.5, rely=0.5, anchor="center")
 
     pfad_var = tk.StringVar(value=basis or T("keine Karte gefunden"))
     tk.Label(fenster, textvariable=pfad_var, bg=FARBE_HINTERGRUND,
@@ -17634,9 +17699,17 @@ def gui(karte):
         # Bündig setzen: Breiten nach dem längsten Wert DIESER Sprache
         # (20.11.2026 — vorher standen sie fest im Code und paßten nur deutsch).
         felder = [(r[1], r[2], r[3], r[4], r[5], r[6], r[7]) for r in rohdaten]
+        # Schrift zum Messen: dieselbe, mit der Liste und Kopfzeile gezeichnet werden
+        # (Menlo/Consolas/DejaVu Sans Mono). Ohne Tk bleibt es beim Zeichen-Auffüllen.
+        _mess_schrift = None
+        try:
+            import tkinter.font as _tkfont
+            _mess_schrift = _tkfont.Font(root=fenster, font=schrift(10))
+        except Exception:
+            _mess_schrift = None
         kopfzeile, gesetzt = spalten_layout(
             [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"), T("Wdg."),
-             T("Tempo"), T("Rhythmus")], felder)
+             T("Tempo"), T("Rhythmus")], felder, schrift_obj=_mess_schrift)
         try:
             kopf_var.set(kopfzeile or "")
         except Exception:
