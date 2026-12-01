@@ -74,4 +74,50 @@ rm -f "$DMG"
 hdiutil create -quiet -volname "JamMan Card Tool $FASSUNG" -srcfolder "$INHALT" \
         -ov -format UDZO "$DMG"
 echo "DMG: $DMG ($(du -h "$DMG" | cut -f1))"
-hdiutil imageinfo "$DMG" | grep -E "^Format:|^Total Bytes" | head -2
+
+# PKG: Doppelklick, installiert nach /Applications. Das Bündel sucht die Programmdateien
+# NEBEN sich — deshalb kommt der ganze Ordner »JamMan Card Tool« nach /Applications,
+# nicht die Einzeldateien (die lägen sonst lose zwischen allen Programmen).
+#
+# ASCII-Regel: pkgbuild nimmt den Namen so, wie er dasteht; »ä« im Namen führt zu
+# wirrem Verhalten beim Auspacken. Der Ordnername ist ohne Umlaute — der Name INNEN
+# bleibt »JamMan Card Tool.app«.
+PKGROOT="$ARBEIT/pkgroot"
+ZIELORDNER="$PKGROOT/JamMan Card Tool"
+mkdir -p "$ZIELORDNER"
+# Einzeln kopieren, nicht den ganzen DMG-Inhalt: Die Verknüpfung »Programme« gehört nur
+# ins DMG (dort zieht man), im Paket wäre sie ein Verweis nach /Applications innerhalb
+# des Programmordners. Und mit `ditto --norsrc --noextattr` entstehen keine
+# AppleDouble-Dateien — die lagen beim ersten Bau als »._LICENSE« im Paket.
+for eintrag in ".jamman" "JamMan Card Tool.app" "JamMan-macOS.command" "LICENSE" \
+               "README.de.md" "README.md" "Hilfe-Help-Aide-Ayuda-帮助" "So installieren.txt"; do
+    ditto --norsrc --noextattr "$INHALT/$eintrag" "$ZIELORDNER/$eintrag"
+done
+find "$PKGROOT" \( -name ".DS_Store" -o -name "._*" \) -delete 2>/dev/null || true
+# Nachinstallationsskript: pkgbuild legt zu JEDER Datei ein »._«-Gegenstück an, weil
+# macOS auf allem das erweiterte Attribut com.apple.provenance führt (gemessen: auch auf
+# einer frisch angelegten Textdatei). Die Dateien sind unsichtbar, sollen aber nicht im
+# Programmordner liegen bleiben — hier werden sie entfernt, und die Startdateien bekommen
+# ihr Ausführungsrecht (pkgbuild nimmt es mit, aber doppelt hält besser).
+SKRIPTE="$ARBEIT/scripts"
+mkdir -p "$SKRIPTE"
+cat > "$SKRIPTE/postinstall" <<'POST'
+#!/bin/sh
+# $3 ist der Installationsort (/Applications)
+ZIEL="$3/JamMan Card Tool"
+[ -d "$ZIEL" ] || ZIEL="/Applications/JamMan Card Tool"
+find "$ZIEL" \( -name "._*" -o -name ".DS_Store" \) -delete 2>/dev/null || true
+chmod +x "$ZIEL/JamMan-macOS.command" 2>/dev/null || true
+chmod +x "$ZIEL/JamMan Card Tool.app/Contents/MacOS/start" 2>/dev/null || true
+exit 0
+POST
+chmod 755 "$SKRIPTE/postinstall"
+
+PKG="$ZIEL/JamMan-Card-Tool-macos.pkg"
+rm -f "$PKG"
+pkgbuild --quiet --root "$PKGROOT" --scripts "$SKRIPTE" \
+         --identifier de.juliusk.jamman-card-tool \
+         --version "$FASSUNG" --install-location /Applications "$PKG"
+echo "PKG: $PKG ($(du -h "$PKG" | cut -f1))"
+echo "PKG-Inhalt (Auszug):"
+pkgutil --payload-files "$PKG" | head -6

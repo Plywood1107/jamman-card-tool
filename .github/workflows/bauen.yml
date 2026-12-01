@@ -152,22 +152,32 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
-      - name: DMG bauen
+      - name: DMG und PKG bauen
         run: |
           sh tools/baue_mac_dmg.sh bau
           ls -l bau
-      - name: DMG prüfen (anhängen und Inhalt ansehen)
+      - name: Beide Pakete prüfen
         run: |
           set -e
+          # DMG: anhängen und hinsehen
           hdiutil attach -quiet -nobrowse -mountpoint /tmp/dmg bau/JamMan-Card-Tool-macos.dmg
           ls -a /tmp/dmg
           test -x "/tmp/dmg/JamMan Card Tool.app/Contents/MacOS/start" || { echo "Startdatei fehlt"; exit 1; }
           test -f /tmp/dmg/.jamman/jamman.py || { echo "Programmdateien fehlen"; exit 1; }
+          test -f "/tmp/dmg/So installieren.txt" || { echo "Anleitung fehlt"; exit 1; }
           hdiutil detach -quiet /tmp/dmg
+          # PKG: auspacken und dieselben Punkte prüfen
+          pkgutil --expand-full bau/JamMan-Card-Tool-macos.pkg /tmp/pkg
+          test -f "/tmp/pkg/Payload/JamMan Card Tool/.jamman/jamman.py" || { echo "PKG: Programmdateien fehlen"; exit 1; }
+          test -x "/tmp/pkg/Payload/JamMan Card Tool/JamMan Card Tool.app/Contents/MacOS/start" || { echo "PKG: Startdatei fehlt"; exit 1; }
+          test -f "/tmp/pkg/Scripts/postinstall" || { echo "PKG: postinstall fehlt"; exit 1; }
+          echo "DMG und PKG in Ordnung"
       - uses: actions/upload-artifact@v4
         with:
-          name: jamman-macos-dmg
-          path: bau/*.dmg
+          name: jamman-macos-pakete
+          path: |
+            bau/*.dmg
+            bau/*.pkg
           retention-days: 3
 
   veroeffentlichen:
@@ -187,7 +197,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          for datei in pakete/*.deb pakete/*.exe pakete/*.dmg; do
+          for datei in pakete/*.deb pakete/*.exe pakete/*.dmg pakete/*.pkg; do
             echo "Hänge $datei an ${{ github.ref_name }}"
             gh release upload "${{ github.ref_name }}" "$datei" --clobber \
               --repo "${{ github.repository }}"
