@@ -86,18 +86,28 @@ jobs:
           gpg --batch --yes --digest-algo SHA256 --default-key "$FPR" \
               --armor --detach-sign --output Release.gpg Release
           gpg --verify InRelease
-      - name: In den Zweig »apt« schieben
+      - name: In den Ordner »docs/apt« schieben
+        # NICHT in einen eigenen Zweig: Dieses Repository liefert unter
+        # suilui1.github.io/jamman-card-tool/ bereits die Werkzeugseite aus »docs/« aus.
+        # Ein anderer Pages-Zweig würde sie abschalten. Die Paketquelle liegt deshalb
+        # daneben in »docs/apt/« — erreichbar unter …/jamman-card-tool/apt/.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          cd repo
-          git init -q -b apt .
           git config user.name "Bau-Automat"
           git config user.email "bau@julius-k.de"
-          git add -A
+          rm -rf docs/apt
+          mkdir -p docs/apt
+          cp -R repo/. docs/apt/
+          git add docs/apt
+          git diff --cached --quiet && { echo "keine Änderung"; exit 0; }
           git commit -q -m "Paketquelle: ${{ github.ref_name }}"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" apt
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            echo "Zweiter Versuch nach Abweichung"; git pull --rebase -q origin main || true
+          done
+          exit 1
 
   veroeffentlichen:
     name: Paket an die Veröffentlichung hängen
