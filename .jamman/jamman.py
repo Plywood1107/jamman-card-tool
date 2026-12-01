@@ -19647,6 +19647,13 @@ def _absturz_protokoll(fehler):
             datei.write(text)
     except OSError:
         pfad = ""
+    # KEIN FENSTER WÄHREND PRÜFUNGEN (1.12.2026): Julius hat während meiner Testläufe
+    # mehrfach »Das Werkzeug wurde unerwartet beendet« weggeklickt — jeder absichtlich
+    # herbeigeführte Fehler (schreibgeschützte Datei) legte ihm ein Fenster auf den
+    # Bildschirm. Mit JAMMAN_KEIN_DIALOG=1 wird nur protokolliert; die Prüfskripte setzen
+    # die Kennzeichnung selbst.
+    if os.environ.get("JAMMAN_KEIN_DIALOG"):
+        return pfad
     try:
         from tkinter import messagebox
         messagebox.showerror(
