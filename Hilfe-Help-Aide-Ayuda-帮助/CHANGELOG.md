@@ -9,6 +9,9 @@
   Gemessen: alte Rechnung → deutsch 833, englisch/japanisch/chinesisch 819 hoch, französisch
   1021 breit; mit dem Fix alle 1021 × 857. Damit ist belegt, daß die Prüfung den Versatz
   wirklich sieht — und daß Wegklicken von Fenstern das Ergebnis nicht beeinflußt.
+- **Die Fensteraufnahmen sind freiwillig.** Ein Prüflauf darf dem Nutzer keine Fenster auf
+  den Bildschirm legen: `werkzeuge/jamman_fenster_pruefen.py` prüft die Reihenfolge immer,
+  die acht Aufnahmen nur mit `--mit-fenster`. `pruefen.sh` ruft sie ohne auf.
 
 ## 3.145.14 — 2026-12-01
 
