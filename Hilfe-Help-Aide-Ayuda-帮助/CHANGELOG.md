@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.145.25 — 2026-12-01
+
+### Der Hinweis zu übersehenen Ordnern lag über der Liste
+
+Julius: **»nach import von intern ins hauptfenster, fehlen infos im hauptfenster«**.
+
+Die Meldung »Achtung: Patch200 wird vom Pedal nicht gelesen …« wurde in **denselben Rahmen
+gepackt wie die Liste**. Dadurch nahm sie der Liste den Platz weg und stand als helle Fläche
+rechts über den Spalten — Dauer, Stoppart, Wiedergabe und Tempo waren nicht mehr zu sehen.
+
+Jetzt steht der Hinweis **über** der Liste (`before=rahmen`), als schmale Zeile in der Breite
+seines Textes. Geprüft mit einer Karte, die einen Ordner `Patch200` enthält: die Meldung
+steht darüber, und alle sieben Spalten sind sichtbar.
+
 ## 3.145.24 — 2026-12-01
 
 ### Zwei Meldungen von Julius, beide behoben

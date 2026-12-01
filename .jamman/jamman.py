@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.24 (01.12.2026)"
+FASSUNG = "3.145.25 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -17435,10 +17435,15 @@ def gui(karte):
         _namen = ", ".join(n for n, _ in _uebersehen[:4])
         if len(_uebersehen) > 4:
             _namen += " …"
-        tk.Label(rahmen, text=T("Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen "
-                                "brauchen genau zwei Ziffern.") % _namen,
+        # NICHT in den Listenrahmen (1.12.2026): Julius — »nach import von intern ins
+        # hauptfenster, fehlen infos im hauptfenster«. Der Hinweis wurde in denselben
+        # Rahmen gepackt wie die Liste und nahm ihr den Platz weg; er stand als helle
+        # Fläche rechts über den Spalten. Jetzt steht er ÜBER der Liste (before=rahmen).
+        tk.Label(fenster, text=T("Achtung: %s wird vom Pedal nicht gelesen — Ordnernamen "
+                                 "brauchen genau zwei Ziffern.") % _namen,
                  bg=FARBE_HINWEIS_FLAECHE, fg=FARBE_HINWEIS,
-                 font=schrift(9), wraplength=900, justify="left").pack(anchor="w", pady=(0, 6))
+                 font=schrift(9), wraplength=900, justify="left").pack(
+                     anchor="w", padx=14, pady=(0, 6), before=rahmen)
 
     zustand = {"basis": basis, "nummern": [], "spieler": None,
                "temp": None, "start": 0.0, "dauer": 0.0,
