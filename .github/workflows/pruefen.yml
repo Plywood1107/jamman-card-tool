@@ -24,6 +24,9 @@ jobs:
   selbsttest:
     name: Selbsttest (Tk unter xvfb)
     runs-on: ubuntu-latest
+    # Notbremse: Fünf Sprachen × 90 s sind 8 Minuten. Hängt doch etwas, ist nach
+    # 12 Minuten Schluß statt nach Stunden (1.12.2026).
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

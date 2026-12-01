@@ -10832,10 +10832,24 @@ def _funktionstest_einzeln(sprachen):
     umgebung = dict(os.environ)
     umgebung["JAMMAN_FENSTERTEST_EINZELN"] = "1"
     for sprache in sprachen:
-        lauf = subprocess.run(
-            [sys.executable, os.path.abspath(__file__),
-             "funktionstest", "--sprache", sprache],
-            capture_output=True, text=True, env=umgebung, timeout=300)
+        # ZEITGRENZE FÄNGT SELBST (1.12.2026): Bisher lief subprocess.run mit
+        # timeout=300, aber die Zeitüberschreitung wurde nicht abgefangen — im Bau
+        # hing der Auftrag dadurch 25 Minuten ohne eine Zeile Ausgabe (Julius:
+        # »ist der hänger gelöst?«). Jetzt: kürzere Frist, Ausgabe wird auch bei
+        # Überschreitung gezeigt, und der Lauf gilt als Befund.
+        try:
+            lauf = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 "funktionstest", "--sprache", sprache],
+                capture_output=True, text=True, env=umgebung, timeout=90)
+        except subprocess.TimeoutExpired as zu_spaet:
+            print(T("  [BEFUND] %s: Zeitüberschreitung nach 90 Sekunden") % sprache)
+            for teil in (zu_spaet.stdout, zu_spaet.stderr):
+                if teil:
+                    text = teil.decode("utf-8", "replace") if isinstance(teil, bytes) else teil
+                    print(text, end="")
+            gesamt = 1
+            continue
         if lauf.stdout:
             print(lauf.stdout, end="")
         if lauf.stderr:
