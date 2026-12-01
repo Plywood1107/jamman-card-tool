@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.145.12 — 2026-12-01
+
+### Geändert
+
+- **Reihenfolge der Sprachwahl nach Vorgabe:** Deutsch, English, Français, Italiano,
+  Español, Português, 日本語, 中文 (Julius: »jamman-de,en,fr,it,esp,pt,jp,cn«). Vorher
+  stand 中文 zwischen Español und Italiano, danach war sie alphabetisch sortiert — beides
+  nicht seine Reihenfolge.
+
 ## 3.145.11 — 2026-12-01
 
 ### Geändert

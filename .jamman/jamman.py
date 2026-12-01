@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.11 (01.12.2026)"
+FASSUNG = "3.145.12 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2974,18 +2974,18 @@ def befehlsliste():
 # Die Schlüssel sind die deutschen Texte selbst. Fehlt eine Übersetzung,
 # erscheint der englische Text, sonst der deutsche. So bleibt das Werkzeug
 # auch mit unvollständigem Katalog bedienbar.
-# Reihenfolge der Sprachwahl im Fenster (1.12.2026): Julius sah »中文« zwischen Español
-# und Italiano — die Tabelle stand in der Reihenfolge, in der Sprachen dazukamen. Jetzt
-# nach Sprachkürzel sortiert; die Wahl zeigt damit Deutsch, English, Español, Français,
-# Italiano, 日本語, Português, 中文.
+# Reihenfolge der Sprachwahl im Fenster (1.12.2026): Julius' Vorgabe —
+# »jamman-de,en,fr,it,esp,pt,jp,cn«. Erst die westeuropäischen in seiner Reihenfolge,
+# dann Japanisch, dann Chinesisch. (Vorher stand 中文 zwischen Español und Italiano, danach
+# hatte ich alphabetisch sortiert — beides nicht seine Reihenfolge.)
 SPRACHEN = {
     "de": "Deutsch",
     "en": "English",
-    "es": "Español",
     "fr": "Français",
     "it": "Italiano",
-    "ja": "日本語",
+    "es": "Español",
     "pt": "Português",
+    "ja": "日本語",
     "zh": "中文",
 }
 
