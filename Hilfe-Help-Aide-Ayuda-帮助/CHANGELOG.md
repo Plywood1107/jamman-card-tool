@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.145.21 — 2026-12-01
+
+### Kopfzeile: nach dem Füllen gezeichnet, mit dem echten Ursprung
+
+Julius: **»japanische bilder habe ich bei deinen schnelltests nie gesehen, nur chinesisch
+und die waren korrekt, es ist immer noch falsch … teste nur japanisch«**.
+
+Zwei Fehler, beide erst mit **seinen** Patch-Namen sichtbar (die Spaltenbreiten richten sich
+nach dem längsten Wert, „Bamboo-Sampler-Drum-plus"):
+
+1. Die Kopfzeile wurde gezeichnet, als die **Liste noch leer** war — `liste.get(0)` war `''`,
+   `liste.bbox(0)` war `None`. Damit fehlte die Bezugsstelle, und die Wörter landeten
+   daneben.
+2. Der **Ursprung der Liste** gegenüber der Leinwand fehlte: Die Liste sitzt 14 Punkte
+   weiter rechts (Einzug des Rahmens). Gemessen sind das `liste.winfo_rootx()` minus
+   `leinwand.winfo_rootx()`.
+
+Jetzt wird die Kopfzeile **250 ms nach dem Füllen** gezeichnet, und die Stelle kommt aus
+`liste.bbox(0)[0]` **plus** dem Abstand der beiden Widgets. Geprüft mit einer Karte aus
+seinen Namen: `名前` über `NUX-trance-bass-26`, `長さ` über `0:34.0`, `停止方法` über `終端`,
+`再生` über `ループ`, `テンポ` über `120 BPM`.
+
+**Prüfkarten:** `werkzeuge/demo_karte.py --echt` erzeugt eine Karte mit seinen Namen (nur
+für Prüfungen). Veröffentlichte Bilder nutzen weiter Beispielnamen — echte Patch-Namen
+dürfen nicht auf die Seite (AGENTS.md, 23.11.2026).
+
 ## 3.145.20 — 2026-12-01
 
 ### Die Kopfzeile wird gezeichnet, nicht gepolstert

@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.20 (01.12.2026)"
+FASSUNG = "3.145.21 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11564,6 +11564,90 @@ def _pad(text, breite, links=True):
     return text + " " * fehlt if links else " " * fehlt + text
 
 
+def _zeichne_kopf_wirklich(leinwand, liste, kopf, kopf_schriftart):
+    """Kopfwörter über die WERTE zeichnen — Quelle ist die gefüllte Liste selbst.
+
+    Anlaß 1.12.2026: Julius' Karte hat lange Namen ("Bamboo-Sampler-Drum-plus"). Die
+    Kopfwörter lagen neben den Werten, weil (a) die Liste beim Zeichnen noch leer war und
+    (b) der Versatz der Liste gegenüber der Leinwand fehlte. Beides ist hier behoben:
+    gelesen wird liste.get(0), und der Ursprung kommt aus bbox(0) plus dem Abstand der
+    beiden Widgets.
+    """
+    try:
+        import tkinter.font as _tkfont
+        leinwand.delete("all")
+        liste.update_idletasks()
+        if liste.size() == 0:
+            return
+        zeile = liste.get(0)
+        kasten = liste.bbox(0)
+        if not zeile or not kasten:
+            return
+        start = (liste.winfo_rootx() - leinwand.winfo_rootx()) + kasten[0]
+        schrift_liste = _tkfont.Font(root=leinwand, font=liste.cget("font"))
+        schrift_kopf = _tkfont.Font(root=leinwand, font=kopf_schriftart)
+        # Zielstellen: jedes zweite Leerzeichen-Paar trennt die Spalten
+        import re as _re
+        stuecke = [m for m in _re.split(r"\s{2,}", zeile.strip()) if m]
+        ziele, pos = [], 0
+        for stueck in stuecke:
+            stelle = zeile.find(stueck, pos)
+            if stelle < 0:
+                continue
+            ziele.append(start + schrift_liste.measure(zeile[:stelle]))
+            pos = stelle + len(stueck)
+        hoehe = int(leinwand.cget("height"))
+        for nummer, wort in enumerate(str(w) for w in kopf):
+            if nummer >= len(ziele):
+                break
+            leinwand.create_text(ziele[nummer], hoehe // 2, anchor="w", text=wort,
+                                 fill=FARBE_LEISE, font=schrift_kopf)
+    except Exception:
+        pass
+
+
+def _zeichne_kopf_wirklich(leinwand, liste, kopf, kopf_schriftart):
+    """Kopfwörter über die WERTE zeichnen — Quelle ist die gefüllte Liste selbst.
+
+    Anlaß 1.12.2026: Julius' Karte hat lange Namen ("Bamboo-Sampler-Drum-plus"). Die
+    Kopfwörter lagen neben den Werten, weil (a) die Liste beim Zeichnen noch leer war und
+    (b) der Versatz der Liste gegenüber der Leinwand fehlte. Beides ist hier behoben:
+    gelesen wird liste.get(0), und der Ursprung kommt aus bbox(0) plus dem Abstand der
+    beiden Widgets.
+    """
+    try:
+        import tkinter.font as _tkfont
+        leinwand.delete("all")
+        liste.update_idletasks()
+        if liste.size() == 0:
+            return
+        zeile = liste.get(0)
+        kasten = liste.bbox(0)
+        if not zeile or not kasten:
+            return
+        start = (liste.winfo_rootx() - leinwand.winfo_rootx()) + kasten[0]
+        schrift_liste = _tkfont.Font(root=leinwand, font=liste.cget("font"))
+        schrift_kopf = _tkfont.Font(root=leinwand, font=kopf_schriftart)
+        # Zielstellen: jedes zweite Leerzeichen-Paar trennt die Spalten
+        import re as _re
+        stuecke = [m for m in _re.split(r"\s{2,}", zeile.strip()) if m]
+        ziele, pos = [], 0
+        for stueck in stuecke:
+            stelle = zeile.find(stueck, pos)
+            if stelle < 0:
+                continue
+            ziele.append(start + schrift_liste.measure(zeile[:stelle]))
+            pos = stelle + len(stueck)
+        hoehe = int(leinwand.cget("height"))
+        for nummer, wort in enumerate(str(w) for w in kopf):
+            if nummer >= len(ziele):
+                break
+            leinwand.create_text(ziele[nummer], hoehe // 2, anchor="w", text=wort,
+                                 fill=FARBE_LEISE, font=schrift_kopf)
+    except Exception:
+        pass
+
+
 def _zeichne_kopf(leinwand, liste, datenzeile, werte, kopf, kopf_schrift, liste_schrift):
     """Kopfwörter genau über ihre Spalten zeichnen — ohne Leerzeichen-Rechnung.
 
@@ -17820,19 +17904,17 @@ def gui(karte):
             kopf_var.set(kopfzeile or "")
         except Exception:
             pass
-        # Kopfwörter an die gemessenen Spaltenstellen zeichnen (siehe oben).
+        # Kopfzeile erst zeichnen, wenn die Liste gefüllt ist (1.12.2026): Beim Bau ist die
+        # Listbox noch leer (liste.get(0) == "", bbox(0) == None) — deshalb lagen die
+        # Kopfwörter 130 Punkte neben den Werten. Jetzt wird nach dem Füllen gezeichnet.
         try:
-            _zeichne_kopf(kopf_leinwand, liste, gesetzt[0] if gesetzt else "",
-                          felder[0] if felder else (),
-                          [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"),
-                           T("Wdg."), T("Tempo"), T("Rhythmus")],
-                          _kopf_schrift, _liste_schrift_obj)
-        except Exception as _fehler:
-            try:
-                kopf_leinwand.create_text(8, 12, anchor="w", text=kopfzeile or "",
-                                          fill=FARBE_LEISE, font=schrift(12))
-            except Exception:
-                pass
+            kopf_leinwand._kopf_zeichnen = lambda: _zeichne_kopf_wirklich(
+                kopf_leinwand, liste, [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"),
+                                      T("Wdg."), T("Tempo"), T("Rhythmus")],
+                schrift(12))
+            fenster.after(250, kopf_leinwand._kopf_zeichnen)
+        except Exception:
+            pass
         for (nummer, name, _pname, _dauer, _stop, _wdg, _tempo, _rhy, marke,
              dauer, bpm, rueck, hat_ton), zeile in zip(rohdaten, gesetzt):
             zeilen.append({"text": zeile + marke, "nummer": nummer, "name": name,
