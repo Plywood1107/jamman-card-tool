@@ -16556,6 +16556,12 @@ def gui(karte):
         tkinter darf nur aus dem Hauptlauf angesprochen werden. Der
         Hauptlauf fragt stattdessen alle 300 ms nach.
         """
+        # KEIN Netz im Selbsttest (1.12.2026): Seit die Selbstaktualisierung Vorgabe ist,
+        # lud der Funktionstest im Bau eine neue Fassung und hing danach. Ein Test darf
+        # nicht das Programm ändern, das er prüft.
+        import os as _os
+        if _os.environ.get("JAMMAN_KEIN_UPDATE") == "1" or _os.environ.get("CI"):
+            return
         if einstellung_lesen("update_pruefung", "ja") == "nein":
             return
         heute = datetime.now().strftime("%Y-%m-%d")

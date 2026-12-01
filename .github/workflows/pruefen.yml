@@ -35,7 +35,10 @@ jobs:
           sudo apt-get install -y python3-tk xvfb
       - name: Selbsttest in fünf Sprachen
         run: |
-          xvfb-run -a python3 .jamman/jamman.py funktionstest --alle-sprachen
+          # JAMMAN_KEIN_UPDATE: Der Funktionstest darf nicht die Fassung ersetzen, die er
+          # gerade prüft (1.12.2026: der Auftrag hing, nachdem die Selbstaktualisierung
+          # Vorgabe wurde).
+          JAMMAN_KEIN_UPDATE=1 xvfb-run -a python3 .jamman/jamman.py funktionstest --alle-sprachen
       - name: Protokoll bei Befund mitgeben
         if: failure()
         run: cat .jamman/jamman-fehler.log || true
