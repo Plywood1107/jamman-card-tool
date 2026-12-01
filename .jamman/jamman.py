@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.27 (01.12.2026)"
+FASSUNG = "3.145.28 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10285,13 +10285,6 @@ def FELD(master, **angaben):
     return RundesFeld(master, **angaben)
 
 
-def _felder_unbenutzt(master, **angaben):
-    import tkinter.ttk as ttk
-
-    sauber = {k: v for k, v in angaben.items() if k in FELD_ERLAUBT}
-    return ttk.Entry(master, **sauber)
-
-
 def stil_setzen(fenster):
     """Dunkles, flaches Thema für ttk — einmal je Hauptfenster."""
     import tkinter.ttk as ttk
@@ -10451,15 +10444,6 @@ def sprache_umschalten(code):
     """Sprache wechseln und merken (prüfbar, ohne Fenster)."""
     einstellung_schreiben("sprache", code)
     sprache_setzen(code)
-
-
-def darstellung_umschalten(schluessel):
-    """Farbsatz wechseln und merken. „automatisch" heißt: nach der Uhrzeit."""
-    einstellung_schreiben("darstellung", schluessel)
-    if schluessel == "automatisch":
-        farbsatz_setzen(farbsatz_nach_uhrzeit())
-    else:
-        farbsatz_setzen(schluessel)
 
 
 def farbsatz_anwenden(fenster):
@@ -11567,82 +11551,6 @@ def _pad(text, breite, links=True):
     return text + " " * fehlt if links else " " * fehlt + text
 
 
-
-
-def _zeichne_kopf_wirklich(leinwand, liste, kopf, kopf_schriftart):
-    """Kopfwörter über die WERTE zeichnen — Quelle ist die gefüllte Liste selbst.
-
-    Anlaß 1.12.2026: Julius' Karte hat lange Namen ("Bamboo-Sampler-Drum-plus"). Die
-    Kopfwörter lagen neben den Werten, weil (a) die Liste beim Zeichnen noch leer war und
-    (b) der Versatz der Liste gegenüber der Leinwand fehlte. Beides ist hier behoben:
-    gelesen wird liste.get(0), und der Ursprung kommt aus bbox(0) plus dem Abstand der
-    beiden Widgets.
-    """
-    try:
-        import tkinter.font as _tkfont
-        leinwand.delete("all")
-        liste.update_idletasks()
-        if liste.size() == 0:
-            return
-        zeile = liste.get(0)
-        kasten = liste.bbox(0)
-        if not zeile or not kasten:
-            return
-        start = (liste.winfo_rootx() - leinwand.winfo_rootx()) + kasten[0]
-        schrift_liste = _tkfont.Font(root=leinwand, font=liste.cget("font"))
-        schrift_kopf = _tkfont.Font(root=leinwand, font=kopf_schriftart)
-        # Zielstellen: jedes zweite Leerzeichen-Paar trennt die Spalten
-        import re as _re
-        stuecke = [m for m in _re.split(r"\s{2,}", zeile.strip()) if m]
-        ziele, pos = [], 0
-        for stueck in stuecke:
-            stelle = zeile.find(stueck, pos)
-            if stelle < 0:
-                continue
-            ziele.append(start + schrift_liste.measure(zeile[:stelle]))
-            pos = stelle + len(stueck)
-        hoehe = int(leinwand.cget("height"))
-        for nummer, wort in enumerate(str(w) for w in kopf):
-            if nummer >= len(ziele):
-                break
-            leinwand.create_text(ziele[nummer], hoehe // 2, anchor="w", text=wort,
-                                 fill=FARBE_LEISE, font=schrift_kopf)
-    except Exception:
-        pass
-
-
-def _zeichne_kopf(leinwand, liste, datenzeile, werte, kopf, kopf_schrift, liste_schrift):
-    """Kopfwörter genau über ihre Spalten zeichnen — ohne Leerzeichen-Rechnung.
-
-    Quelle der Zielstellen ist die FERTIGE Datenzeile, gemessen mit der LISTENSCHRIFT
-    (die Schrift, mit der die Liste zeichnet). Der Einzug kommt aus dem Listbox selbst
-    (liste.bbox(0)[0]) — nicht aus einer Annahme. Jedes Kopfwort wird an seine Stelle
-    gezeichnet, mit seiner eigenen Schrift.
-    """
-    leinwand.delete("all")
-    if not datenzeile or not werte:
-        return
-    start = 4
-    try:
-        liste.update_idletasks()
-        kasten = liste.bbox(0)
-        if kasten:
-            start = kasten[0]
-    except Exception:
-        pass
-    ziele, pos = [], 0
-    for wort in (str(w) for w in werte):
-        stelle = datenzeile.find(wort, pos)
-        if stelle < 0:
-            continue
-        ziele.append(start + liste_schrift.measure(datenzeile[:stelle]))
-        pos = stelle + len(wort)
-    hoehe = int(leinwand.cget("height"))
-    for nummer, wort in enumerate(str(w) for w in kopf):
-        if nummer >= len(ziele):
-            break
-        leinwand.create_text(ziele[nummer], hoehe // 2, anchor="w", text=wort,
-                             fill=FARBE_LEISE, font=kopf_schrift)
 
 
 def spalten_layout(kopf, felder, mindest=None, schrift_obj=None,

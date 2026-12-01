@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.145.28 — 2026-12-01
+
+### Aufgeräumt
+
+Zwei ungenutzte Funktionen entfernt (`darstellung_umschalten`, `_felder_unbenutzt`) — der
+Schnittstellen-Prüfer hatte sie gemeldet. Keine sichtbare Änderung.
+
 ## 3.145.27 — 2026-12-01
 
 ### USB-Fehler behoben, Spalten auf den Stand vor dem Test zurück
