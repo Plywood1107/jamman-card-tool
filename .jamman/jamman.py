@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.12 (01.12.2026)"
+FASSUNG = "3.145.13 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2705,6 +2705,7 @@ def befehl_aendern(basis, nummer, schreiben, stopp=None, rhythmus=None,
                    gain=None, normieren=False, begrenzen=True, melden=None):
     """Einstellungen eines vorhandenen Patches ändern."""
     alle = dict((n, pf) for n, _, pf in patches(basis))
+    nummer = als_patch_nummer(nummer)
     if nummer not in alle:
         raise SystemExit(T("Fehler: Patch%d gibt es nicht.") % nummer)
     pfad = alle[nummer]
@@ -9183,7 +9184,7 @@ def befehl_alle_normieren(basis, schreiben, ziel_rms_db=-18.0, grenze_db=-1.0,
     return geaendert, schon_gut
 
 
-def befehl_zuruecknehmen_alle(basis, aus, schreiben, wurzel=None):
+def befehl_zuruecknehmen_alle(basis, aus, schreiben, wurzel=None, nur=None):
     """Alle Patches aus einer Sicherung zurückholen.
 
     Für den Fall, dass eine Sammelaktion (z. B. alle normieren) rückgängig
@@ -9194,6 +9195,8 @@ def befehl_zuruecknehmen_alle(basis, aus, schreiben, wurzel=None):
         raise SystemExit(T("Fehler: Sicherungsordner '%s' gibt es nicht.") % quelle)
     vorhanden = sorted(d for d in os.listdir(quelle)
                        if re.fullmatch(r"Patch\d+", d))
+    if nur:
+        vorhanden = [d for d in vorhanden if d == nur]
     if not vorhanden:
         raise SystemExit(T("Fehler: in '%s' liegen keine Patch-Ordner.") % quelle)
     auf_der_karte = [name for _, name, _ in patches(basis)]
@@ -9231,6 +9234,7 @@ def befehl_zuruecknehmen_einstellungen(basis, nummer, schreiben, quelle, wurzel=
     (19.11.2026).
     """
     alle = dict((n, pf) for n, _, pf in patches(basis))
+    nummer = als_patch_nummer(nummer)
     if nummer not in alle:
         raise SystemExit(T("Fehler: Patch%d gibt es nicht.") % nummer)
     ziel = alle[nummer]
@@ -9253,6 +9257,20 @@ def befehl_zuruecknehmen_einstellungen(basis, nummer, schreiben, quelle, wurzel=
     return quelle
 
 
+def als_patch_nummer(angabe):
+    """Patch-Angabe in eine Zahl übersetzen — »7«, 7, »Patch07«, »patch7«.
+
+    Anlaß 1.12.2026 (von der neuen Ablaufprüfung gefunden): Die Befehle erwarten eine Zahl,
+    die Befehlszeile gibt aber TEXT weiter. »zuruecknehmen --patch 7« verglich deshalb
+    »7« mit dem Schlüssel 7 und brach mit »Fehler: Patch7 gibt es nicht« ab, während
+    »loeschen --patch 7« funktionierte. Jetzt nehmen alle dieselbe Form an.
+    """
+    text = str(angabe).strip()
+    if text.lower().startswith("patch"):
+        text = text[5:]
+    return int(text) if text.isdigit() else None
+
+
 def befehl_zuruecknehmen(basis, nummer, schreiben, wurzel=None, aus=None):
     """Holt eine frühere Fassung eines Patches aus der Sicherung zurück.
 
@@ -9260,7 +9278,34 @@ def befehl_zuruecknehmen(basis, nummer, schreiben, wurzel=None, aus=None):
     das nur über die Sicherung, die dabei angelegt wurde.
     """
     alle = dict((n, pf) for n, _, pf in patches(basis))
+    nummer = als_patch_nummer(nummer)
     if nummer not in alle:
+        # NICHT vorhanden — vielleicht in der Sicherung (1.12.2026): Die Ablaufprüfung
+        # wollte einen GELÖSCHTEN Patch einzeln zurückholen und bekam »Patch7 gibt es
+        # nicht«. In der Sicherung liegt eine Ebene mehr (Sicherung_<Datum>/<Karte>/
+        # PatchXX); deshalb bis zu drei Ebenen tief suchen und den Patch anlegen.
+        name = "Patch%02d" % nummer if nummer is not None else None
+        gefunden = None
+        kandidaten = [os.path.expanduser(aus or wurzel or SICHERUNG_WURZEL)]
+        for _ in range(3):
+            naechste = []
+            for pfad in kandidaten:
+                if name and os.path.isdir(os.path.join(pfad, name)):
+                    gefunden = pfad
+                    break
+                try:
+                    naechste += [os.path.join(pfad, d) for d in sorted(os.listdir(pfad))
+                                 if os.path.isdir(os.path.join(pfad, d))]
+                except OSError:
+                    pass
+            if gefunden or not naechste:
+                break
+            kandidaten = naechste
+        if gefunden and name:
+            print(T("  Patch%d liegt nicht auf der Karte — wird aus der Sicherung "
+                    "angelegt.") % nummer)
+            return befehl_zuruecknehmen_alle(basis, gefunden, schreiben, wurzel, nur=name)
+        raise SystemExit(T("Fehler: Patch%d gibt es nicht.") % nummer)
         raise SystemExit(T("Fehler: Patch%d gibt es nicht.") % nummer)
     ordner = os.path.expanduser(aus or wurzel or SICHERUNG_WURZEL)
     if not os.path.isdir(ordner):
@@ -9412,6 +9457,7 @@ def befehl_tauschen(basis, a, b, schreiben, wurzel=None, kopie=False):
 
 def befehl_loeschen(basis, nummer, schreiben, wurzel=None):
     alle = dict((n, pf) for n, _, pf in patches(basis))
+    nummer = als_patch_nummer(nummer)
     if nummer not in alle:
         raise SystemExit(T("Fehler: Patch%d gibt es nicht.") % nummer)
     pfad = alle[nummer]
@@ -10552,7 +10598,12 @@ def fenster_an_bildschirm(fenster) -> None:
     """
     try:
         fenster.update_idletasks()
-        breite = fenster.winfo_reqwidth()
+        # FESTE Größe in jeder Sprache (1.12.2026): Julius sah einen »Versatz nur im
+        # chinesischen Fenster«; die Messung ergab 857 Punkte Höhe für deutsch gegen 843
+        # für die anderen. Nach dem Setzen der Höhe war die BREITE in Französisch 21 Punkte
+        # größer (1021 gegen 1000) — dieselbe Fehlerklasse. Beide Maße stehen jetzt fest;
+        # 1021 ist der größte gemessene Bedarf, damit nichts abgeschnitten wird.
+        breite = max(1021, fenster.winfo_reqwidth())
         hoehe = max(857, fenster.winfo_reqheight())
         sbreite = fenster.winfo_screenwidth()
         shoehe = fenster.winfo_screenheight()
@@ -22683,6 +22734,17 @@ if __name__ == "__main__":
         main()
     except SystemExit:
         raise
+    except PermissionError as fehler:
+        # LESBAR STATT SPUR (1.12.2026, von der Ablaufprüfung gefunden): Bei einer
+        # schreibgeschützten Datei auf der Karte erschien ein Python-Stack mit
+        # »PermissionError: [Errno 13]«. Julius' Regel: eine Meldung, die man versteht.
+        print(T("Fehler: die Karte läßt sich nicht beschreiben (%s).") % (fehler.filename or
+                                                                         fehler.strerror))
+        print(T("  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch"))
+        print(T("  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte"))
+        print(T("  auswerfen und neu einstecken — dann noch einmal versuchen."))
+        _absturz_protokoll(fehler)
+        sys.exit(1)
     except BaseException as fehler:        # auch Strg+C beim Start
         _absturz_protokoll(fehler)
         raise

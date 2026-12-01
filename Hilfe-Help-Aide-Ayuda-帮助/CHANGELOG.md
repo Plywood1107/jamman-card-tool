@@ -1,5 +1,34 @@
 # Changelog
 
+## 3.145.13 — 2026-12-01
+
+### Behoben — von zwei neuen Prüfungen gefunden
+
+Die neuen Prüfungen **handeln** statt Struktur zu zählen (siehe unten) und haben zwei
+Fehler gefunden, die niemand gemeldet hatte:
+
+- **`zuruecknehmen --patch 7` brach ab** mit »Fehler: Patch7 gibt es nicht«, während
+  `loeschen --patch 7` funktionierte: Die Befehlszeile übergibt Text, die Funktion
+  verglich mit einer Zahl. Jetzt nehmen alle Befehle »7«, 7, »Patch07« und »patch7« an.
+- **Ein gelöschter Patch ließ sich nicht einzeln zurückholen** — nur mit `--alle`. Jetzt
+  legt `--patch` ihn aus der Sicherung neu an.
+- **Schreibgeschützte Datei zeigte einen Python-Stack** (»PermissionError: [Errno 13]«).
+  Jetzt steht da, was los ist und was hilft.
+- **Fensterbreite war in Französisch 21 Punkte größer** (1021 statt 1000) — dieselbe
+  Fehlerklasse wie die Höhe. Breite und Höhe stehen jetzt in jeder Sprache fest.
+
+### Neu — zwei Prüfungen, die handeln
+
+- `werkzeuge/jamman_ablauf_pruefen.py` — fährt eine Demo-Karte durch die Befehle
+  (ändern, verschieben, tauschen, namensform, löschen, sichern, zurückholen, säubern) und
+  mißt danach Dateien und Prüfsummen. Dazu ein Rundlauf (sichern → ändern → zurückholen →
+  vergleichen) und Grenzfälle (zu lange Datei, schreibgeschützte Datei, fremde Dateien).
+  **23 Prüfungen.**
+- `werkzeuge/jamman_fenster_pruefen.py` — öffnet das Fenster in allen acht Sprachen,
+  vergleicht die Größe und prüft die Reihenfolge der Sprachwahl. **11 Prüfungen.**
+
+Beide laufen als Abschnitt 17b in `pruefen.sh` mit.
+
 ## 3.145.12 — 2026-12-01
 
 ### Geändert
