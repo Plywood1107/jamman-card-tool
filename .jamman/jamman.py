@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.14 (01.12.2026)"
+FASSUNG = "3.145.15 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10623,8 +10623,15 @@ def fenster_an_bildschirm(fenster) -> None:
         # für die anderen. Nach dem Setzen der Höhe war die BREITE in Französisch 21 Punkte
         # größer (1021 gegen 1000) — dieselbe Fehlerklasse. Beide Maße stehen jetzt fest;
         # 1021 ist der größte gemessene Bedarf, damit nichts abgeschnitten wird.
-        breite = max(1021, fenster.winfo_reqwidth())
-        hoehe = max(857, fenster.winfo_reqheight())
+        # GEGENPROBE (1.12.2026): Mit JAMMAN_FENSTER_FEST=0 rechnet das Fenster wieder wie
+        # vor der Vereinheitlichung — dann MUSS jamman_fenster_pruefen.py anschlagen.
+        # Julius: »ich fürchte durch mein wegklicken habe ich den test negativ beeinflusst«.
+        if os.environ.get("JAMMAN_FENSTER_FEST", "1") == "0":
+            breite = fenster.winfo_reqwidth()
+            hoehe = fenster.winfo_reqheight()
+        else:
+            breite = max(1021, fenster.winfo_reqwidth())
+            hoehe = max(857, fenster.winfo_reqheight())
         sbreite = fenster.winfo_screenwidth()
         shoehe = fenster.winfo_screenheight()
         rand = 80                      # Platz für Titelleiste und Taskleiste

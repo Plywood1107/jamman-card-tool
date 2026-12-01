@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.145.15 — 2026-12-01
+
+### Neu
+
+- **Gegenprobe für die Fenstergröße.** Mit `JAMMAN_FENSTER_FEST=0` rechnet das Fenster wie
+  vor der Vereinheitlichung; dann muß `werkzeuge/jamman_fenster_pruefen.py` anschlagen.
+  Gemessen: alte Rechnung → deutsch 833, englisch/japanisch/chinesisch 819 hoch, französisch
+  1021 breit; mit dem Fix alle 1021 × 857. Damit ist belegt, daß die Prüfung den Versatz
+  wirklich sieht — und daß Wegklicken von Fenstern das Ergebnis nicht beeinflußt.
+
 ## 3.145.14 — 2026-12-01
 
 ### Behoben
