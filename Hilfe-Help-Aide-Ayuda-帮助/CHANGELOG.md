@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.145.24 — 2026-12-01
+
+### Zwei Meldungen von Julius, beide behoben
+
+**1. „das problem mit japanisch ist die länge der titel"**
+Ein längerer Titel (»内部メモリ — ペダルからのコピー« beim Import aus dem Pedal) verschiebt
+den Aufbau. Die Kopfzeile wurde **einmal** gezeichnet und blieb danach an der alten Stelle.
+Jetzt wird sie bei **jeder Größenänderung** neu gezeichnet (`<Configure>`).
+
+**2. „beim umschalten der sprache vergisst das hauptfenster den import vom internen
+speicher und nimmt wieder 2TB info"**
+Der Sprachwechsel baute das Fenster mit der **beim Start** gemerkten Basis neu — nach einem
+Import aus dem Pedal ist das eine andere (die Kopie im Ordner »JamMan-Sicherung/intern«).
+Jetzt nimmt er, was das Fenster gerade zeigt (`zustand["basis"]`).
+
 ## 3.145.23 — 2026-12-01
 
 ### Fenster wieder 1021 × 857 in jeder Sprache — Kopfzeile gezeichnet

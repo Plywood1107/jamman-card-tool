@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.23 (01.12.2026)"
+FASSUNG = "3.145.24 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -16919,11 +16919,16 @@ def gui(karte):
         # einfrieren lassen (29.11.2026, Julius: „freeze beim umschalten"). Erst zurück in
         # die Hauptschleife, dann neu bauen.
         def neu_bauen():
+            # AKTUELLE BASIS BEHALTEN (1.12.2026): Julius: »beim umschalten der sprache
+            # vergisst das hauptfenster den import vom internen speicher und nimmt wieder
+            # 2TB info«. Hier stand die beim Start gemerkte Basis; nach einem Import aus dem
+            # Pedal ist das eine andere. Genommen wird jetzt, was das Fenster gerade zeigt.
+            aktuelle = zustand.get("basis") or basis_aktuell
             try:
                 fenster.destroy()
             except Exception:
                 pass
-            gui(basis_aktuell)
+            gui(aktuelle)
 
         fenster.after(30, neu_bauen)
 
@@ -17911,12 +17916,22 @@ def gui(karte):
         # Kopfzeile erst zeichnen, wenn die Liste gefüllt ist (1.12.2026): Beim Bau ist die
         # Listbox noch leer (liste.get(0) == "", bbox(0) == None) — deshalb lagen die
         # Kopfwörter 130 Punkte neben den Werten. Jetzt wird nach dem Füllen gezeichnet.
+        def kopf_neu_zeichnen(*_):
+            """Kopfwörter neu setzen — nach dem Füllen und bei jeder Größenänderung.
+
+            Anlaß 1.12.2026: Julius: »das problem mit japanisch ist die länge der titel«.
+            Ein längerer Titel (»内部メモリ — ペダルからのコピー«) verschiebt die Spalten;
+            die einmal gezeichnete Kopfzeile blieb dann an der alten Stelle. Jetzt wird bei
+            jedem <Configure> neu gezeichnet.
+            """
+            _zeichne_kopf_wirklich(
+                kopf_leinwand, liste,
+                [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"), T("Wdg."),
+                 T("Tempo"), T("Rhythmus")], schrift(12))
+
         try:
-            kopf_leinwand._kopf_zeichnen = lambda: _zeichne_kopf_wirklich(
-                kopf_leinwand, liste, [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"),
-                                      T("Wdg."), T("Tempo"), T("Rhythmus")],
-                schrift(12))
-            fenster.after(250, kopf_leinwand._kopf_zeichnen)
+            kopf_leinwand.bind("<Configure>", kopf_neu_zeichnen)
+            fenster.after(250, kopf_neu_zeichnen)
         except Exception:
             pass
         for (nummer, name, _pname, _dauer, _stop, _wdg, _tempo, _rhy, marke,
