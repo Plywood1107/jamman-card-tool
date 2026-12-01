@@ -245,3 +245,26 @@ jobs:
             gh release upload "${{ github.ref_name }}" "$datei" --clobber \
               --repo "${{ github.repository }}"
           done
+      - name: Alte Veröffentlichungen aufräumen
+        # Regel (1.12.2026, Julius: »und immer release aufräumen, nur wichtiges behalten«):
+        # Bleiben die neueste und die Meilensteine aus .github/meilensteine.txt; alles
+        # andere wird gelöscht. Die KENNZEICHNUNGEN (Tags) bleiben immer erhalten.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BEHALTEN="${GITHUB_REF_NAME}"
+          if [ -f .github/meilensteine.txt ]; then
+            while read -r zeile; do
+              [ -z "$zeile" ] && continue
+              case "$zeile" in \#*) continue ;; esac
+              BEHALTEN="$BEHALTEN,$zeile"
+            done < .github/meilensteine.txt
+          fi
+          echo "Behalten: $BEHALTEN"
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
+              --json tagName --jq '.[] | .tagName' | while read -r tag; do
+            if ! echo ",${BEHALTEN}," | grep -q ",${tag},"; then
+              echo "lösche Veröffentlichung $tag (Kennzeichnung bleibt)"
+              gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag=false || true
+            fi
+          done
