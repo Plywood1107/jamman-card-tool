@@ -5,7 +5,7 @@
 # neben dem Bündel«). Nur wenn dort nichts liegt, gilt der alte Weg (Dateien neben dem
 # Bündel, wie im entpackten Ordner).
 BUENDEL="$(cd "$(dirname "$0")/../.." && pwd)"
-INNEN="$BUENDEL/Contents/Resources/jamman"
+INNEN="$BUENDEL/Contents/Resources/programm"
 AUSSEN="$(dirname "$BUENDEL")"
 if [ -x "$INNEN/JamMan-macOS.command" ]; then
     ORDNER="$INNEN"

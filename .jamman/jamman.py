@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.26 (01.12.2026)"
+FASSUNG = "3.145.27 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11567,111 +11567,6 @@ def _pad(text, breite, links=True):
     return text + " " * fehlt if links else " " * fehlt + text
 
 
-# Zielstellen der Spalten in Punkten, vom Aufbau gesetzt und von der Kopfzeile benutzt
-# (1.12.2026): Damit hängen die Spalten NICHT mehr an der Zeichenzahl und an langen Titeln.
-SPALTEN_ZIELE = []
-
-
-def _kuerzen(text, breite_px, schrift_obj):
-    """Text auf eine Punktbreite kürzen — mit Auslassungszeichen."""
-    text = str(text)
-    if schrift_obj.measure(text) <= breite_px:
-        return text
-    while text and schrift_obj.measure(text + "…") > breite_px:
-        text = text[:-1]
-    return text + "…"
-
-
-def spalten_ziele(felder, schrift_obj, kopf=None):
-    """Zielstellen der Spalten in Punkten — fest, unabhängig von der Zeichenzahl.
-
-    Anlaß 1.12.2026: Julius fragte, wie der Versatz durch SEINE Titel zu verhindern ist.
-    Antwort: Die Spalten dürfen nicht von der Textlänge abhängen. Jede Spalte bekommt eine
-    feste Breite in Punkten; ein zu langer Titel wird mit »…« gekürzt. Damit kann kein
-    Titel und keine Sprache die Spalten verschieben.
-    """
-    abstand = schrift_obj.measure(" ")
-    breiten = []
-    for spalte in range(len(felder[0]) if felder else 0):
-        werte = [str(f[spalte]) for f in felder if len(f) > spalte]
-        if kopf and len(kopf) > spalte:
-            werte.append(str(kopf[spalte]))
-        breiten.append(max([schrift_obj.measure(w) for w in werte] or [0]) + abstand)
-    # Die Namensspalte (Index 1) wird gedeckelt: lange Titel sollen die Liste nicht
-    # auseinanderschieben — sie werden gekürzt statt breiter zu werden.
-    deckel = {0: 120, 1: 420, 2: 110, 3: 120, 4: 110, 5: 110, 6: 110}
-    for nummer, grenze in deckel.items():
-        if nummer < len(breiten):
-            breiten[nummer] = min(breiten[nummer], grenze)
-    ziele, x = [], 0
-    for breite in breiten:
-        ziele.append(x)
-        x += breite
-    return ziele
-
-
-def _zeile_in_punkten(werte, ziele, schrift_obj):
-    """Eine Zeile bauen: jede Spalte beginnt an ihrer Zielstelle, lange Werte gekürzt."""
-    abstand = schrift_obj.measure(" ")
-    zeile = ""
-    for nummer, wert in enumerate(werte):
-        if nummer >= len(ziele):
-            zeile += str(wert)
-            break
-        while schrift_obj.measure(zeile) < ziele[nummer]:
-            zeile += " "
-        if nummer + 1 < len(ziele):
-            grenze = ziele[nummer + 1] - abstand - ziele[nummer]
-        else:
-            grenze = schrift_obj.measure(str(wert))
-        zeile += _kuerzen(wert, grenze, schrift_obj)
-    return zeile
-
-
-def _zeichne_kopf_wirklich(leinwand, liste, kopf, kopf_schriftart):
-    """Kopfwörter über die WERTE zeichnen — Quelle ist die gefüllte Liste selbst.
-
-    Anlaß 1.12.2026: Julius' Karte hat lange Namen ("Bamboo-Sampler-Drum-plus"). Die
-    Kopfwörter lagen neben den Werten, weil (a) die Liste beim Zeichnen noch leer war und
-    (b) der Versatz der Liste gegenüber der Leinwand fehlte. Beides ist hier behoben:
-    gelesen wird liste.get(0), und der Ursprung kommt aus bbox(0) plus dem Abstand der
-    beiden Widgets.
-    """
-    try:
-        import tkinter.font as _tkfont
-        leinwand.delete("all")
-        liste.update_idletasks()
-        if liste.size() == 0:
-            return
-        zeile = liste.get(0)
-        kasten = liste.bbox(0)
-        if not zeile or not kasten:
-            return
-        start = (liste.winfo_rootx() - leinwand.winfo_rootx()) + kasten[0]
-        schrift_liste = _tkfont.Font(root=leinwand, font=liste.cget("font"))
-        schrift_kopf = _tkfont.Font(root=leinwand, font=kopf_schriftart)
-        # Zielstellen aus der gemeinsamen Rechnung (SPALTEN_ZIELE) — nicht mehr aus den
-        # Leerzeichen der Zeile geraten (1.12.2026).
-        if SPALTEN_ZIELE:
-            ziele = [start + z for z in SPALTEN_ZIELE]
-        else:
-            import re as _re
-            stuecke = [m for m in _re.split(r"\s{2,}", zeile.strip()) if m]
-            ziele, pos = [], 0
-            for stueck in stuecke:
-                stelle = zeile.find(stueck, pos)
-                if stelle < 0:
-                    continue
-                ziele.append(start + schrift_liste.measure(zeile[:stelle]))
-                pos = stelle + len(stueck)
-        hoehe = int(leinwand.cget("height"))
-        for nummer, wort in enumerate(str(w) for w in kopf):
-            if nummer >= len(ziele):
-                break
-            leinwand.create_text(ziele[nummer], hoehe // 2, anchor="w", text=wort,
-                                 fill=FARBE_LEISE, font=schrift_kopf)
-    except Exception:
-        pass
 
 
 def _zeichne_kopf_wirklich(leinwand, liste, kopf, kopf_schriftart):
@@ -11750,39 +11645,6 @@ def _zeichne_kopf(leinwand, liste, datenzeile, werte, kopf, kopf_schrift, liste_
                              fill=FARBE_LEISE, font=kopf_schrift)
 
 
-def kopfzeile_auf_zeilen(kopfzeile_fehlt, kopf, zeilen, felder, kopf_schrift,
-                         liste_schrift):
-    """Kopfzeile so auffüllen, daß ihre Wörter über den Werten stehen.
-
-    Anlaß 1.12.2026: Kopfzeile wird mit einer KLEINEREN Schrift gezeichnet als die Liste
-    (12 gegen 13). Deshalb darf man die Kopfzeile NICHT mit der Listenschrift auffüllen —
-    dann stimmt die Rechnung, aber die Anzeige nicht (genau das war meine falschen
-    »Lösungen« in 3.145.16 und 3.145.17).
-    Hier werden die Zielstellen aus der FERTIGEN Datenzeile mit der LISTENSCHRIFT gemessen
-    und die Kopfzeile mit ihrer EIGENEN Schrift bis dorthin aufgefüllt.
-    """
-    if not zeilen or not kopf:
-        return kopfzeile_fehlt
-    werte = [str(v) for v in felder[0]]
-    ziele, pos = [], 0
-    for wort in werte:
-        stelle = zeilen[0].find(wort, pos)
-        if stelle < 0:
-            return kopfzeile_fehlt
-        ziele.append(liste_schrift.measure(zeilen[0][:stelle]))
-        pos = stelle + len(wort)
-    gebaut = ""
-    for nummer, wort in enumerate(str(w) for w in kopf):
-        if nummer < len(ziele):
-            while kopf_schrift.measure(gebaut) + kopf_schrift.measure(" ") <= ziele[nummer]:
-                gebaut += " "
-            if (abs(kopf_schrift.measure(gebaut) + kopf_schrift.measure(" ") - ziele[nummer])
-                    < abs(kopf_schrift.measure(gebaut) - ziele[nummer])):
-                gebaut += " "
-        gebaut += wort
-    return gebaut
-
-
 def spalten_layout(kopf, felder, mindest=None, schrift_obj=None,
                    kopf_schrift=None, liste_schrift=None):
     """Kopfzeile und Datenzeilen der Liste bündig setzen.
@@ -11819,19 +11681,6 @@ def spalten_layout(kopf, felder, mindest=None, schrift_obj=None,
             else:
                 teile.append(_pad(text, breiten[spalte]))
         kopfzeile = "  " + " ".join(teile)
-    # FESTE SPALTEN IN PUNKTEN (1.12.2026): Die Zielstellen hängen nicht mehr an der
-    # Zeichenzahl; lange Titel werden gekürzt. Damit kann kein Titel und keine Sprache die
-    # Spalten verschieben (Julius: »wie verhindere ich den versatz … der durch meine
-    # titelnamen verursacht wird«).
-    if liste_schrift is not None and felder:
-        try:
-            ziele = spalten_ziele(felder, liste_schrift, kopf)
-            SPALTEN_ZIELE[:] = ziele
-            zeilen = [_zeile_in_punkten(f, ziele, liste_schrift) for f in felder]
-            kopfzeile = None            # Kopf wird gezeichnet, nicht gepolstert
-            return kopfzeile, zeilen
-        except Exception:
-            pass                        # Rückfall: Zeichenrechnung
     zeilen = []
     for f in felder:
         teile = []
@@ -11844,12 +11693,6 @@ def spalten_layout(kopf, felder, mindest=None, schrift_obj=None,
                 teile.append(_pad(wert, breiten[spalte]))
         zeilen.append("  " + " ".join(teile))
     # Mit beiden Schriften: Kopfzeile an den Werten ausrichten (siehe oben).
-    if kopf_schrift is not None and liste_schrift is not None and kopfzeile is not None:
-        try:
-            kopfzeile = kopfzeile_auf_zeilen(kopfzeile, kopf, zeilen, felder,
-                                             kopf_schrift, liste_schrift)
-        except Exception:
-            pass
     return kopfzeile, zeilen
 
 
@@ -17275,15 +17118,11 @@ def gui(karte):
     # Spalten auszurichten — Julius: »der stand vor dem test war besser als all das, was
     # jetzt passiert«. Also wieder wie vorher: Schrift 12, Einzug 14, Ausrichtung durch die
     # gemeinsame Zeichenrechnung von Kopf- und Datenzeile.
-    # KOPFZEILE AUF EINER LEINWAND (1.12.2026): Julius: »mach die spalten und den versatz
-    # gerade«. Nach vier Fehlversuchen mit Leerzeichen-Auffüllung (Kopfzeile hat eine
-    # ANDERE Schrift als die Liste — schrift 12 gegen 13) wird jedes Kopfwort jetzt an
-    # seine gemessene Spaltenstelle GEZEICHNET, statt mit Leerzeichen dorthin gepolstert.
-    # Damit gibt es keine Rechnung mehr, die danebenliegen kann.
-    kopf_hoehe = max(20, round(18 * SKALA))
-    kopf_leinwand = tk.Canvas(fenster, height=kopf_hoehe, bg=FARBE_HINTERGRUND,
-                              highlightthickness=0, borderwidth=0)
-    kopf_leinwand.pack(fill="x")
+    # Kopfzeile: Stand 1.12.2026 (vor dem großen Test) — eigenes Label, Schrift 12,
+    # Einzug 14, gemeinsame Zeichenrechnung mit den Datenzeilen.
+    tk.Label(fenster, textvariable=kopf_var,
+        font=schrift(12), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
+        anchor="w", justify="left").pack(fill="x", padx=14)
 
     # Suchen und sortieren (17.11.2026: die Liste ließ sich nur in
     # Ordnerreihenfolge ansehen — bei 200 Plätzen zu wenig).
@@ -17981,42 +17820,17 @@ def gui(karte):
         # dieselbe; damit können beide nie wieder auseinanderlaufen.
         # ZWEI Schriften, wie sie gezeichnet werden (1.12.2026): Kopfzeile schrift(12),
         # Liste schrift(13). Jede wird mit ihrer eigenen Schrift gemessen.
-        _kopf_schrift = _liste_schrift_obj = None
-        try:
-            import tkinter.font as _tkfont
-            _kopf_schrift = _tkfont.Font(root=fenster, font=schrift(12))
-            _liste_schrift_obj = _tkfont.Font(root=fenster, font=liste.cget("font"))
-        except Exception:
-            _kopf_schrift = _liste_schrift_obj = None
         kopfzeile, gesetzt = spalten_layout(
             [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"), T("Wdg."),
-             T("Tempo"), T("Rhythmus")], felder,
-            kopf_schrift=_kopf_schrift, liste_schrift=_liste_schrift_obj)
+             T("Tempo"), T("Rhythmus")], felder)
         try:
             kopf_var.set(kopfzeile or "")
         except Exception:
             pass
+
         # Kopfzeile erst zeichnen, wenn die Liste gefüllt ist (1.12.2026): Beim Bau ist die
         # Listbox noch leer (liste.get(0) == "", bbox(0) == None) — deshalb lagen die
         # Kopfwörter 130 Punkte neben den Werten. Jetzt wird nach dem Füllen gezeichnet.
-        def kopf_neu_zeichnen(*_):
-            """Kopfwörter neu setzen — nach dem Füllen und bei jeder Größenänderung.
-
-            Anlaß 1.12.2026: Julius: »das problem mit japanisch ist die länge der titel«.
-            Ein längerer Titel (»内部メモリ — ペダルからのコピー«) verschiebt die Spalten;
-            die einmal gezeichnete Kopfzeile blieb dann an der alten Stelle. Jetzt wird bei
-            jedem <Configure> neu gezeichnet.
-            """
-            _zeichne_kopf_wirklich(
-                kopf_leinwand, liste,
-                [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"), T("Wdg."),
-                 T("Tempo"), T("Rhythmus")], schrift(12))
-
-        try:
-            kopf_leinwand.bind("<Configure>", kopf_neu_zeichnen)
-            fenster.after(250, kopf_neu_zeichnen)
-        except Exception:
-            pass
         for (nummer, name, _pname, _dauer, _stop, _wdg, _tempo, _rhy, marke,
              dauer, bpm, rueck, hat_ton), zeile in zip(rohdaten, gesetzt):
             zeilen.append({"text": zeile + marke, "nummer": nummer, "name": name,

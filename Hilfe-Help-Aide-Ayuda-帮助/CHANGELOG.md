@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.145.27 — 2026-12-01
+
+### USB-Fehler behoben, Spalten auf den Stand vor dem Test zurück
+
+**1. USB-Modul:** Das Bündel enthielt die Programmdateien in `Contents/Resources/jamman` —
+genau der Name, den das Werkzeug als **Programmordner** deutet. Es wollte dort „reparieren"
+(`…/Resources/jamman/jamman/greenglass.py`) und bekam *Permission denied*. Der Ordner heißt
+jetzt **`programm`**; damit greift die Umräumung nicht mehr, und `greenglass.py` liegt neben
+`jamman.py`, wo das Werkzeug es sucht.
+
+**2. Spalten:** Zurück auf den Stand vor dem großen Test (eigenes Label, Schrift 12,
+gemeinsame Zeichenrechnung). Meine Versuche mit Punkten, gemessenen Schriften und gezeichneten
+Wörtern haben den Versatz in Japanisch **nicht** beseitigt.
+
+**Offen und benannt:** In Japanisch stehen die Kopfwörter nicht genau über den Werten, sobald
+die Titel lang sind (`Bamboo-Sampler-Drum-plus`). Gemessen sind es je nach Spalte 15 bis
+100 Punkte. Die verläßliche Lösung ist eine echte Tabelle mit festen Spalten (jede Zelle ein
+eigenes Feld), nicht ein Textfeld mit Leerzeichen. Das wird als eigener Schritt gebaut und
+**vor** dem Veröffentlichen in allen acht Sprachen gemessen.
+
 ## 3.145.26 — 2026-12-01
 
 ### Feste Spalten in Punkten — kein Versatz durch lange Titel mehr

@@ -42,7 +42,7 @@ chmod +x "$INHALT/JamMan-macOS.command" "$INHALT/JamMan Card Tool.app/Contents/M
 # (Contents/Resources/jamman). Julius zog das Symbol aus dem DMG nach »Programme« und
 # bekam »Die Programmdateien liegen nicht mehr neben dem Bündel« — zu Recht. Jetzt trägt
 # das Bündel alles bei sich, und das Ziehen allein genügt.
-INNEN="$INHALT/JamMan Card Tool.app/Contents/Resources/jamman"
+INNEN="$INHALT/JamMan Card Tool.app/Contents/Resources/programm"
 mkdir -p "$INNEN"
 cp -R "$INHALT/.jamman" "$INNEN/"
 cp "$HIER/JamMan-macOS.command" "$HIER/LICENSE" "$HIER/README.de.md" "$HIER/README.md" "$INNEN/"
