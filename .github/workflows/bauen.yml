@@ -192,6 +192,23 @@ jobs:
         with:
           path: pakete
           merge-multiple: true
+      - name: ZIP bauen (Selbstaktualisierung braucht es)
+        # Das Werkzeug aktualisiert sich selbst aus dem ERSTEN .zip am Release. Fehlt es,
+        # aktualisiert es nichts — still. Am 1.12.2026 fehlte es im ersten Release dieses
+        # Bauwegs, deshalb hier fest verankert.
+        run: |
+          set -e
+          rm -rf zipsrc && mkdir -p zipsrc/jamman-card-tool
+          cp -R .jamman JamMan-Linux.sh JamMan-Windows.bat JamMan-macOS.command \
+                "JamMan Card Tool.app" "JamMan Card Tool.desktop" LICENSE README.de.md \
+                README.md Verknuepfung-Linux.sh Verknuepfung-Windows.bat \
+                Verknuepfung-macOS.command jamman.ico jamman.icns jamman.png \
+                starte-jamman.vbs pyserial-nachinstallieren.bat verknuepfung-anlegen.ps1 \
+                "Hilfe-Help-Aide-Ayuda-帮助" zipsrc/jamman-card-tool/
+          rm -rf zipsrc/jamman-card-tool/.jamman/__pycache__ zipsrc/jamman-card-tool/.jamman/*.log
+          find zipsrc -name "._*" -delete || true
+          (cd zipsrc && zip -qr ../pakete/jamman-card-tool.zip jamman-card-tool -x "*.DS_Store")
+          ls -l pakete/jamman-card-tool.zip
       - name: Anhängen
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
