@@ -184,32 +184,12 @@ jobs:
   # der Warteschlange; dann entfällt »veröffentlichen«. Dieser Auftrag wiederholt die
   # gescheiterten selbst — höchstens zweimal. !success() statt == 'failure', weil GitHub
   # bei Matrix-Aufträgen nicht zuverlässig »cancelled« meldet.
-  nachlauf:
-    needs: [deb, windows, macos]
-    if: >-
-      always()
-      && !success()
-      && github.run_attempt < 3
-      && startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-      contents: write
-    steps:
-      - name: Zweiten Anlauf starten
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          echo "Versuch ${{ github.run_attempt }}: gescheitert, wird wiederholt."
-          # Erst warten, bis der Lauf fertig ist — sonst verweigert gh run rerun.
-          for i in $(seq 1 80); do
-            stand=$(gh run view "${{ github.run_id }}" --repo "${{ github.repository }}" \
-                      --json status --jq .status)
-            [ "$stand" = "completed" ] && break
-            sleep 15
-          done
-          echo "Lauf ist $stand — jetzt wiederholen"
-          gh run rerun "${{ github.run_id }}" --failed --repo "${{ github.repository }}"
+  # NACHTRAG 1.12.2026: Ein eigener »Nachlauf«-Auftrag wurde wieder entfernt.
+  # Er wartete auf das Ende des Laufs, das er selbst offenhielt — eine
+  # Selbstblockade. Der Weg, der nachweislich funktioniert: den abgebrochenen
+  # macOS-Zweig von Hand wiederholen
+  #     gh run rerun <lauf-id> --repo Suilui1/<repo> --failed
+  # und danach wird die Veröffentlichung nachgeholt (viermal so geschehen).
 
   veroeffentlichen:
     name: Paket an die Veröffentlichung hängen
