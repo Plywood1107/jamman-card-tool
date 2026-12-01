@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.28 (01.12.2026)"
+FASSUNG = "3.145.29 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10444,6 +10444,21 @@ def sprache_umschalten(code):
     """Sprache wechseln und merken (prüfbar, ohne Fenster)."""
     einstellung_schreiben("sprache", code)
     sprache_setzen(code)
+
+
+def darstellung_umschalten(schluessel):
+    """Farbsatz wechseln und merken. „automatisch" heißt: nach der Uhrzeit.
+
+    Wird von werkzeuge/pruefe_umschaltung.py aufgerufen (und vom Fenster über
+    darstellung_waehlen). Der Schnittstellen-Prüfer hielt sie für unbenutzt, weil er nur
+    die Aufrufe INNERHALB von jamman.py zählte — er zählt jetzt auch die Prüfskripte
+    (1.12.2026).
+    """
+    einstellung_schreiben("darstellung", schluessel)
+    if schluessel == "automatisch":
+        farbsatz_setzen(farbsatz_nach_uhrzeit())
+    else:
+        farbsatz_setzen(schluessel)
 
 
 def farbsatz_anwenden(fenster):

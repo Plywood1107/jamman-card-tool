@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.145.29 — 2026-12-01
+
+### Mein Fehler aus 3.145.28 zurückgenommen
+
+In 3.145.28 hatte ich `darstellung_umschalten` als »unbenutzt« gelöscht — der
+Schnittstellen-Prüfer zählte nur Aufrufe **innerhalb** von `jamman.py`. Die Funktion wird
+aber von `werkzeuge/pruefe_umschaltung.py` aufgerufen; die Prüfung fiel mit
+`AttributeError` aus.
+
+- `darstellung_umschalten` ist wieder da.
+- `werkzeuge/usb_pruefen.py` zählt jetzt auch die Namen aus `pruefe_umschaltung.py` und
+  `pruefe_jamman.py` mit — eine Funktion, die eine Prüfung aufruft, ist nicht tot.
+
+**Geprüft:** `pruefen.sh` läuft wieder durch (42 Prüfungen in Abschnitt 11c).
+
 ## 3.145.28 — 2026-12-01
 
 ### Aufgeräumt
