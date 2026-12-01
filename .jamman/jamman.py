@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.9 (01.12.2026)"
+FASSUNG = "3.145.10 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -19184,6 +19184,26 @@ def main():
         elif arg.startswith("--sprache="):
             gewaehlt = arg.split("=", 1)[1]
     sprache_setzen(gewaehlt or einstellung_lesen("sprache") or sprache_aus_system())
+    # PROZENTZEICHEN IN HILFETEXTEN ENTSCHÄRFEN (1.12.2026): argparse prüft jeden
+    # Hilfetext schon BEIM add_argument mit %-Formatierung (seit Python 3.13 streng).
+    # Ein einzelnes % in einer Übersetzung bricht deshalb das ganze Werkzeug ab —
+    # Julius sah »ValueError: badly formed help string«, Ursache: japanisch
+    # »無音検出の基準レベル（%、既定35）«. Ein nachträgliches Entschärfen ist zu spät
+    # (erst gemessen, dann hierher gesetzt), deshalb wird add_argument selbst umhüllt.
+    # Platzhalter wie %(default)s gibt es in diesem Werkzeug nicht.
+    if not getattr(argparse.ArgumentParser, "_prozent_entschaerft", False):
+        _original_add_argument = argparse.ArgumentParser.add_argument
+
+        def _add_argument_ohne_prozent(self, *args, **kwargs):
+            for _feld in ("help", "metavar"):
+                _wert = kwargs.get(_feld)
+                if isinstance(_wert, str):
+                    kwargs[_feld] = _wert.replace("%", "%%")
+            return _original_add_argument(self, *args, **kwargs)
+
+        argparse.ArgumentParser.add_argument = _add_argument_ohne_prozent
+        argparse.ArgumentParser._prozent_entschaerft = True
+
     p = argparse.ArgumentParser(
         description=T("JamMan Solo XT — Speicherkarte verwalten"),
         epilog=befehlsliste(),

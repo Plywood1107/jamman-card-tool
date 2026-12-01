@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.145.10 — 2026-12-01
+
+### Behoben
+
+- **Absturz beim Start in manchen Sprachen.** `argparse` prüft jeden Hilfetext mit
+  %-Formatierung (seit Python 3.13 streng). Die japanische Übersetzung von `--schwelle`
+  enthielt ein einzelnes Prozentzeichen — das Werkzeug brach mit
+  »ValueError: badly formed help string« ab, bevor es irgendetwas tat. Betroffen war jede
+  Sprache, deren Hilfetext ein `%` enthält. Jetzt werden `help` und `metavar` beim Anlegen
+  entschärft; geprüft mit Python 3.15 (der Fassung des Melders): `--help` in Japanisch
+  und Deutsch läuft durch, Rückgabe 0.
+
 ## 3.145.9 — 2026-12-01
 
 ### Geändert

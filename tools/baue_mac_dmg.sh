@@ -73,6 +73,13 @@ B) Das .dmg — zum Ziehen
 4. Ab jetzt startet es per Doppelklick.
 
 
+Update über eine BESTEHENDE Installation
+---------------------------------------
+Ist das Programm schon installiert, genügt Doppelklick und Paßwort — die Freigabe
+(Systemeinstellungen → »Dennoch öffnen«) gilt nur für die ERSTE Installation. macOS
+fragt nur dann wieder, wenn das Programm zwischenzeitlich entfernt oder neu geladen
+wurde.
+
 Warum das so ist
 ----------------
 Das Programm ist nicht bei Apple angemeldet (kein Entwicklerkonto, das kostet jährlich).
