@@ -16511,8 +16511,12 @@ def gui(karte):
         try:
             if not tag or _numerisch(tag) <= _numerisch(eigene_fassung()):
                 return
-            automatisch = (einstellung_lesen("update_auto") != "nein"
-                           and einstellung_lesen("update_install") == "ja")
+            # VORGABE: ERSETZEN (Julius, 1.12.2026: »ich will es«). Bis heute war die
+            # Vorgabe »nur melden« (29.11.2026); wer das will, setzt update_install=nein.
+            # Der Vorgabewert wird hier gelesen, nicht in der Einstellungsdatei — so gilt
+            # er auch für Rechner, auf denen die Datei noch keinen Eintrag hat.
+            automatisch = (einstellung_lesen("update_auto", "ja") != "nein"
+                           and einstellung_lesen("update_install", "ja") != "nein")
             if not automatisch:
                 # Nur melden: der Hinweis erscheint als Knopf in der Kopfleiste
                 # (Julius, 29.11.2026: „einen sichtbaren Hinweis in der Kopfleiste").
@@ -16552,7 +16556,7 @@ def gui(karte):
         tkinter darf nur aus dem Hauptlauf angesprochen werden. Der
         Hauptlauf fragt stattdessen alle 300 ms nach.
         """
-        if einstellung_lesen("update_pruefung") == "nein":
+        if einstellung_lesen("update_pruefung", "ja") == "nein":
             return
         heute = datetime.now().strftime("%Y-%m-%d")
         if einstellung_lesen("update_geprueft") == heute:
