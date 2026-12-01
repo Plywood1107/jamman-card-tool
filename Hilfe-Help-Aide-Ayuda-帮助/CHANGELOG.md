@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.145.17 — 2026-12-01
+
+### Behoben: Die Kopfzeile hatte eine andere Schrift und einen anderen Einzug
+
+Julius zu 3.145.16: **»das stimmt nicht!«** — berechtigt, und der Grund war ein Denkfehler
+von mir: Die **Liste** wird mit `schrift(13)` gezeichnet, die **Kopfzeile** stand auf
+`schrift(12)`, und meine Messung rechnete mit `schrift(10)`. Drei verschiedene Größen —
+die Ausrichtung konnte so nicht stimmen.
+
+Jetzt gilt: Die Kopfzeile übernimmt **Schrift und linken Einzug der Liste**; beides wird am
+Widget gemessen (`liste.cget("font")`, `liste.bbox(0)[0]`). Damit können Kopfzeile und Werte
+nicht mehr auseinanderlaufen, auch wenn die Schriftgrößen später geändert werden.
+
+Gemessene Abweichung der Zeichenketten: höchstens 6 Punkte (Auflösungsgrenze durch ganze
+Leerzeichen).
+
 ## 3.145.16 — 2026-12-01
 
 ### Behoben: Kopfzeile stand in Japanisch und Chinesisch neben den Werten

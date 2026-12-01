@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.16 (01.12.2026)"
+FASSUNG = "3.145.17 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -17100,9 +17100,12 @@ def gui(karte):
     # Kopfzeile als Variable: sie richtet sich nach denselben Breiten wie die
     # Datenzeilen (20.11.2026).
     kopf_var = tk.StringVar(value="")
-    tk.Label(fenster, textvariable=kopf_var,
+    # NAME GEBEN (1.12.2026): Die Kopfzeile braucht dieselbe Schrift wie die Liste, sonst
+    # stehen ihre Spalten nicht über den Werten. Dafür muß das Widget ansprechbar sein.
+    kopf_widget = tk.Label(fenster, textvariable=kopf_var,
         font=schrift(12), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
-        anchor="w", justify="left").pack(fill="x", padx=14)
+        anchor="w", justify="left")
+    kopf_widget.pack(fill="x", padx=14)
 
     # Suchen und sortieren (17.11.2026: die Liste ließ sich nur in
     # Ordnerreihenfolge ansehen — bei 200 Plätzen zu wenig).
@@ -17788,12 +17791,31 @@ def gui(karte):
         # Bündig setzen: Breiten nach dem längsten Wert DIESER Sprache
         # (20.11.2026 — vorher standen sie fest im Code und paßten nur deutsch).
         felder = [(r[1], r[2], r[3], r[4], r[5], r[6], r[7]) for r in rohdaten]
-        # Schrift zum Messen: dieselbe, mit der Liste und Kopfzeile gezeichnet werden.
-        # Ohne Tk bleibt es bei der Zeichenrechnung (dann wie früher).
+        # SCHRIFT DER LISTE NEHMEN, NICHT RATEN (1.12.2026): Die Liste wird mit
+        # schrift(13) gezeichnet, die Kopfzeile stand auf schrift(10) — und meine Messung
+        # benutzte 10. Deshalb konnte die Ausrichtung nicht stimmen (Julius: »das stimmt
+        # nicht!«). Jetzt liest die Messung die Schrift der Liste und die Kopfzeile bekommt
+        # dieselbe; damit können beide nie wieder auseinanderlaufen.
         _mess_schrift = None
         try:
             import tkinter.font as _tkfont
-            _mess_schrift = _tkfont.Font(root=fenster, font=schrift(10))
+            _listen_schrift = liste.cget("font")
+            # Die Kopfzeile ist ein Label im Hauptfenster (kopf_widget). Es bekommt dieselbe
+            # Schrift UND denselben linken Einzug wie der Text in der Liste — sonst steht
+            # die ganze Kopfzeile um die Differenz verschoben (Label padx=14, Liste ~2:
+            # Julius sah »das stimmt nicht!«). Der Einzug wird am Widget gemessen.
+            try:
+                kopf_widget.configure(font=_listen_schrift)
+            except (NameError, Exception):
+                pass
+            try:
+                liste.update_idletasks()
+                _kasten = liste.bbox(0)
+                if _kasten:
+                    kopf_widget.configure(padx=_kasten[0])
+            except Exception:
+                pass
+            _mess_schrift = _tkfont.Font(root=fenster, font=_listen_schrift)
         except Exception:
             _mess_schrift = None
         kopfzeile, gesetzt = spalten_layout(
