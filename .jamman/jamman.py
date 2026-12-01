@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.19 (01.12.2026)"
+FASSUNG = "3.145.20 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -11564,6 +11564,40 @@ def _pad(text, breite, links=True):
     return text + " " * fehlt if links else " " * fehlt + text
 
 
+def _zeichne_kopf(leinwand, liste, datenzeile, werte, kopf, kopf_schrift, liste_schrift):
+    """Kopfwörter genau über ihre Spalten zeichnen — ohne Leerzeichen-Rechnung.
+
+    Quelle der Zielstellen ist die FERTIGE Datenzeile, gemessen mit der LISTENSCHRIFT
+    (die Schrift, mit der die Liste zeichnet). Der Einzug kommt aus dem Listbox selbst
+    (liste.bbox(0)[0]) — nicht aus einer Annahme. Jedes Kopfwort wird an seine Stelle
+    gezeichnet, mit seiner eigenen Schrift.
+    """
+    leinwand.delete("all")
+    if not datenzeile or not werte:
+        return
+    start = 4
+    try:
+        liste.update_idletasks()
+        kasten = liste.bbox(0)
+        if kasten:
+            start = kasten[0]
+    except Exception:
+        pass
+    ziele, pos = [], 0
+    for wort in (str(w) for w in werte):
+        stelle = datenzeile.find(wort, pos)
+        if stelle < 0:
+            continue
+        ziele.append(start + liste_schrift.measure(datenzeile[:stelle]))
+        pos = stelle + len(wort)
+    hoehe = int(leinwand.cget("height"))
+    for nummer, wort in enumerate(str(w) for w in kopf):
+        if nummer >= len(ziele):
+            break
+        leinwand.create_text(ziele[nummer], hoehe // 2, anchor="w", text=wort,
+                             fill=FARBE_LEISE, font=kopf_schrift)
+
+
 def kopfzeile_auf_zeilen(kopfzeile_fehlt, kopf, zeilen, felder, kopf_schrift,
                          liste_schrift):
     """Kopfzeile so auffüllen, daß ihre Wörter über den Werten stehen.
@@ -17070,9 +17104,15 @@ def gui(karte):
     # Spalten auszurichten — Julius: »der stand vor dem test war besser als all das, was
     # jetzt passiert«. Also wieder wie vorher: Schrift 12, Einzug 14, Ausrichtung durch die
     # gemeinsame Zeichenrechnung von Kopf- und Datenzeile.
-    tk.Label(fenster, textvariable=kopf_var,
-        font=schrift(12), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
-        anchor="w", justify="left").pack(fill="x", padx=14)
+    # KOPFZEILE AUF EINER LEINWAND (1.12.2026): Julius: »mach die spalten und den versatz
+    # gerade«. Nach vier Fehlversuchen mit Leerzeichen-Auffüllung (Kopfzeile hat eine
+    # ANDERE Schrift als die Liste — schrift 12 gegen 13) wird jedes Kopfwort jetzt an
+    # seine gemessene Spaltenstelle GEZEICHNET, statt mit Leerzeichen dorthin gepolstert.
+    # Damit gibt es keine Rechnung mehr, die danebenliegen kann.
+    kopf_hoehe = max(20, round(18 * SKALA))
+    kopf_leinwand = tk.Canvas(fenster, height=kopf_hoehe, bg=FARBE_HINTERGRUND,
+                              highlightthickness=0, borderwidth=0)
+    kopf_leinwand.pack(fill="x")
 
     # Suchen und sortieren (17.11.2026: die Liste ließ sich nur in
     # Ordnerreihenfolge ansehen — bei 200 Plätzen zu wenig).
@@ -17780,6 +17820,19 @@ def gui(karte):
             kopf_var.set(kopfzeile or "")
         except Exception:
             pass
+        # Kopfwörter an die gemessenen Spaltenstellen zeichnen (siehe oben).
+        try:
+            _zeichne_kopf(kopf_leinwand, liste, gesetzt[0] if gesetzt else "",
+                          felder[0] if felder else (),
+                          [T("Ordner"), T("Name"), T("Dauer"), T("Stoppart"),
+                           T("Wdg."), T("Tempo"), T("Rhythmus")],
+                          _kopf_schrift, _liste_schrift_obj)
+        except Exception as _fehler:
+            try:
+                kopf_leinwand.create_text(8, 12, anchor="w", text=kopfzeile or "",
+                                          fill=FARBE_LEISE, font=schrift(12))
+            except Exception:
+                pass
         for (nummer, name, _pname, _dauer, _stop, _wdg, _tempo, _rhy, marke,
              dauer, bpm, rueck, hat_ton), zeile in zip(rohdaten, gesetzt):
             zeilen.append({"text": zeile + marke, "nummer": nummer, "name": name,

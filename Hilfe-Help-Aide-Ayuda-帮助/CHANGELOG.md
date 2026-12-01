@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.145.20 — 2026-12-01
+
+### Die Kopfzeile wird gezeichnet, nicht gepolstert
+
+Julius: **»mach die spalten und den versatz gerade«**. Nach vier Fehlversuchen mit
+Leerzeichen-Auffüllung ist die Ursache jetzt beseitigt, statt sie zu umrechnen:
+
+**Kopfzeile und Liste haben verschiedene Schriften** (12 gegen 13). Jedes Auffüllen mit
+Leerzeichen — egal in welcher Schrift gemessen — landet deshalb irgendwo daneben.
+
+Jetzt steht die Kopfzeile auf einer **Leinwand**, und jedes Wort wird an seine **gemessene
+Spaltenstelle gezeichnet**:
+
+- Zielstelle = Einzug des Listentextes (`liste.bbox(0)[0]`) + Position des Wertes in der
+  fertigen Datenzeile, gemessen mit der **Listenschrift**.
+- Gezeichnet wird das Wort dort mit seiner **eigenen** Schrift.
+
+Es gibt keine Rechnung mehr, die danebenliegen kann: das Wort steht genau da, wo der Wert
+steht. Geprüft mit einem Bildausschnitt 1:1 in Japanisch — `停止方法` über `終端`,
+`再生` über `ループ`, `長さ` über `0:34.0`.
+
+Das Fenster ist wieder in natürlicher Größe je Sprache (deutsch 1000 × 827, japanisch
+1000 × 834).
+
 ## 3.145.19 — 2026-12-01
 
 ### Die Kopfzeile steht über den Werten — und das Fenster ist wieder wie vor dem Test
