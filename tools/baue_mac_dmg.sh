@@ -60,6 +60,15 @@ Wichtig
 Die Programmdateien müssen neben dem Programm liegen. Wenn du das Bündel
 verschiebst, verschiebe den ganzen Ordner — nicht nur das Symbol.
 
+Automatische Aktualisierung
+---------------------------
+Das Werkzeug kann sich selbst erneuern (Menü → »Neueste Fassung holen«). Das geht nur,
+wenn die Programmdateien in DEINEM Ordner liegen — also z. B. in »Programme« in deinem
+Benutzerordner (Finder → Gehe zu → Benutzer → Programme), nicht im systemweiten
+/Applications. Dort fehlt das Schreibrecht, und das Werkzeug meldet dann, daß es sich
+hier nicht ersetzen kann. Von Hand aktualisieren geht immer: neue Fassung laden,
+Ordner ersetzen.
+
 Nötig ist Python 3 mit tkinter (auf dem Mac meist schon vorhanden).
 Für MP3 und M4A zusätzlich ffmpeg (brew install ffmpeg) — WAV geht ohne.
 

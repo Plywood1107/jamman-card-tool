@@ -22,7 +22,12 @@ AppVerName=JamMan Card Tool {#AppVersion}
 AppPublisher=Julius Krause
 AppPublisherURL=https://www.julius-k.de/tool/
 AppSupportURL=https://github.com/Suilui1/jamman-card-tool/issues
-DefaultDirName={autopf}\JamMan Card Tool
+; EIGENER BENUTZERORDNER, nicht Program Files (1.12.2026).
+; Das Werkzeug aktualisiert sich selbst: es holt das neue ZIP und ersetzt seine
+; Programmdateien. In »Program Files« dürfte es das nicht (kein Schreibrecht ohne
+; Administrator), und die Selbstaktualisierung meldete »Die Programmdateien lassen sich
+; hier nicht ersetzen«. Im Benutzerordner geht es ohne Nachfrage.
+DefaultDirName={localappdata}\Programs\JamMan Card Tool
 DefaultGroupName=JamMan Card Tool
 DisableProgramGroupPage=yes
 OutputDir=..\dist-installer
@@ -34,6 +39,7 @@ SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+; Ohne Administratorrechte: der Installer schreibt nur in den eigenen Ordner.
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 
