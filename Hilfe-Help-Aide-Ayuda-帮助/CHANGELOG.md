@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.145.7 — 2026-12-01
+
+### Geändert
+
+- **Das Werkzeug aktualisiert sich jetzt von selbst.** Bisher war die Vorgabe »nur
+  melden«: ein Knopf in der Kopfleiste zeigte die neue Fassung, ersetzt wurde erst auf
+  Klick. Jetzt wird eine neue Fassung beim Start im Hintergrund geholt und eingesetzt —
+  abschaltbar über `update_install=nein` in `~/.jamman-werkzeug.cnf`. Vorher legt das
+  Werkzeug eine Sicherung `sicherung-vor-update` an.
+- **Selbsttest hängt nicht mehr.** Drei Fehler, die den Prüflauf im Bau stundenlang
+  blockierten: die Zeitüberschreitung je Sprache wurde nicht abgefangen, das Kind schrieb
+  in eine Pipe, die volllief (und blockierte dann beim Schreiben), und der Auftrag hatte
+  keine eigene Frist. Jetzt: 90 Sekunden je Sprache, Ausgabe in Dateien, Notbremse nach
+  12 Minuten.
+
 ## 3.145.6 — 2026-11-29
 
 ### Geändert
