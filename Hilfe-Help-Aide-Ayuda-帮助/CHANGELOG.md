@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.145.8 — 2026-12-01
+
+### Geändert
+
+- **Anleitung für macOS 26 und 27.** In der DMG stand, beim ersten Start helfe
+  Rechtsklick → »Öffnen« → noch einmal »Öffnen«. Diesen zweiten Knopf gibt es seit
+  macOS 15 nicht mehr. Neu: Doppelklick → Systemeinstellungen → Datenschutz & Sicherheit →
+  »Dennoch öffnen« → mit Touch ID oder Paßwort bestätigen.
+- **Bau:** Das ZIP für die Selbstaktualisierung wird jetzt im Bau erzeugt und angehängt;
+  ein zweiter Anlauf wiederholt gescheiterte Aufträge von selbst.
+
 ## 3.145.7 — 2026-12-01
 
 ### Geändert
