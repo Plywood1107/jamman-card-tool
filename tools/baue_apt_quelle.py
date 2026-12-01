@@ -97,7 +97,7 @@ def baue(quelle: Path, ziel: Path) -> int:
             shutil.copy2(deb, kopie)
         control = lies_control(deb)
         teile.append(abschnitt(kopie, control, "pool"))
-        fassung = [z for z in control.splitlines() if z.startswith("Version:")][0]
+        fassung = next(z for z in control.splitlines() if z.startswith("Version:"))
         print("  %-40s %s" % (deb.name, fassung.split(":", 1)[1].strip()))
     packages = "\n\n".join(teile) + "\n"
     (ziel / "Packages").write_text(packages, encoding="utf-8")

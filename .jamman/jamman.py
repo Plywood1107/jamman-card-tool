@@ -11525,7 +11525,7 @@ def kopfzeile_nach_pixeln(kopf, breiten, felder, schrift_obj):
         ziel.append(x)
         breite_px = schrift_obj.measure(zellen[spalte].ljust(breite))
         x += breite_px + schrift_obj.measure(" ")
-    gebaut, erreicht = "  ", schrift_obj.measure("  ")
+    gebaut = "  "
     for spalte, text in enumerate(kopf):
         if spalte == len(kopf) - 1:
             gebaut += str(text)
