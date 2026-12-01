@@ -757,3 +757,29 @@ where the music is. Deleting these files does **not** touch the card itself.
 > and other owners!" — DigiTech Support, 19 November 2026
 
 **Both are real replies with a date; none of it is paid for.**
+
+
+## Known limitation: column alignment in Japanese
+
+In the **Japanese** interface the column headers (名前, 長さ, 停止方法 …) do not sit exactly
+above their values, depending on how long the patch titles are — measured at 10 to 20 points,
+least in the first column.
+
+**What has been tried** (all in `jamman.py`, column layout):
+
+1. Padding by **characters** with double width for kanji (`_anzeigebreite`) — drifts, because
+   kanji are drawn wider than two character cells.
+2. Padding by **pixels** with `tkinter.font.Font` — failed on some Python versions, where the
+   character path silently takes over.
+3. Header **drawn on a canvas** — needs the position of the list, which is not fixed while the
+   window is being built.
+4. Header in the **same font size** as the list (13) — helps, but does not remove the rest.
+5. Header as its **own listbox** with the same pixel line — leaves 10 to 20 points.
+
+**Guess for the next attempt:** a real table with individual cells (`ttk.Treeview`, one
+column per field). There the column position is a property of the widget, not of padded text,
+so an offset cannot arise. It is a rebuild of the list (selection, dragging, marks), which is
+why it is not done yet.
+
+**How to measure it:** `werkzeuge/sichtpruefung.py --karte PATH --foto /tmp/x.png --sprache ja`
+captures the window; count the x positions of a header word and the first value in the image.

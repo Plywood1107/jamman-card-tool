@@ -759,3 +759,32 @@ durch das Löschen dieser Dateien **nicht** angefaßt.
 
 **Beides sind echte Rückmeldungen mit Datum; nichts davon ist bezahlt oder
 gekauft.**
+
+
+## Bekannte Grenze: Spaltenausrichtung in Japanisch
+
+In der **japanischen** Oberfläche stehen die Kopfwörter (名前, 長さ, 停止方法 …) je nach
+Länge der Patch-Titel **nicht genau** über ihren Werten — gemessen sind es 10 bis 20 Punkte,
+in der ersten Spalte am wenigsten.
+
+**Was schon versucht wurde** (alles in `jamman.py`, Spaltenaufbau):
+
+1. Auffüllen nach **Zeichen** mit doppelter Breite für Kanji (`_anzeigebreite`) — driftet,
+   weil Kanji breiter gezeichnet werden als zwei Zeichenzellen.
+2. Auffüllen nach **Bildpunkten** mit `tkinter.font.Font` — scheiterte in manchen
+   Python-Fassungen (dort greift still die Zeichenrechnung).
+3. Kopfzeile auf einer **Leinwand gezeichnet** — braucht die Lage der Liste, die beim Aufbau
+   noch nicht feststeht.
+4. Kopfzeile in **derselben Schriftgröße** wie die Liste (13) — hilft, beseitigt den Rest
+   aber nicht.
+5. Kopfzeile als **eigene Listbox** mit derselben Punkte-Zeile — bleibt ein Rest von
+   10 bis 20 Punkten.
+
+**Vermutung für den nächsten Versuch:** eine echte Tabelle mit eigenen Zellen
+(`ttk.Treeview` mit je einer Spalte pro Feld). Dort ist die Spaltenlage eine Eigenschaft des
+Widgets, nicht eines aufgefüllten Textes — ein Versatz kann dann nicht entstehen. Das ist ein
+Umbau der Liste (Auswahl, Ziehen, Marken), deshalb steht er noch aus.
+
+**Wer es messen will:** `werkzeuge/sichtpruefung.py --karte PFAD --foto /tmp/x.png --sprache ja`
+nimmt das Fenster auf; die x-Positionen von Kopfwort und erstem Wert lassen sich im Bild
+auszählen.
