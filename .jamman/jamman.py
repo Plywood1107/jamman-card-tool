@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.22 (01.12.2026)"
+FASSUNG = "3.145.23 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10607,23 +10607,26 @@ def fenster_dunkler_rahmen(fenster, dunkel: bool) -> None:
 
 
 def fenster_an_bildschirm(fenster) -> None:
-    """Fenster darf nicht größer als der Bildschirm werden (unten abgeschnitten).
+    """Fenster darf nicht größer als der Bildschirm werden — und ist in jeder Sprache
+    gleich groß.
 
-    ZURÜCKGENOMMEN (1.12.2026): Ich hatte Höhe und Breite festgesetzt (857, 1021), damit
-    jede Sprache gleich groß ist. Julius: »die Werte stehen anders als vorher (verschoben)«
-    — mit der breiteren Fensterfassung saß die Tabelle anders. Jetzt wieder wie vor dem
-    Test: natürliche Größe je Sprache, nur gekappt, wenn der Bildschirm nicht reicht.
+    Julius hat den Stand VOR dem großen Test als den besseren bezeichnet: feste Größe
+    1021 × 857 in allen Sprachen, damit beim Umschalten nichts springt. Gemessen waren
+    vorher: deutsch 857 Punkte hoch, englisch/chinesisch/japanisch 843, französisch
+    21 Punkte breiter (1021 statt 1000). 1021 ist der größte gemessene Bedarf.
     """
     try:
         fenster.update_idletasks()
-        breite = fenster.winfo_reqwidth()
-        hoehe = fenster.winfo_reqheight()
+        breite = max(1021, fenster.winfo_reqwidth())
+        hoehe = max(857, fenster.winfo_reqheight())
         sbreite = fenster.winfo_screenwidth()
         shoehe = fenster.winfo_screenheight()
         rand = 80                      # Platz für Titelleiste und Taskleiste
         if breite > sbreite - rand or hoehe > shoehe - rand:
             fenster.geometry("%dx%d+%d+%d" % (
                 min(breite, sbreite - rand), min(hoehe, shoehe - rand), 20, 30))
+        else:
+            fenster.geometry("%dx%d" % (breite, hoehe))
     except Exception:                      # bewusst: Tk kennt die Maße immer, reine Sicherung
         pass
 
@@ -17064,13 +17067,14 @@ def gui(karte):
              font=schrift(15, fest=True, titel=True),
              bg=FARBE_HINTERGRUND, fg=FARBE_SCHRIFT).pack(pady=(12, 2))
 
-    # Wie vor dem Test (1.12.2026): Der Hinweis erscheint nur, wenn es für die Sprache
-    # einen gibt. Meine feste 28-Punkte-Zeile in jeder Sprache hat das Fenster höher
-    # gemacht — Julius: »die Werte stehen anders als vorher«.
-    if SPRACHE in UEBERSETZUNGSHINWEIS:
-        tk.Label(fenster, text=UEBERSETZUNGSHINWEIS[SPRACHE],
-                 bg=FARBE_HINTERGRUND, fg=FARBE_HINWEIS,
-                 font=schrift(11)).pack(pady=(2, 0))
+    # Hinweiszeile in JEDER Sprache (leer, wo es keinen Hinweis gibt) mit fester Höhe —
+    # damit der Aufbau beim Umschalten gleich bleibt (Stand vor dem Test).
+    _hinweis_rahmen = tk.Frame(fenster, height=28, bg=FARBE_HINTERGRUND)
+    _hinweis_rahmen.pack(pady=(2, 0), fill="x")
+    _hinweis_rahmen.pack_propagate(False)
+    tk.Label(_hinweis_rahmen, text=UEBERSETZUNGSHINWEIS.get(SPRACHE, ""),
+             bg=FARBE_HINTERGRUND, fg=FARBE_HINWEIS,
+             font=schrift(11)).place(relx=0.5, rely=0.5, anchor="center")
 
     pfad_var = tk.StringVar(value=basis or T("keine Karte gefunden"))
     tk.Label(fenster, textvariable=pfad_var, bg=FARBE_HINTERGRUND,

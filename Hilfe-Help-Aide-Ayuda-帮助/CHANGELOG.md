@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.145.23 — 2026-12-01
+
+### Fenster wieder 1021 × 857 in jeder Sprache — Kopfzeile gezeichnet
+
+Julius hat den Stand **vor dem großen Test** als den besseren bezeichnet. Der ist wieder
+hergestellt — und mit der Kopfzeile verbunden, die jetzt auch mit seinen Namen stimmt:
+
+- **Fenster:** 1021 × 857 in **allen acht** Sprachen (gemessen). Vorher sprang es beim
+  Umschalten: deutsch 857 hoch, englisch/chinesisch/japanisch 843, französisch 21 Punkte
+  breiter.
+- **Hinweiszeile:** in jeder Sprache vorhanden (leer, wo es keinen Hinweis gibt), feste
+  Höhe 28 Punkte — damit der Aufbau gleich bleibt.
+- **Kopfzeile:** wird an die gemessene Spaltenstelle **gezeichnet** (aus 3.145.21) — damit
+  steht sie in Japanisch mit seinen Patch-Namen über den Werten.
+
+Geprüft: acht Sprachen je 1021 × 857; Japanisch `名前` über `NUX-trance-bass-26`,
+`停止方法` über `終端`, `再生` über `ループ`, `テンポ` über `120 BPM`.
+
 ## 3.145.22 — 2026-12-01
 
 ### Das DMG-Bündel ist selbsttragend — Ziehen nach »Programme« genügt
