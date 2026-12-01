@@ -248,7 +248,11 @@ jobs:
               --title "JamMan Card Tool ${{ github.ref_name }}" \
               --notes "Linux-Paket (.deb) samt signierter Paketquelle, macOS (.dmg/.pkg) und Windows-Installer."
           fi
-          for datei in pakete/*.deb pakete/*.exe pakete/*.dmg pakete/*.pkg; do
+          # Zusätzlich unter FESTEM Namen: Die Website verweist auf
+          # releases/latest/download/<name>; ein Name mit Fassungsnummer bricht bei jeder
+          # neuen Fassung (1.12.2026: jamman-card-tool_3.145.8_all.deb).
+          for deb in pakete/*.deb; do cp "$deb" pakete/jamman-card-tool.deb; done
+          for datei in pakete/*.deb pakete/*.exe pakete/*.dmg pakete/*.pkg pakete/*.zip; do
             echo "Hänge $datei an ${{ github.ref_name }}"
             gh release upload "${{ github.ref_name }}" "$datei" --clobber \
               --repo "${{ github.repository }}"
