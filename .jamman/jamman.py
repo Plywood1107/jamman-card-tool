@@ -10837,25 +10837,32 @@ def _funktionstest_einzeln(sprachen):
         # hing der Auftrag dadurch 25 Minuten ohne eine Zeile Ausgabe (Julius:
         # »ist der hänger gelöst?«). Jetzt: kürzere Frist, Ausgabe wird auch bei
         # Überschreitung gezeigt, und der Lauf gilt als Befund.
-        try:
-            lauf = subprocess.run(
-                [sys.executable, os.path.abspath(__file__),
-                 "funktionstest", "--sprache", sprache],
-                capture_output=True, text=True, env=umgebung, timeout=90)
-        except subprocess.TimeoutExpired as zu_spaet:
-            print(T("  [BEFUND] %s: Zeitüberschreitung nach 90 Sekunden") % sprache)
-            for teil in (zu_spaet.stdout, zu_spaet.stderr):
-                if teil:
-                    text = teil.decode("utf-8", "replace") if isinstance(teil, bytes) else teil
-                    print(text, end="")
-            gesamt = 1
-            continue
-        if lauf.stdout:
-            print(lauf.stdout, end="")
-        if lauf.stderr:
-            print(lauf.stderr, end="")
-        if lauf.returncode != 0:
-            gesamt = 1
+        # AUSGABE IN DATEIEN, NICHT IN PIPES (1.12.2026): capture_output=True hängte.
+        # Das Kind schreibt seinen Bericht und sehr viele Zeilen (beim Fenstertest startet
+        # ein Browser, der den Bildschirmrand mit Meldungen füllt); ist die Pipe voll und
+        # niemand liest, blockiert das Kind — es kam nie zum Ende, und der Auftrag lief in
+        # die Zeitüberschreitung. Dateien haben kein Limit.
+        import tempfile as _tempfile
+        with _tempfile.TemporaryFile() as aus, _tempfile.TemporaryFile() as fehler:
+            try:
+                lauf = subprocess.run(
+                    [sys.executable, os.path.abspath(__file__),
+                     "funktionstest", "--sprache", sprache],
+                    stdout=aus, stderr=fehler, env=umgebung, timeout=90)
+            except subprocess.TimeoutExpired:
+                aus.seek(0)
+                fehler.seek(0)
+                print(T("  [BEFUND] %s: Zeitüberschreitung nach 90 Sekunden") % sprache)
+                print(aus.read().decode("utf-8", "replace"), end="")
+                print(fehler.read().decode("utf-8", "replace")[-2000:], end="")
+                gesamt = 1
+                continue
+            aus.seek(0)
+            fehler.seek(0)
+            print(aus.read().decode("utf-8", "replace"), end="")
+            print(fehler.read().decode("utf-8", "replace"), end="")
+            if lauf.returncode != 0:
+                gesamt = 1
             if lauf.returncode < 0 or lauf.returncode > 1:
                 print(T("  [FEHL] Fenstertest (%s): Absturz, Rückgabe %s")
                       % (sprache, lauf.returncode))
