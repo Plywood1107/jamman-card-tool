@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.145.9 — 2026-12-01
+
+### Geändert
+
+- **Installationsanleitung Schritt für Schritt.** Julius: „das install prozedere ist nicht
+  sauber beschrieben". Neu stehen beide Wege getrennt in der DMG: das `.pkg` (Doppelklick →
+  „Fertig" → Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen" → zweiter
+  Dialog vom Installationsprogramm → Paßwort) und das `.dmg` (ziehen, dann dieselbe
+  Freigabe). Dazu „Warum das so ist" und „Wenn etwas nicht klappt".
+
 ## 3.145.8 — 2026-12-01
 
 ### Geändert

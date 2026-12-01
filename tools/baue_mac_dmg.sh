@@ -41,43 +41,51 @@ find "$INHALT" \( -name "._*" -o -name "__pycache__" -o -name "*.log" \) -prune 
 
 cat > "$INHALT/So installieren.txt" <<TXT
 JamMan Card Tool $FASSUNG — so installieren
-==========================================
+=============================================
 
-1. »JamMan Card Tool.app« mit der Maus auf den Ordner »Programme« ziehen.
-2. Das Fenster schließen. Das Programm steht jetzt im Programme-Ordner.
+Zwei Wege. Das .pkg ist der einfachere.
 
-Beim ersten Start — ab macOS 15, also auch macOS 26 und 27
-----------------------------------------------------------
-Doppelklick auf das Symbol. macOS meldet: »… kann nicht geöffnet werden, weil Apple
-nicht prüfen kann, ob sie Schadsoftware enthält.« Das ist normal für Programme, die
-nicht bei Apple angemeldet sind.
 
-Dann:
-  a) Apfelmenü → Systemeinstellungen
-  b) Datenschutz & Sicherheit → Abschnitt »Sicherheit«
-  c) Dort steht die Meldung zum Programm mit dem Knopf »Dennoch öffnen«
-  d) »Dennoch öffnen« → mit Touch ID oder Paßwort bestätigen
-  e) Das Programm noch einmal starten — ab jetzt mit Doppelklick.
+A) Das .pkg — der einfache Weg
+------------------------------
+1. Doppelklick auf JamMan-Card-Tool-macos.pkg.
+2. macOS meldet: »… kann nicht geöffnet werden, weil Apple nicht prüfen kann, ob sie
+   Schadsoftware enthält.« Darunter zwei Knöpfe: »In den Papierkorb« und »Fertig«.
+   → »Fertig« wählen. (NICHT »In den Papierkorb« — der löscht das Paket.)
+3. Apfelmenü → Systemeinstellungen → »Datenschutz & Sicherheit«.
+   Nach unten scrollen bis zum Abschnitt »Sicherheit«.
+   Dort steht die Meldung zum Paket mit dem Knopf »Dennoch öffnen«.
+   → »Dennoch öffnen« drücken.
+   (Der Knopf erscheint dort etwa eine Stunde lang nach dem Doppelklick.)
+4. Jetzt erscheint ein ZWEITER Dialog — diesmal vom Installationsprogramm selbst.
+   Auch dort »Dennoch öffnen« drücken.
+5. Paßwort eingeben oder mit Touch ID bestätigen. Die Installation läuft durch.
+6. Fertig: JamMan Card Tool liegt in »Programme« und startet per Doppelklick.
 
-Bis macOS 14 half statt dessen: rechte Maustaste → »Öffnen« → im Dialog noch einmal
-»Öffnen«. Seit macOS 15 fehlt dieser zweite Knopf.
 
-Wichtig
--------
-Die Programmdateien müssen neben dem Programm liegen. Wenn du das Bündel
-verschiebst, verschiebe den ganzen Ordner — nicht nur das Symbol.
+B) Das .dmg — zum Ziehen
+------------------------
+1. Doppelklick auf das .dmg, das Fenster öffnet sich.
+2. JamMan Card Tool auf den Ordner »Programme« ziehen, Fenster schließen.
+3. Beim ersten Start dasselbe wie oben ab Schritt 2: Doppelklick auf das Programm,
+   »Fertig«, dann Systemeinstellungen → »Datenschutz & Sicherheit« → »Dennoch öffnen«,
+   und im zweiten Dialog (vom Programm selbst) noch einmal »Dennoch öffnen«.
+4. Ab jetzt startet es per Doppelklick.
 
-Nötig ist Python 3 mit tkinter (auf dem Mac meist schon vorhanden).
-Für MP3 und M4A zusätzlich ffmpeg (brew install ffmpeg) — WAV geht ohne.
 
-Automatische Aktualisierung
----------------------------
-Das Werkzeug erneuert sich selbst (Menü → »Neueste Fassung holen«). Das geht nur, wenn
-die Programmdateien in DEINEM Ordner liegen — z. B. »Programme« im Benutzerordner,
-nicht im systemweiten /Applications. Dort fehlt das Schreibrecht, und das Werkzeug
-meldet, daß es sich hier nicht ersetzen kann.
+Warum das so ist
+----------------
+Das Programm ist nicht bei Apple angemeldet (kein Entwicklerkonto, das kostet jährlich).
+macOS fragt deshalb EINMAL nach einer Freigabe. Danach fragt es nicht wieder.
 
-Quelltext: https://github.com/Suilui1/jamman-card-tool
+
+Wenn etwas nicht klappt
+-----------------------
+· Kein »Dennoch öffnen« zu sehen: den Doppelklick wiederholen und sofort in die
+  Systemeinstellungen gehen — der Knopf bleibt nur etwa eine Stunde stehen.
+· Das Programm startet, zeigt aber kein Fenster: im Terminal
+  »JamMan Card Tool« von Hand starten und die Meldung an den Entwickler schicken.
+
 TXT
 
 ln -s /Applications "$INHALT/Programme"
