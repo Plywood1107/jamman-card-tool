@@ -201,6 +201,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Versuch ${{ github.run_attempt }}: gescheitert, wird wiederholt."
+          # Erst warten, bis der Lauf fertig ist — sonst verweigert gh run rerun.
+          for i in $(seq 1 80); do
+            stand=$(gh run view "${{ github.run_id }}" --repo "${{ github.repository }}" \
+                      --json status --jq .status)
+            [ "$stand" = "completed" ] && break
+            sleep 15
+          done
+          echo "Lauf ist $stand — jetzt wiederholen"
           gh run rerun "${{ github.run_id }}" --failed --repo "${{ github.repository }}"
 
   veroeffentlichen:
