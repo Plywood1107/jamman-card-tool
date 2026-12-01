@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.145.22 — 2026-12-01
+
+### Das DMG-Bündel ist selbsttragend — Ziehen nach »Programme« genügt
+
+Julius zog das Symbol aus dem DMG in den Ordner »Programme« und bekam:
+
+> **Die Programmdateien liegen nicht mehr neben dem Bündel. Bitte das Bündel in den
+> entpackten Ordner zurücklegen.**
+
+Zu Recht: Das Bündel war nur eine Hülle und suchte seine Programmdateien **neben** sich.
+Im DMG lagen sie dort — nach dem Ziehen nicht mehr.
+
+Behoben:
+- Die Programmdateien liegen jetzt **im Bündel** (`Contents/Resources/jamman`). Das Bündel
+  trägt alles bei sich; das Ziehen des Symbols allein genügt.
+- Die Startdatei sucht **zuerst im Bündel**, dann neben sich — der alte Weg funktioniert
+  weiter.
+- Im DMG liegen nur noch **drei** Dinge: das Programm, der Ordner »Programme« und die
+  Anleitung. Vorher lagen die Programmdateien zusätzlich lose daneben und verwirrten.
+
+Geprüft: Bündel in einen **leeren** Ordner gelegt und gestartet — es läuft und meldet
+seine Fassung.
+
 ## 3.145.21 — 2026-12-01
 
 ### Kopfzeile: nach dem Füllen gezeichnet, mit dem echten Ursprung

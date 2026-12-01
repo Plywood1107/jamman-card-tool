@@ -37,6 +37,21 @@ cp "$HIER/JamMan-macOS.command" "$HIER/LICENSE" "$HIER/README.de.md" "$HIER/READ
 cp -R "$HIER/Hilfe-Help-Aide-Ayuda-帮助" "$INHALT/"
 cp -R "$HIER/JamMan Card Tool.app" "$INHALT/"
 chmod +x "$INHALT/JamMan-macOS.command" "$INHALT/JamMan Card Tool.app/Contents/MacOS/start"
+
+# SELBSTTRAGENDES BÜNDEL (1.12.2026): Die Programmdateien kommen zusätzlich INS Bündel
+# (Contents/Resources/jamman). Julius zog das Symbol aus dem DMG nach »Programme« und
+# bekam »Die Programmdateien liegen nicht mehr neben dem Bündel« — zu Recht. Jetzt trägt
+# das Bündel alles bei sich, und das Ziehen allein genügt.
+INNEN="$INHALT/JamMan Card Tool.app/Contents/Resources/jamman"
+mkdir -p "$INNEN"
+cp -R "$INHALT/.jamman" "$INNEN/"
+cp "$HIER/JamMan-macOS.command" "$HIER/LICENSE" "$HIER/README.de.md" "$HIER/README.md" "$INNEN/"
+cp -R "$HIER/Hilfe-Help-Aide-Ayuda-帮助" "$INNEN/"
+chmod +x "$INNEN/JamMan-macOS.command"
+# Die losen Dateien neben dem Bündel braucht es im DMG nicht mehr — sonst liegt alles
+# doppelt und verwirrt (»was soll ich ziehen?«).
+rm -rf "$INHALT/.jamman" "$INHALT/JamMan-macOS.command" "$INHALT/Hilfe-Help-Aide-Ayuda-帮助" \
+       "$INHALT/LICENSE" "$INHALT/README.de.md" "$INHALT/README.md"
 find "$INHALT" \( -name "._*" -o -name "__pycache__" -o -name "*.log" \) -prune -exec rm -rf {} + 2>/dev/null || true
 
 cat > "$INHALT/So installieren.txt" <<TXT
