@@ -1,5 +1,33 @@
 # Changelog
 
+## 3.145.19 — 2026-12-01
+
+### Die Kopfzeile steht über den Werten — und das Fenster ist wieder wie vor dem Test
+
+Julius: **»die Werte stehen anders als vorher (verschoben)«** und **»japanisch kann so
+nicht bleiben«**.
+
+**Zurückgenommen** (Fenster wie vor dem Test):
+- Natürliche Fenstergröße je Sprache statt fest 1021 × 857 (deutsch 1000 × 827,
+  japanisch/chinesisch 1000 × 839, französisch 1045 × 853 — genau die Werte von vorher).
+- Der Hinweis zur vorläufigen Übersetzung erscheint wieder nur dort, wo es einen gibt
+  (vorher hatte ich ihn in jeder Sprache als leere Zeile eingefügt).
+
+**Behoben** (die eigentliche Ursache des Versatzes): Kopfzeile und Liste werden mit
+**verschiedenen Schriften** gezeichnet — Kopfzeile `schrift(12)`, Liste `schrift(13)`.
+Meine bisherigen Versuche haben die Kopfzeile mit der **Listenschrift** aufgefüllt; die
+Rechnung stimmte dann, die Anzeige nicht.
+
+Jetzt wird jede mit ihrer **eigenen** Schrift gemessen: die Zielstellen kommen aus der
+fertigen Datenzeile (Listenschrift), die Kopfzeile wird in ihrer Schrift bis dorthin
+aufgefüllt. Gemessene Abweichung:
+
+| Sprache | vorher | jetzt |
+|---|---|---|
+| japanisch | −37 Punkte | **−5 bis +4** |
+| chinesisch | −31 Punkte | **−5 bis +4** |
+| deutsch, französisch | 0 | **−4 bis +4** |
+
 ## 3.145.18 — 2026-12-01
 
 ### Zurückgenommen: die Spaltenausrichtung
