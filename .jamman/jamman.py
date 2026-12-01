@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.30 (01.12.2026)"
+FASSUNG = "3.145.31 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -10791,6 +10791,18 @@ def _aufteilung_migrieren():
     ordner = os.path.dirname(eigener)
     if os.path.basename(ordner) == ".jamman":
         return False
+    # NIE IN EIN APP-BÜNDEL SCHREIBEN (1.12.2026): Julius sah zweimal
+    # »USB-Modul fehlt … [Errno 13] Permission denied: …/JamMan Card Tool.app/…/
+    # greenglass.py«. macOS verbietet das Schreiben in ein App-Bündel; die Umräumung lief
+    # trotzdem und scheiterte. Ein Bündel ist fertig eingerichtet — dort wird nichts
+    # verschoben und nichts nachgelegt.
+    if ".app/Contents/" in eigener.replace(os.sep, "/"):
+        return False
+    try:
+        if not os.access(ordner, os.W_OK):
+            return False
+    except OSError:
+        return False
     if not os.path.exists(eigener):
         return False
     programm = os.path.join(ordner, ".jamman")
@@ -17127,12 +17139,16 @@ def gui(karte):
     # gemeinsame Zeichenrechnung von Kopf- und Datenzeile.
     # Kopfzeile: Stand 1.12.2026 (vor dem großen Test) — eigenes Label, Schrift 12,
     # Einzug 14, gemeinsame Zeichenrechnung mit den Datenzeilen.
-    # GLEICHE SCHRIFT WIE DIE LISTE (1.12.2026): Kopfzeile 12, Liste 13 — daran ist jede
-    # Ausrichtung gescheitert. Mit derselben Schrift und derselben Zeichenrechnung stehen
-    # die Wörter über den Werten, ohne daß etwas gemessen wird.
-    tk.Label(fenster, textvariable=kopf_var,
-        font=schrift(13), bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
-        anchor="w", justify="left").pack(fill="x", padx=14)
+    # KOPFZEILE ALS LISTBOX — die endgültige Lösung (1.12.2026): Ein Label und eine Liste
+    # zeichnen Text unterschiedlich (Einzug, Schriftauflösung), wie oft ich es auch
+    # berechne. Dieselbe Widget-Art MIT DERSELBEN Punkte-Zeile kann dagegen nicht
+    # auseinanderlaufen: Beide zeichnen dieselbe Zeichenkette mit demselben Rand.
+    kopf_box = tk.Listbox(fenster, height=1, font=schrift(13),
+                          bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
+                          highlightthickness=0, borderwidth=0,
+                          activestyle="none", selectmode="browse",
+                          exportselection=False, takefocus=0)
+    kopf_box.pack(fill="x", padx=14)
 
     # Suchen und sortieren (17.11.2026: die Liste ließ sich nur in
     # Ordnerreihenfolge ansehen — bei 200 Plätzen zu wenig).
@@ -17843,6 +17859,12 @@ def gui(karte):
             gesamt=976)
         try:
             kopf_var.set(kopfzeile or "")
+        except Exception:
+            pass
+        try:
+            kopf_box.delete(0, "end")
+            if kopfzeile:
+                kopf_box.insert("end", kopfzeile)
         except Exception:
             pass
 

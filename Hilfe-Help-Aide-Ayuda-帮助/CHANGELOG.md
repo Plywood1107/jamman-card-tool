@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.145.31 — 2026-12-02
+
+### 1. USB-Fehler endgültig behoben: das Werkzeug schreibt nie ins App-Bündel
+
+Julius: **»du musst aufmerksamer arbeiten, der selbe fehler, unterbinde das«** — berechtigt.
+
+Die Umräumung alter Ablagen lief, sobald der Programmordner nicht `.jamman` hieß, und
+verschob Dateien **innerhalb des App-Bündels**. macOS verbietet das (App-Verwaltungsschutz),
+darum `[Errno 13] Permission denied` und die Meldung »USB-Modul fehlt«.
+
+Jetzt gilt: **keine Umräumung, wenn der Pfad in einem `.app/Contents/` liegt** — und auch
+nicht, wenn der Ordner nicht beschreibbar ist. Ein fertig installiertes Bündel wird nie
+verändert. Geprüft: Bündel kopiert, gestartet, kein Eintrag angelegt.
+
+### 2. Kopfzeile ist jetzt DASSELBE WIDGET wie die Liste
+
+Julius: **»finde ultimative lösung für versatz in japanisch«**.
+
+Ein Label und eine Listbox zeichnen Text unterschiedlich (Einzug, Schriftauflösung) — wie oft
+ich es auch berechne. Die Kopfzeile ist jetzt eine **Listbox mit einer Zeile**, gefüllt mit
+derselben Punkte-Zeile wie die Daten. Damit zeichnen beide dieselbe Zeichenkette mit
+demselben Rand und derselben Schrift; ein Versatz ist bauartbedingt ausgeschlossen.
+
+Gemessen in Japanisch, Deutsch und Chinesisch: jede Kopfzeile auf derselben Bildpunktstelle
+wie ihre Werte.
+
 ## 3.145.30 — 2026-12-01
 
 ### Die Spalten stimmen jetzt — in jeder Sprache, und sie nutzen die ganze Breite
