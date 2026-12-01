@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.13 (01.12.2026)"
+FASSUNG = "3.145.14 (01.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2994,6 +2994,11 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Error: the card cannot be written to (%s).',
+        '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Usual causes: the card is write-protected, the pedal is still',
+        '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  connected to the computer, or a Finder window holds the file. Fix: eject the',
+        '  auswerfen und neu einstecken — dann noch einmal versuchen.': '  card and plug it back in — then try again.',
+        '  Patch%d liegt nicht auf der Karte — wird aus der Sicherung angelegt.': '  Patch%d is not on the card — creating it from the backup.',
         'Update-Prüfung': 'Update check',
         'Fassung %s ist installiert — das Fenster startet neu.': 'Version %s is installed — the window restarts.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Display:       %dx%d pixels · scaling %s · interface %d %%',
@@ -4520,6 +4525,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Erreur : impossible d’écrire sur la carte (%s).',
+        '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Causes fréquentes : la carte est protégée en écriture, la pédale est encore',
+        '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  connectée à l’ordinateur, ou une fenêtre du Finder retient le fichier. Solution :',
+        '  auswerfen und neu einstecken — dann noch einmal versuchen.': '  éjecter la carte et la réinsérer — puis réessayer.',
+        '  Patch%d liegt nicht auf der Karte — wird aus der Sicherung angelegt.': '  Patch%d n’est pas sur la carte — recréé depuis la sauvegarde.',
         'Update-Prüfung': 'Vérification de mise à jour',
         'Fassung %s ist installiert — das Fenster startet neu.': 'La version %s est installée — la fenêtre redémarre.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Affichage :    %dx%d pixels · échelle %s · interface %d %%',
@@ -5954,6 +5964,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Error: no se puede escribir en la tarjeta (%s).',
+        '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Causas habituales: la tarjeta está protegida contra escritura, el pedal sigue',
+        '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  conectado al ordenador, o una ventana del Finder retiene el archivo. Solución:',
+        '  auswerfen und neu einstecken — dann noch einmal versuchen.': '  expulsar la tarjeta y volver a insertarla — luego intentarlo de nuevo.',
+        '  Patch%d liegt nicht auf der Karte — wird aus der Sicherung angelegt.': '  Patch%d no está en la tarjeta — se crea desde la copia de seguridad.',
         'Update-Prüfung': 'Comprobación de actualización',
         'Fassung %s ist installiert — das Fenster startet neu.': 'La versión %s está instalada: la ventana se reinicia.',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  Pantalla:      %dx%d píxeles · escala %s · interfaz %d %%',
@@ -7388,6 +7403,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Fehler: die Karte läßt sich nicht beschreiben (%s).': '错误：无法写入存储卡（%s）。',
+        '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  常见原因：存储卡被写保护、踏板还',
+        '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  连接在电脑上，或 Finder 窗口占用了文件。解决办法：把',
+        '  auswerfen und neu einstecken — dann noch einmal versuchen.': '  存储卡取出再插入 — 然后重试。',
+        '  Patch%d liegt nicht auf der Karte — wird aus der Sicherung angelegt.': '  Patch%d 不在存储卡上 — 将从备份中创建。',
         'Update-Prüfung': '更新检查',
         'Fassung %s ist installiert — das Fenster startet neu.': '版本 %s 已安装——窗口将重新启动。',
         '  Anzeige:       %dx%d Pixel · Skalierung %s · Oberfläche %d %%': '  显示:          %dx%d 像素 · 缩放 %s · 界面 %d %%',
@@ -19670,6 +19690,11 @@ def _absturz_protokoll(fehler):
 # ---------------------------------------------------------------- Italiano
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["it"] = {
+    'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Errore: impossibile scrivere sulla scheda (%s).',
+    '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Cause più frequenti: la scheda è protetta da scrittura, il pedale è ancora',
+    '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  collegato al computer, o una finestra del Finder trattiene il file. Rimedio:',
+    '  auswerfen und neu einstecken — dann noch einmal versuchen.': '  espellere la scheda e reinserirla — poi riprovare.',
+    '  Patch%d liegt nicht auf der Karte — wird aus der Sicherung angelegt.': '  Patch%d non è sulla scheda — viene creato dal backup.',
     '\n  %d Patches, %s belegt.': '\n  %d Patch, %s in uso.',
     '                  das Textmenü geht trotzdem: jamman.py menu)': '                  il menu testuale funziona comunque: jamman.py menu)',
     '                 (Fenster geht mit diesem Python nicht;': '                 (la finestra non funziona con questo Python;',
@@ -20664,6 +20689,11 @@ UEBERSETZUNGSHINWEIS["it"] = 'Traduzione provvisoria — correzioni benvenute.'
 # ---------------------------------------------------------------- Português
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["pt"] = {
+    'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Erro: não é possível gravar no cartão (%s).',
+    '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Causas mais comuns: o cartão está protegido contra gravação, o pedal ainda',
+    '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  ligado ao computador, ou uma janela do Finder retém o ficheiro. Solução:',
+    '  auswerfen und neu einstecken — dann noch einmal versuchen.': '  ejetar o cartão e voltar a inseri-lo — depois tentar de novo.',
+    '  Patch%d liegt nicht auf der Karte — wird aus der Sicherung angelegt.': '  Patch%d não está no cartão — é criado a partir da cópia de segurança.',
     '\n  %d Patches, %s belegt.': '\n  %d Patches, %s em uso.',
     '                  das Textmenü geht trotzdem: jamman.py menu)': '                  o menu de texto funciona mesmo assim: jamman.py menu)',
     '                 (Fenster geht mit diesem Python nicht;': '                 (a janela não funciona com este Python;',
@@ -21658,6 +21688,11 @@ UEBERSETZUNGSHINWEIS["pt"] = 'Tradução provisória — correções bem-vindas.
 # ---------------------------------------------------------------- 日本語
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["ja"] = {
+    'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'エラー: カードに書き込めません（%s）。',
+    '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  よくある原因: カードが書き込み保護されている、ペダルがまだ',
+    '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  接続されている、または Finder がファイルを保持しています。対処: カードを',
+    '  auswerfen und neu einstecken — dann noch einmal versuchen.': '  取り出して差し直してください — それからもう一度お試しください。',
+    '  Patch%d liegt nicht auf der Karte — wird aus der Sicherung angelegt.': '  Patch%d はカードにありません — バックアップから作成します。',
     '\n  %d Patches, %s belegt.': '\n  Patch %d 件、%s 使用中です。',
     '                  das Textmenü geht trotzdem: jamman.py menu)': '                  テキストメニューは使えます: jamman.py menu)',
     '                 (Fenster geht mit diesem Python nicht;': '                 (この Python ではウィンドウを表示できません;',

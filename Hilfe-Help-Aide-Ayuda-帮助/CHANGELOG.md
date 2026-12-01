@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.145.14 — 2026-12-01
+
+### Behoben
+
+- **Fünf neue Texte waren nur deutsch.** Die Prüfung »Texte des Werkzeugs« (Abschnitt 9)
+  fand sie sofort: Fehlermeldung bei schreibgeschützter Karte und der Hinweis beim
+  Zurückholen eines gelöschten Patches. Jetzt in allen acht Sprachen (998 Einträge je
+  Katalog).
+- **Demo-Bilder erneuert** — das Fenster ist seit 3.145.13 in jeder Sprache 1021 × 857
+  Punkte groß; die Bilder zeigten noch die alte Breite.
+
 ## 3.145.13 — 2026-12-01
 
 ### Behoben — von zwei neuen Prüfungen gefunden
