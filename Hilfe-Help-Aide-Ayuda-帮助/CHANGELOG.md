@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.145.26 — 2026-12-01
+
+### Feste Spalten in Punkten — kein Versatz durch lange Titel mehr
+
+Julius: **»wie verhindere ich den versatz in japanisch der durch meine titelnamen verursacht
+wird«**.
+
+Die Antwort ist strukturell: Bisher hing die Spaltenbreite an der **Zeichenzahl**; die
+Namensspalte wurde so breit wie der längste Titel, und die Kopfzeile mußte diesen
+Positionen nachrechnen. Jetzt gilt:
+
+- Jede Spalte hat eine **feste Breite in Punkten** (Name gedeckelt auf 420).
+- Ein längerer Titel wird mit **»…« gekürzt** statt die Spalte zu sprengen.
+- Kopfzeile und Werte benutzen **dieselben Zielstellen** (`SPALTEN_ZIELE`) — die Kopfzeile
+  wird dort gezeichnet, es gibt keine Leerzeichen-Suche mehr.
+
+Damit kann **kein Titel** und **keine Sprache** die Spalten verschieben.
+
+Dazu die Meldung »Achtung: … wird vom Pedal nicht gelesen« aus 3.145.25: sie lag über der
+Liste und verdeckte die Spalten — sie steht jetzt **darüber**.
+
 ## 3.145.25 — 2026-12-01
 
 ### Der Hinweis zu übersehenen Ordnern lag über der Liste
