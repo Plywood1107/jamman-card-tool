@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.145.39 — 2026-12-02
+
+### Sprachliste in Anleitung und Paket richtiggestellt
+
+Julius: **»bei den sprachen auf der site fehlt portugiesisch«**. Aufgeführt waren fünf
+Sprachen (Deutsch, Englisch, Französisch, Spanisch, Chinesisch); das Werkzeug hat **acht**.
+Es fehlten Portugiesisch, Italienisch und Japanisch — auf der Werkzeugseite, in der englischen
+Fassung, in beiden READMEs und auf der GitHub-Pages-Seite.
+
+Alle fünf Stellen berichtigt. **Neue Prüfregel** in `werkzeuge/seiten_pruefen.py`: jede
+Sprache aus `SPRACHEN` muß auf der Seite genannt sein — in der Sprache der Seite. Die alte
+Regel suchte nur Wendungen wie »fünf Sprachen« und konnte eine Aufzählung nicht prüfen.
+Gegenprobe: mit der alten Aufzählung schlägt die Regel an und nennt die fehlenden Sprachen.
+
 ## 3.145.38 — 2026-12-02
 
 ### Bau-Automat: dem ZIP-Schritt fehlte der Checkout
