@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.32 (02.12.2026)"
+FASSUNG = "3.145.33 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2542,9 +2542,10 @@ def befehl_teilen(basis, wav, name, schreiben, teile=None, laenge=None,
                     neu.append((von, von + MAX_LOOP_SEKUNDEN))
                     von += MAX_LOOP_SEKUNDEN
                 neu.append((von, bis))
-            print(T("  Teil %s wäre länger als %d Minuten — er wird geteilt, damit nichts")
-                  % (", ".join(str(i) for i in zu_lang), MAX_LOOP_SEKUNDEN // 60))
-            print(T("  verlorengeht. Aus %d Teilen werden %d.") % (len(mitteilen), len(neu)))
+            print(T("  Teil %s wäre länger als %d Minuten — er wird geteilt; "
+                    "aus %d Teilen werden %d.")
+                  % (", ".join(str(i) for i in zu_lang), MAX_LOOP_SEKUNDEN // 60,
+                     len(mitteilen), len(neu)))
             # Leere Teile verwerfen — beim Teilen an der Grenze kann ein 0-s-Rest
             # entstehen; schneide_bereich() lehnt ihn ab (»Teil 3 ließ sich nicht
             # schneiden«, Audioprüfung 2.12.2026).
@@ -3033,6 +3034,8 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d cut(s) placed at the requested length (%s).',
+        '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  Part %s would be longer than %d minutes — it is split; %d parts become %d.',
         'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Error: the card cannot be written to (%s).',
         '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Usual causes: the card is write-protected, the pedal is still',
         '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  connected to the computer, or a Finder window holds the file. Fix: eject the',
@@ -4564,6 +4567,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d coupe(s) placée(s) à la longueur demandée (%s).',
+        '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  La partie %s dépasserait %d minutes — elle est divisée ; de %d parties on passe à %d.',
         'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Erreur : impossible d’écrire sur la carte (%s).',
         '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Causes fréquentes : la carte est protégée en écriture, la pédale est encore',
         '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  connectée à l’ordinateur, ou une fenêtre du Finder retient le fichier. Solution :',
@@ -6003,6 +6008,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d corte(s) situado(s) en la longitud pedida (%s).',
+        '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  La parte %s superaría %d minutos — se divide; de %d partes se pasa a %d.',
         'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Error: no se puede escribir en la tarjeta (%s).',
         '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Causas habituales: la tarjeta está protegida contra escritura, el pedal sigue',
         '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  conectado al ordenador, o una ventana del Finder retiene el archivo. Solución:',
@@ -7442,6 +7449,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  已将 %d 处切点移到指定长度（%s）。',
+        '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  第 %s 段会超过 %d 分钟，现予拆分：%d 段变为 %d 段。',
         'Fehler: die Karte läßt sich nicht beschreiben (%s).': '错误：无法写入存储卡（%s）。',
         '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  常见原因：存储卡被写保护、踏板还',
         '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  连接在电脑上，或 Finder 窗口占用了文件。解决办法：把',
@@ -19826,6 +19835,8 @@ def _absturz_protokoll(fehler):
 # ---------------------------------------------------------------- Italiano
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["it"] = {
+        '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d taglio/i spostato/i alla lunghezza richiesta (%s).',
+        '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  La parte %s supererebbe %d minuti — viene divisa; da %d parti si passa a %d.',
     'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Errore: impossibile scrivere sulla scheda (%s).',
     '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Cause più frequenti: la scheda è protetta da scrittura, il pedale è ancora',
     '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  collegato al computer, o una finestra del Finder trattiene il file. Rimedio:',
@@ -20825,6 +20836,8 @@ UEBERSETZUNGSHINWEIS["it"] = 'Traduzione provvisoria — correzioni benvenute.'
 # ---------------------------------------------------------------- Português
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["pt"] = {
+        '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d corte(s) colocado(s) no comprimento pedido (%s).',
+        '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  A parte %s passaria de %d minutos — é dividida; de %d partes passam a %d.',
     'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Erro: não é possível gravar no cartão (%s).',
     '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  Causas mais comuns: o cartão está protegido contra gravação, o pedal ainda',
     '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  ligado ao computador, ou uma janela do Finder retém o ficheiro. Solução:',
@@ -21824,6 +21837,8 @@ UEBERSETZUNGSHINWEIS["pt"] = 'Tradução provisória — correções bem-vindas.
 # ---------------------------------------------------------------- 日本語
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["ja"] = {
+        '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d か所を指定の長さに合わせました（%s）。',
+        '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  パート %s は %d 分を超えるため分割します。%d 個が %d 個になります。',
     'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'エラー: カードに書き込めません（%s）。',
     '  Häufigste Ursachen: die Karte ist schreibgeschützt, das Pedal hängt noch': '  よくある原因: カードが書き込み保護されている、ペダルがまだ',
     '  am Rechner, oder ein Finder-Fenster hält die Datei. Abhilfe: Karte': '  接続されている、または Finder がファイルを保持しています。対処: カードを',

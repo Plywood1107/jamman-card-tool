@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.145.33 — 2026-12-02
+
+### Übersetzungen der neuen Meldungen
+
+Die beiden Meldungen aus 3.145.32 (»Schnitt auf die verlangte Länge gelegt« und »Teil wäre zu
+lang — er wird geteilt«) standen nur auf Deutsch; `werkzeuge/texte_pruefen.py` hat sie
+angemahnt. Jetzt in allen sieben Katalogen (en, fr, es, zh, it, pt, ja).
+
+Keine Änderung am Klang oder an der Teilung.
+
 ## 3.145.32 — 2026-12-02
 
 ### Audiokern auf drei Plattformen gemessen — zwei Fehler behoben
