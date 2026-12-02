@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.145.35 — 2026-12-02
+
+### Übersetzungen der Bündel-Meldung
+
+Die zwei neuen Sätze aus 3.145.34 (»Diese Installation liegt in einem App-Bündel …« und
+»So geht es: …«) standen nur auf Deutsch; `texte_pruefen.py` hat sie angemahnt. Jetzt in
+allen sieben Katalogen.
+
 ## 3.145.34 — 2026-12-02
 
 ### Selbstaktualisierung scheiterte mit »Is a directory«

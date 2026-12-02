@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.34 (02.12.2026)"
+FASSUNG = "3.145.35 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -3034,6 +3034,8 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'This installation lives inside an app bundle. macOS does not allow replacing the program files there.',
+        'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': 'How to proceed: download the new version and install it as usual:',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d cut(s) placed at the requested length (%s).',
         '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  Part %s would be longer than %d minutes — it is split; %d parts become %d.',
         'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Error: the card cannot be written to (%s).',
@@ -4567,6 +4569,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': "Cette installation se trouve dans un paquet d'application. macOS n'autorise pas le remplacement des fichiers du programme à l'intérieur.",
+        'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': "Voici comment faire : téléchargez la nouvelle version et installez-la comme d'habitude :",
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d coupe(s) placée(s) à la longueur demandée (%s).',
         '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  La partie %s dépasserait %d minutes — elle est divisée ; de %d parties on passe à %d.',
         'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Erreur : impossible d’écrire sur la carte (%s).',
@@ -6008,6 +6012,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'Esta instalación está dentro de un paquete de aplicación. macOS no permite reemplazar los archivos del programa ahí dentro.',
+        'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': 'Cómo seguir: descarga la nueva versión e instálala como siempre:',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d corte(s) situado(s) en la longitud pedida (%s).',
         '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  La parte %s superaría %d minutos — se divide; de %d partes se pasa a %d.',
         'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Error: no se puede escribir en la tarjeta (%s).',
@@ -7449,6 +7455,8 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': '此安装位于 App 套件内。macOS 不允许在其中替换程序文件。',
+        'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': '请这样做：下载新版本并按以往方式安装：',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  已将 %d 处切点移到指定长度（%s）。',
         '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  第 %s 段会超过 %d 分钟，现予拆分：%d 段变为 %d 段。',
         'Fehler: die Karte läßt sich nicht beschreiben (%s).': '错误：无法写入存储卡（%s）。',
@@ -19852,6 +19860,8 @@ def _absturz_protokoll(fehler):
 # ---------------------------------------------------------------- Italiano
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["it"] = {
+        'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'Questa installazione si trova dentro un bundle di applicazione. macOS non consente di sostituire i file del programma al suo interno.',
+        'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': 'Come procedere: scarica la nuova versione e installala come al solito:',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d taglio/i spostato/i alla lunghezza richiesta (%s).',
         '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  La parte %s supererebbe %d minuti — viene divisa; da %d parti si passa a %d.',
     'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Errore: impossibile scrivere sulla scheda (%s).',
@@ -20853,6 +20863,8 @@ UEBERSETZUNGSHINWEIS["it"] = 'Traduzione provvisoria — correzioni benvenute.'
 # ---------------------------------------------------------------- Português
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["pt"] = {
+        'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'Esta instalação está dentro de um pacote de aplicação. O macOS não permite substituir os arquivos do programa lá dentro.',
+        'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': 'Como proceder: baixe a nova versão e instale como de costume:',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d corte(s) colocado(s) no comprimento pedido (%s).',
         '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  A parte %s passaria de %d minutos — é dividida; de %d partes passam a %d.',
     'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'Erro: não é possível gravar no cartão (%s).',
@@ -21854,6 +21866,8 @@ UEBERSETZUNGSHINWEIS["pt"] = 'Tradução provisória — correções bem-vindas.
 # ---------------------------------------------------------------- 日本語
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["ja"] = {
+        'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'このインストールは App バンドル内にあります。macOS はその中のプログラムファイルの置き換えを許可しません。',
+        'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': '手順：新しいバージョンをダウンロードし、いつもどおりにインストールしてください。',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d か所を指定の長さに合わせました（%s）。',
         '  Teil %s wäre länger als %d Minuten — er wird geteilt; aus %d Teilen werden %d.': '  パート %s は %d 分を超えるため分割します。%d 個が %d 個になります。',
     'Fehler: die Karte läßt sich nicht beschreiben (%s).': 'エラー: カードに書き込めません（%s）。',
