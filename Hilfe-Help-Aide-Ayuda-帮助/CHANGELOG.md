@@ -1,5 +1,34 @@
 # Changelog
 
+## 3.145.46 — 2026-12-02
+
+### Windows: Selbsttest brach an einem Minuszeichen ab
+
+Gegenprobe zu 3.145.45 auf Julius' Windows-Rechner, mit geleertem PATH:
+
+```
+  Audiotest abgebrochen: 'charmap' codec can't encode character '\u2212'
+  Ergebnis: FEHLER gefunden
+```
+
+**Ursache:** Die Windows-Konsole schreibt in **cp1252**. Das Zeichen **U+2212** (−, das
+typografische Minus in »Ziel −1,000«) und jede japanische oder chinesische Zeile lassen sich
+darin nicht kodieren — Python bricht dann mitten im Lauf ab.
+
+**Behoben:**
+1. Alle 49 U+2212 durch den normalen Bindestrich ersetzt.
+2. Die Ausgabe wird beim Start auf **UTF-8 mit `errors="replace"`** gestellt — damit kommen
+   auch japanische und chinesische Zeilen durch, ohne das Programm zu beenden.
+
+**Gegengeprüft auf allen drei Systemen** — gleicher Lauf, PATH absichtlich ohne
+ffmpeg-Verzeichnis:
+
+| System | PATH | Ergebnis |
+|---|---|---|
+| macOS | `/usr/bin:/bin:/usr/sbin:/sbin` | alles in Ordnung (7/7 Tonprüfungen) |
+| Linux | `/bin` (ffmpeg liegt in `/usr/bin`) | 7/7 Tonprüfungen, nur das Fenster scheitert ohne Bildschirm |
+| Windows | `C:\Windows\System32;C:\Windows` | 7/7 Tonprüfungen, kein Abbruch |
+
 ## 3.145.45 — 2026-12-02
 
 ### Der Selbsttest fand ffprobe nicht (vom Finder gestartet)

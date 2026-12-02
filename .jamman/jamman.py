@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.45 (02.12.2026)"
+FASSUNG = "3.145.46 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -115,6 +115,25 @@ def _zertifikate_einrichten():
 
 
 _zertifikate_einrichten()
+
+
+def _ausgabe_utf8():
+    """Ausgabe auf UTF-8 stellen, damit Windows nicht an Sonderzeichen scheitert.
+
+    Anlaß 2.12.2026 (Julius' Windows-Lauf): Der Selbsttest brach ab mit
+    »'charmap' codec can't encode character '\u2212'« — die Windows-Konsole schreibt in
+    cp1252, und das Minuszeichen U+2212 (sowie jede japanische oder chinesische Zeile)
+    läßt sich darin nicht kodieren. Mit UTF-8 und errors="replace" kommt die Ausgabe
+    durch; fehlende Zeichen werden ersetzt statt das Programm zu beenden.
+    """
+    for strom in (sys.stdout, sys.stderr):
+        try:
+            strom.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
+_ausgabe_utf8()
 
 
 def ist_wechselmedium(mountpunkt):
@@ -3261,7 +3280,7 @@ TEXTE = {
         '  Kürzen:           %.3f s, Ende auf %d   %s': '  Shorten:          %.3f s, end at %d   %s',
         '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Read MP3:         %.3f s (should be 3.000)   %s',
         '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         ffmpeg missing — cannot test',
-        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normalise:        peak %.3f dBFS (target −1.000)   %s',
+        '  Normieren:        Spitze %.3f dBFS (Ziel -1,000)   %s': '  Normalise:        peak %.3f dBFS (target -1.000)   %s',
         '  Schneiden:        %.3f s, Inhalt %s   %s': '  Cut:              %.3f s, content %s   %s',
         '  Teilen:           %d Teile statt 2   FEHLER': '  Split:            %d parts instead of 2   ERROR',
         '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Split:            %d parts, reassembly %s, seam %d LSB   %s',
@@ -3628,8 +3647,8 @@ TEXTE = {
          'Browsing',
         'Normierung zurücknehmen …':
          'Undo normalisation …',
-        'auf −1 dB Spitze normalisieren':
-         'normalise to −1 dB peak',
+        'auf -1 dB Spitze normalisieren':
+         'normalise to -1 dB peak',
         'Anhebung höchstens auf 0 dB':
          'limit boost to 0 dB at most',
         'Sicherungen verwalten …':
@@ -4787,7 +4806,7 @@ TEXTE = {
         "Löschen": "Delete",
         "Karte auswerfen": "Eject card",
         "Pegel": "Level",
-        "auf −1 dB Spitze normieren": "normalise to −1 dB peak",
+        "auf -1 dB Spitze normieren": "normalise to -1 dB peak",
         "Teile": "Parts",
         "an Pausen schneiden": "cut at pauses",
         "Anhebung auf 0 dB begrenzen": "limit boost to 0 dB",
@@ -4840,7 +4859,7 @@ TEXTE = {
         '  Kürzen:           %.3f s, Ende auf %d   %s': '  Raccourcir :      %.3f s, fin à %d   %s',
         '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Lire MP3 :        %.3f s (attendu 3,000)   %s',
         '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC :        ffmpeg manque — non testable',
-        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normaliser :      crête %.3f dBFS (cible −1,000)   %s',
+        '  Normieren:        Spitze %.3f dBFS (Ziel -1,000)   %s': '  Normaliser :      crête %.3f dBFS (cible -1,000)   %s',
         '  Schneiden:        %.3f s, Inhalt %s   %s': '  Couper :          %.3f s, contenu %s   %s',
         '  Teilen:           %d Teile statt 2   FEHLER': '  Diviser :         %d parties au lieu de 2   ERREUR',
         '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Diviser :         %d parties, recomposition %s, joint %d LSB   %s',
@@ -5207,8 +5226,8 @@ TEXTE = {
          'Navigation',
         'Normierung zurücknehmen …':
          'Annuler la normalisation …',
-        'auf −1 dB Spitze normalisieren':
-         'normaliser à −1 dB crête',
+        'auf -1 dB Spitze normalisieren':
+         'normaliser à -1 dB crête',
         'Anhebung höchstens auf 0 dB':
          "limiter l'amplification à 0 dB au plus",
         'Sicherungen verwalten …':
@@ -6273,7 +6292,7 @@ TEXTE = {
         "Löschen": "Supprimer",
         "Karte auswerfen": "Éjecter la carte",
         "Pegel": "Niveau",
-        "auf −1 dB Spitze normieren": "normaliser à −1 dB crête",
+        "auf -1 dB Spitze normieren": "normaliser à -1 dB crête",
         "Teile": "Parties",
         "an Pausen schneiden": "couper aux silences",
         "Anhebung auf 0 dB begrenzen": "limiter la hausse à 0 dB",
@@ -6327,7 +6346,7 @@ TEXTE = {
         '  Kürzen:           %.3f s, Ende auf %d   %s': '  Acortar:          %.3f s, final en %d   %s',
         '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Leer MP3:         %.3f s (debería 3,000)   %s',
         '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         falta ffmpeg — no comprobable',
-        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normalizar:       pico %.3f dBFS (objetivo −1,000)   %s',
+        '  Normieren:        Spitze %.3f dBFS (Ziel -1,000)   %s': '  Normalizar:       pico %.3f dBFS (objetivo -1,000)   %s',
         '  Schneiden:        %.3f s, Inhalt %s   %s': '  Cortar:           %.3f s, contenido %s   %s',
         '  Teilen:           %d Teile statt 2   FEHLER': '  Dividir:          %d partes en vez de 2   ERROR',
         '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Dividir:          %d partes, recomposición %s, unión %d LSB   %s',
@@ -6681,7 +6700,7 @@ TEXTE = {
         'Patch%d zurückgeholt':
          'Parche %d restaurado',
         'Alle Patches werden auf gleiche Lautheit gebracht:\n\n  Ziel -18 dB Lautheit, Spitze höchstens -1 dB\n\nPatches, die schon passen, bleiben unangetastet. Nur die\nübrigen werden vorher gesichert und neu geschrieben.\n\nFortfahren?':
-         'Todos los parches se llevan al mismo volumen:\n\n  objetivo −18 dB de sonoridad, pico como máximo −1 dB\n\nLos parches que ya encajan quedan sin tocar. Sólo los demás se\nguardan y se reescriben.\n\n¿Continuar?',
+         'Todos los parches se llevan al mismo volumen:\n\n  objetivo -18 dB de sonoridad, pico como máximo -1 dB\n\nLos parches que ya encajan quedan sin tocar. Sólo los demás se\nguardan y se reescriben.\n\n¿Continuar?',
         '  Nichts zu tun: alle Patches liegen bereits auf der Ziel-Lautheit.':
          '  Nada que hacer: todos los parches ya están en el nivel objetivo.',
         '  Ein Patch war schon auf Ziel und blieb unverändert.':
@@ -6694,8 +6713,8 @@ TEXTE = {
          'Navegar',
         'Normierung zurücknehmen …':
          'Deshacer normalización …',
-        'auf −1 dB Spitze normalisieren':
-         'normalizar a −1 dB de pico',
+        'auf -1 dB Spitze normalisieren':
+         'normalizar a -1 dB de pico',
         'Anhebung höchstens auf 0 dB':
          'limitar el aumento a 0 dB como máximo',
         'Sicherungen verwalten …':
@@ -7760,7 +7779,7 @@ TEXTE = {
         "Löschen": "Borrar",
         "Karte auswerfen": "Expulsar tarjeta",
         "Pegel": "Nivel",
-        "auf −1 dB Spitze normieren": "normalizar a −1 dB pico",
+        "auf -1 dB Spitze normieren": "normalizar a -1 dB pico",
         "Teile": "Partes",
         "an Pausen schneiden": "cortar en pausas",
         "Anhebung auf 0 dB begrenzen": "limitar subida a 0 dB",
@@ -7814,7 +7833,7 @@ TEXTE = {
         '  Kürzen:           %.3f s, Ende auf %d   %s': '  缩短：            %.3f 秒，结尾为 %d   %s',
         '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  读取 MP3：        %.3f 秒（应为 3,000）   %s',
         '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC：        缺少 ffmpeg —— 无法测试',
-        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  归一化：          峰值 %.3f dBFS（目标 −1,000）   %s',
+        '  Normieren:        Spitze %.3f dBFS (Ziel -1,000)   %s': '  归一化：          峰值 %.3f dBFS（目标 -1,000）   %s',
         '  Schneiden:        %.3f s, Inhalt %s   %s': '  剪切：            %.3f 秒，内容 %s   %s',
         '  Teilen:           %d Teile statt 2   FEHLER': '  拆分：            %d 段而非 2 段   错误',
         '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  拆分：            %d 段，拼合 %s，接缝 %d LSB   %s',
@@ -8168,7 +8187,7 @@ TEXTE = {
         'Patch%d zurückgeholt':
          '已恢复 %d 号音色',
         'Alle Patches werden auf gleiche Lautheit gebracht:\n\n  Ziel -18 dB Lautheit, Spitze höchstens -1 dB\n\nPatches, die schon passen, bleiben unangetastet. Nur die\nübrigen werden vorher gesichert und neu geschrieben.\n\nFortfahren?':
-         '所有音色统一到相同响度：\n\n  目标 −18 dB 响度，峰值最高 −1 dB\n\n已经合适的音色不改动。只对其余音色先备份再重写。\n\n继续吗？',
+         '所有音色统一到相同响度：\n\n  目标 -18 dB 响度，峰值最高 -1 dB\n\n已经合适的音色不改动。只对其余音色先备份再重写。\n\n继续吗？',
         '  Nichts zu tun: alle Patches liegen bereits auf der Ziel-Lautheit.':
          '  无需处理：所有音色都已达到目标响度。',
         '  Ein Patch war schon auf Ziel und blieb unverändert.':
@@ -8181,8 +8200,8 @@ TEXTE = {
          '翻页',
         'Normierung zurücknehmen …':
          '撤销标准化 …',
-        'auf −1 dB Spitze normalisieren':
-         '标准化到 −1 dB 峰值',
+        'auf -1 dB Spitze normalisieren':
+         '标准化到 -1 dB 峰值',
         'Anhebung höchstens auf 0 dB':
          '提升最多到 0 dB',
         'Sicherungen verwalten …':
@@ -9247,7 +9266,7 @@ TEXTE = {
         "Löschen": "删除",
         "Karte auswerfen": "弹出存储卡",
         "Pegel": "音量",
-        "auf −1 dB Spitze normieren": "标准化到 −1 dB 峰值",
+        "auf -1 dB Spitze normieren": "标准化到 -1 dB 峰值",
         "Teile": "段数",
         "an Pausen schneiden": "在停顿处切分",
         "Anhebung auf 0 dB begrenzen": "提升限制在 0 dB",
@@ -11929,7 +11948,7 @@ def audiotest(basis=None, ausgeben=True):
         db = 20 * math.log10(spitze / 32767.0) if spitze else -999
         ok = abs(db + 1.0) < 0.05
         gut &= ok
-        sag(T("  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s")
+        sag(T("  Normieren:        Spitze %.3f dBFS (Ziel -1,000)   %s")
             % (db, "ok" if ok else "FEHLER"), ok)
 
         # 4) Kürzen mit Ausblenden
@@ -19502,7 +19521,7 @@ def gui(karte):
         if fade_wert:
             teile.append("Fade: letzte %.1f s ausblenden" % fade_wert)
         if normieren:
-            teile.append("Pegel: auf −1 dB Spitze normieren")
+            teile.append("Pegel: auf -1 dB Spitze normieren")
         elif gain_wert:
             teile.append("Pegel: %+.1f dB" % gain_wert)
         if fade_wert or gain_wert or normieren:
@@ -19767,7 +19786,7 @@ def gui(karte):
     tk.Label(wahl2, text="dB", bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left", padx=(3, 14))
     normieren_var = tk.BooleanVar(value=False)
-    HAKEN(wahl2, text=T("auf −1 dB Spitze normalisieren"),
+    HAKEN(wahl2, text=T("auf -1 dB Spitze normalisieren"),
                    variable=normieren_var, bg=FARBE_HINTERGRUND,
                    fg=FARBE_LEISE, activebackground=FARBE_HINTERGRUND,
                    activeforeground=FARBE_SCHRIFT,
@@ -20569,7 +20588,7 @@ TEXTE["it"] = {
         '  Kürzen:           %.3f s, Ende auf %d   %s': '  Accorciare:       %.3f s, fine a %d   %s',
         '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Leggere MP3:      %.3f s (atteso 3,000)   %s',
         '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         manca ffmpeg — non verificabile',
-        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normalizzare:     picco %.3f dBFS (obiettivo −1,000)   %s',
+        '  Normieren:        Spitze %.3f dBFS (Ziel -1,000)   %s': '  Normalizzare:     picco %.3f dBFS (obiettivo -1,000)   %s',
         '  Schneiden:        %.3f s, Inhalt %s   %s': '  Tagliare:         %.3f s, contenuto %s   %s',
         '  Teilen:           %d Teile statt 2   FEHLER': '  Dividere:         %d parti invece di 2   ERRORE',
         '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Dividere:         %d parti, ricomposizione %s, giunto %d LSB   %s',
@@ -21511,8 +21530,8 @@ TEXTE["it"] = {
     'an jeder gefundenen Pause trennen': 'dividi a ogni pausa trovata',
     'auch Loops über 10 Minuten schreiben (Pedal nimmt sie nicht an)': 'scrivi anche loop oltre 10 minuti (il pedale non li accetta)',
     'auf -1 dB Spitzenpegel normieren': 'normalizza a -1 dB di picco',
-    'auf −1 dB Spitze normalisieren': 'normalizza a −1 dB di picco',
-    'auf −1 dB Spitze normieren': 'normalizza a −1 dB di picco',
+    'auf -1 dB Spitze normalisieren': 'normalizza a -1 dB di picco',
+    'auf -1 dB Spitze normieren': 'normalizza a -1 dB di picco',
     'automatisch weiter': 'continua automaticamente',
     "bei 'zuruecknehmen': alle Patches aus der Sicherung": "con 'zuruecknehmen': tutti i Patch dal backup",
     'beim Start auf Update prüfen': "controlla gli aggiornamenti all'avvio",
@@ -21616,7 +21635,7 @@ TEXTE["pt"] = {
         '  Kürzen:           %.3f s, Ende auf %d   %s': '  Encurtar:         %.3f s, fim em %d   %s',
         '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Ler MP3:          %.3f s (esperado 3,000)   %s',
         '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         falta ffmpeg — não verificável',
-        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normalizar:       pico %.3f dBFS (alvo −1,000)   %s',
+        '  Normieren:        Spitze %.3f dBFS (Ziel -1,000)   %s': '  Normalizar:       pico %.3f dBFS (alvo -1,000)   %s',
         '  Schneiden:        %.3f s, Inhalt %s   %s': '  Cortar:           %.3f s, conteúdo %s   %s',
         '  Teilen:           %d Teile statt 2   FEHLER': '  Dividir:          %d partes em vez de 2   ERRO',
         '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Dividir:          %d partes, recomposição %s, junta %d LSB   %s',
@@ -22558,8 +22577,8 @@ TEXTE["pt"] = {
     'an jeder gefundenen Pause trennen': 'separar em cada pausa encontrada',
     'auch Loops über 10 Minuten schreiben (Pedal nimmt sie nicht an)': 'gravar também loops com mais de 10 minutos (o pedal não os aceita)',
     'auf -1 dB Spitzenpegel normieren': 'normalizar o nível de pico em -1 dB',
-    'auf −1 dB Spitze normalisieren': 'normalizar o pico em −1 dB',
-    'auf −1 dB Spitze normieren': 'ajustar o pico para −1 dB',
+    'auf -1 dB Spitze normalisieren': 'normalizar o pico em -1 dB',
+    'auf -1 dB Spitze normieren': 'ajustar o pico para -1 dB',
     'automatisch weiter': 'avançar automaticamente',
     "bei 'zuruecknehmen': alle Patches aus der Sicherung": "em 'zuruecknehmen': todos os Patches do backup",
     'beim Start auf Update prüfen': 'verificar atualização ao iniciar',
@@ -22663,7 +22682,7 @@ TEXTE["ja"] = {
         '  Kürzen:           %.3f s, Ende auf %d   %s': '  短縮:             %.3f 秒、末尾 %d   %s',
         '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  MP3 読み取り:     %.3f 秒（期待 3,000）   %s',
         '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         ffmpeg がありません — テスト不可',
-        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  ノーマライズ:     ピーク %.3f dBFS（目標 −1,000）   %s',
+        '  Normieren:        Spitze %.3f dBFS (Ziel -1,000)   %s': '  ノーマライズ:     ピーク %.3f dBFS（目標 -1,000）   %s',
         '  Schneiden:        %.3f s, Inhalt %s   %s': '  切り出し:         %.3f 秒、内容 %s   %s',
         '  Teilen:           %d Teile statt 2   FEHLER': '  分割:             %d 個（2 個のはず）   エラー',
         '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  分割:             %d 個、再結合 %s、継ぎ目 %d LSB   %s',
@@ -23605,8 +23624,8 @@ TEXTE["ja"] = {
     'an jeder gefundenen Pause trennen': '検出したすべての無音部分で分割',
     'auch Loops über 10 Minuten schreiben (Pedal nimmt sie nicht an)': '10 分を超えるループも書き込みます（ペダルは受け付けません）',
     'auf -1 dB Spitzenpegel normieren': '-1 dB のピーク値にノーマライズ',
-    'auf −1 dB Spitze normalisieren': '−1 dB のピークにノーマライズ',
-    'auf −1 dB Spitze normieren': 'ピークを −1 dB にノーマライズ',
+    'auf -1 dB Spitze normalisieren': '-1 dB のピークにノーマライズ',
+    'auf -1 dB Spitze normieren': 'ピークを -1 dB にノーマライズ',
     'automatisch weiter': '自動で続行',
     "bei 'zuruecknehmen': alle Patches aus der Sicherung": "'zuruecknehmen'のとき: バックアップからすべてのPatch",
     'beim Start auf Update prüfen': '起動時に更新を確認する',
