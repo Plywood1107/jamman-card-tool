@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.35 (02.12.2026)"
+FASSUNG = "3.145.36 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -3034,6 +3034,24 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        '  Audiotest abgebrochen: %s': '  Audio test aborted: %s',
+        '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Read length:      %.3f s · %d Hz · %d channel(s) · %d bit   %s',
+        '  Ergebnis: %s': '  Result: %s',
+        '  Kürzen:           %.3f s, Ende auf %d   %s': '  Shorten:          %.3f s, end at %d   %s',
+        '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Read MP3:         %.3f s (should be 3.000)   %s',
+        '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         ffmpeg missing — cannot test',
+        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normalise:        peak %.3f dBFS (target −1.000)   %s',
+        '  Schneiden:        %.3f s, Inhalt %s   %s': '  Cut:              %.3f s, content %s   %s',
+        '  Teilen:           %d Teile statt 2   FEHLER': '  Split:            %d parts instead of 2   ERROR',
+        '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Split:            %d parts, reassembly %s, seam %d LSB   %s',
+        '  Umwandeln:        48000 → 44100 Hz, %.3f s   %s': '  Convert:          48000 → 44100 Hz, %.3f s   %s',
+        'AUDIO — geprüft an selbst erzeugten Dateien': 'AUDIO — tested with self-generated files',
+        'Audiotest': 'Audio test',
+        'FEHLER gefunden': 'errors found',
+        'abweichend': 'different',
+        'alles in Ordnung': 'all fine',
+        'byte-gleich': 'byte-identical',
+        'identisch': 'identical',
         'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'This installation lives inside an app bundle. macOS does not allow replacing the program files there.',
         'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': 'How to proceed: download the new version and install it as usual:',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d cut(s) placed at the requested length (%s).',
@@ -4569,6 +4587,24 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        '  Audiotest abgebrochen: %s': '  Test audio interrompu : %s',
+        '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Lire la durée :   %.3f s · %d Hz · %d canal/canaux · %d bits   %s',
+        '  Ergebnis: %s': '  Résultat : %s',
+        '  Kürzen:           %.3f s, Ende auf %d   %s': '  Raccourcir :      %.3f s, fin à %d   %s',
+        '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Lire MP3 :        %.3f s (attendu 3,000)   %s',
+        '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC :        ffmpeg manque — non testable',
+        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normaliser :      crête %.3f dBFS (cible −1,000)   %s',
+        '  Schneiden:        %.3f s, Inhalt %s   %s': '  Couper :          %.3f s, contenu %s   %s',
+        '  Teilen:           %d Teile statt 2   FEHLER': '  Diviser :         %d parties au lieu de 2   ERREUR',
+        '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Diviser :         %d parties, recomposition %s, joint %d LSB   %s',
+        '  Umwandeln:        48000 → 44100 Hz, %.3f s   %s': '  Convertir :       48000 → 44100 Hz, %.3f s   %s',
+        'AUDIO — geprüft an selbst erzeugten Dateien': 'AUDIO — vérifié avec des fichiers générés',
+        'Audiotest': 'Test audio',
+        'FEHLER gefunden': 'erreurs trouvées',
+        'abweichend': 'différent',
+        'alles in Ordnung': 'tout est en ordre',
+        'byte-gleich': 'identique octet par octet',
+        'identisch': 'identique',
         'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': "Cette installation se trouve dans un paquet d'application. macOS n'autorise pas le remplacement des fichiers du programme à l'intérieur.",
         'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': "Voici comment faire : téléchargez la nouvelle version et installez-la comme d'habitude :",
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d coupe(s) placée(s) à la longueur demandée (%s).',
@@ -6012,6 +6048,24 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        '  Audiotest abgebrochen: %s': '  Prueba de audio interrumpida: %s',
+        '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Leer duración:    %.3f s · %d Hz · %d canal/canales · %d bits   %s',
+        '  Ergebnis: %s': '  Resultado: %s',
+        '  Kürzen:           %.3f s, Ende auf %d   %s': '  Acortar:          %.3f s, final en %d   %s',
+        '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Leer MP3:         %.3f s (debería 3,000)   %s',
+        '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         falta ffmpeg — no comprobable',
+        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normalizar:       pico %.3f dBFS (objetivo −1,000)   %s',
+        '  Schneiden:        %.3f s, Inhalt %s   %s': '  Cortar:           %.3f s, contenido %s   %s',
+        '  Teilen:           %d Teile statt 2   FEHLER': '  Dividir:          %d partes en vez de 2   ERROR',
+        '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Dividir:          %d partes, recomposición %s, unión %d LSB   %s',
+        '  Umwandeln:        48000 → 44100 Hz, %.3f s   %s': '  Convertir:        48000 → 44100 Hz, %.3f s   %s',
+        'AUDIO — geprüft an selbst erzeugten Dateien': 'AUDIO — comprobado con archivos generados',
+        'Audiotest': 'Prueba de audio',
+        'FEHLER gefunden': 'errores encontrados',
+        'abweichend': 'distinto',
+        'alles in Ordnung': 'todo en orden',
+        'byte-gleich': 'idéntico byte a byte',
+        'identisch': 'idéntico',
         'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'Esta instalación está dentro de un paquete de aplicación. macOS no permite reemplazar los archivos del programa ahí dentro.',
         'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': 'Cómo seguir: descarga la nueva versión e instálala como siempre:',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d corte(s) situado(s) en la longitud pedida (%s).',
@@ -7455,6 +7509,24 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        '  Audiotest abgebrochen: %s': '  音频测试中断：%s',
+        '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  读取时长：        %.3f 秒 · %d Hz · %d 声道 · %d 位   %s',
+        '  Ergebnis: %s': '  结果：%s',
+        '  Kürzen:           %.3f s, Ende auf %d   %s': '  缩短：            %.3f 秒，结尾为 %d   %s',
+        '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  读取 MP3：        %.3f 秒（应为 3,000）   %s',
+        '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC：        缺少 ffmpeg —— 无法测试',
+        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  归一化：          峰值 %.3f dBFS（目标 −1,000）   %s',
+        '  Schneiden:        %.3f s, Inhalt %s   %s': '  剪切：            %.3f 秒，内容 %s   %s',
+        '  Teilen:           %d Teile statt 2   FEHLER': '  拆分：            %d 段而非 2 段   错误',
+        '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  拆分：            %d 段，拼合 %s，接缝 %d LSB   %s',
+        '  Umwandeln:        48000 → 44100 Hz, %.3f s   %s': '  转换：            48000 → 44100 Hz，%.3f 秒   %s',
+        'AUDIO — geprüft an selbst erzeugten Dateien': '音频 —— 用自建文件测试',
+        'Audiotest': '音频测试',
+        'FEHLER gefunden': '发现错误',
+        'abweichend': '不一致',
+        'alles in Ordnung': '一切正常',
+        'byte-gleich': '字节一致',
+        'identisch': '一致',
         'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': '此安装位于 App 套件内。macOS 不允许在其中替换程序文件。',
         'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': '请这样做：下载新版本并按以往方式安装：',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  已将 %d 处切点移到指定长度（%s）。',
@@ -11056,6 +11128,12 @@ def funktionstest(sprachen=None, still=False):
     print(T("  Python:  %s") % sys.executable)
     print(T("  Fassung: %s") % FASSUNG)
     print()
+    # Audioprüfung gehört in DIESEN Bericht (Julius, 2.12.2026: »im selbsttest dialog«)
+    try:
+        audiotest(ausgeben=True)
+    except Exception as fehler:
+        print(T("  Audiotest abgebrochen: %s") % fehler)
+    print()
 
     # 1. Testkarte anlegen
     temp = tempfile.mkdtemp(prefix="jamman-test-")
@@ -11449,6 +11527,179 @@ def traceback_parameter(teile):
     return ["%s" % (art,)]
 
 
+def audiotest(basis=None, ausgeben=True):
+    """Prüft die Audiowege des Werkzeugs an selbst erzeugten Dateien.
+
+    Julius (2.12.2026): »wo ist der knopf für den audiotest, der gehört zum selbsttest«.
+
+    Alles wird in einem temporären Ordner erzeugt — keine Karte, kein Pedal, keine
+    Nutzerdatei wird angefaßt. Gemessen wird, nicht geschätzt: Dauer, Pegel, Byte-Vergleich.
+    Gibt (alles_in_ordnung, bericht) zurück; mit ausgeben=False wird nichts gedruckt.
+    """
+    import shutil as _sh
+    import tempfile
+    import wave
+
+    zeilen = []
+
+    def sag(text, ok=None):
+        zeilen.append(text)
+        if ausgeben:
+            print(text)
+        return ok
+
+    def sinus(pfad, sekunden, rate=44100, kanaele=2, pegel_db=-6.0, stille=None):
+        import array as _array
+        import math as _math
+        amp = 10 ** (pegel_db / 20.0) * 32767
+        daten = _array.array("h")
+        for i in range(int(sekunden * rate)):
+            t = i / rate
+            v = 0 if (stille and stille[0] <= t < stille[1]) else int(
+                amp * _math.sin(2 * _math.pi * 440 * t))
+            for _ in range(kanaele):
+                daten.append(v)
+        with wave.open(pfad, "wb") as w:
+            w.setnchannels(kanaele); w.setsampwidth(2); w.setframerate(rate)
+            w.writeframes(daten.tobytes())
+        return pfad
+
+    def lies(pfad):
+        with wave.open(pfad, "rb") as w:
+            return (w.getnframes(), w.getframerate(), w.getnchannels(),
+                    w.getsampwidth(), w.readframes(w.getnframes()))
+
+    ordner = tempfile.mkdtemp(prefix="jamman-audiotest-")
+    gut = True
+    try:
+        sag("")
+        sag(T("AUDIO — geprüft an selbst erzeugten Dateien"))
+        # 1) Lesen und Dauer
+        q = sinus(os.path.join(ordner, "test.wav"), 3.0)
+        dauer, rate, kanaele, bits = wav_info(q)
+        ok = abs(dauer - 3.0) < 0.002 and rate == 44100 and kanaele == 2 and bits == 16
+        gut &= ok
+        sag(T("  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s")
+            % (dauer, rate, kanaele, bits, "ok" if ok else "FEHLER"), ok)
+
+        # 2) Schneiden sample-genau
+        z = os.path.join(ordner, "schnitt.wav")
+        schneide_bereich(q, z, 1.0, 2.0)
+        n, r, _k, _b, d = lies(z)
+        _n0, _r0, _k0, _b0, d0 = lies(q)
+        import array as _array
+        a = _array.array("h"); a.frombytes(d)
+        o = _array.array("h"); o.frombytes(d0)
+        anfang = int(1.0 * r) * kanaele
+        ok = list(a) == list(o[anfang:anfang + len(a)]) and abs(n / r - 1.0) < 0.002
+        gut &= ok
+        sag(T("  Schneiden:        %.3f s, Inhalt %s   %s")
+            % (n / r, T("identisch") if ok else T("abweichend"),
+               "ok" if ok else "FEHLER"), ok)
+
+        # 3) Normieren über den Weg der Karte (Tempkarte)
+        karte = os.path.join(ordner, "karte", "JamManSoloXT")
+        os.makedirs(os.path.join(karte, "Patch01", "PhraseA"), exist_ok=True)
+        import uuid as _uuid
+        _sh.copyfile(q, os.path.join(karte, "Patch01", "PhraseA", "phrase.wav"))
+        open(os.path.join(karte, "Patch01", "PhraseA", "phrase.xml"), "w",
+             encoding="utf-8").write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<Phrase>\n<IsLoop>1</IsLoop>\n'
+            '<BeatsPerMinute>120</BeatsPerMinute>\n<PhraseUUID>%s</PhraseUUID>\n'
+            '</Phrase>\n' % _uuid.uuid4())
+        open(os.path.join(karte, "Patch01", "patch.xml"), "w", encoding="utf-8").write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<Patch>\n<PatchName>Vorlage</PatchName>\n'
+            '<StopMode>StopAtEndOfLoop</StopMode>\n<RhythmType>Silence</RhythmType>\n'
+            '<PatchUUID>%s</PatchUUID>\n</Patch>\n' % _uuid.uuid4())
+        # Die Kartenbefehle schreiben ihren eigenen Bericht auf die Ausgabe — für den
+        # Selbsttest-Dialog wird das abgefangen, sonst steht zwischen den Messungen
+        # »Neuer Patch: Patch02« und ähnliches.
+        import contextlib as _ctx
+        import io as _io
+        with _ctx.redirect_stdout(_io.StringIO()):
+            befehl_aufspielen(karte, q, T("Audiotest"), True, normieren=True)
+        neu = sorted(x for x in os.listdir(karte) if x.startswith("Patch"))[-1]
+        _n, _r, _k, _b, dn = lies(os.path.join(karte, neu, "PhraseA", "phrase.wav"))
+        aa = _array.array("h"); aa.frombytes(dn)
+        spitze = max(max(aa), -min(aa))
+        db = 20 * math.log10(spitze / 32767.0) if spitze else -999
+        ok = abs(db + 1.0) < 0.05
+        gut &= ok
+        sag(T("  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s")
+            % (db, "ok" if ok else "FEHLER"), ok)
+
+        # 4) Kürzen mit Ausblenden
+        lang = sinus(os.path.join(ordner, "lang.wav"), 8.0)
+        ku = os.path.join(ordner, "kurz.wav")
+        _sh.copyfile(lang, ku)
+        kuerze_wav(ku, 5.0, blende=0.012)
+        n, r, _k, _b, dk = lies(ku)
+        ak = _array.array("h"); ak.frombytes(dk)
+        ok = abs(n / r - 5.0) < 0.002 and abs(ak[-1]) <= 8
+        gut &= ok
+        sag(T("  Kürzen:           %.3f s, Ende auf %d   %s")
+            % (n / r, ak[-1], "ok" if ok else "FEHLER"), ok)
+
+        # 5) Umwandeln (48 kHz → 44,1 kHz)
+        q48 = sinus(os.path.join(ordner, "48k.wav"), 2.0, rate=48000)
+        z44 = os.path.join(ordner, "44k.wav")
+        ok = bool(wandle_nach_44k(q48, z44)) and abs(lies(z44)[0] / 44100.0 - 2.0) < 0.01
+        gut &= ok
+        sag(T("  Umwandeln:        48000 → 44100 Hz, %.3f s   %s")
+            % (lies(z44)[0] / 44100.0, "ok" if ok else "FEHLER"), ok)
+
+        # 6) mp3/flac über ffmpeg (nur wenn vorhanden)
+        ff = werkzeug_pfad("ffmpeg")
+        if ff:
+            import subprocess as _sp
+            mp3 = os.path.join(ordner, "test.mp3")
+            _sp.run([ff, "-y", "-loglevel", "error", "-i", q, "-b:a", "192k", mp3],
+                    capture_output=True)
+            d_mp3 = wav_info(mp3)[0] if os.path.exists(mp3) else 0
+            ok = abs(d_mp3 - 3.0) < 0.15
+            gut &= ok
+            sag(T("  MP3 lesen:        %.3f s (soll 3,000)   %s")
+                % (d_mp3, "ok" if ok else "FEHLER"), ok)
+        else:
+            sag(T("  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar"))
+
+        # 7) Teilen mit Naht (kurz gehalten, damit der Test schnell bleibt)
+        teil_karte = os.path.join(ordner, "karte-teilen", "JamManSoloXT")
+        os.makedirs(os.path.join(teil_karte, "Patch01", "PhraseA"), exist_ok=True)
+        _sh.copyfile(q, os.path.join(teil_karte, "Patch01", "PhraseA", "phrase.wav"))
+        _sh.copyfile(os.path.join(karte, "Patch01", "PhraseA", "phrase.xml"),
+                     os.path.join(teil_karte, "Patch01", "PhraseA", "phrase.xml"))
+        _sh.copyfile(os.path.join(karte, "Patch01", "patch.xml"),
+                     os.path.join(teil_karte, "Patch01", "patch.xml"))
+        lang2 = sinus(os.path.join(ordner, "teilen.wav"), 8.0)
+        with _ctx.redirect_stdout(_io.StringIO()):
+            befehl_teilen(teil_karte, lang2, T("Audiotest"), True, teile=2)
+        teile = sorted(x for x in os.listdir(teil_karte) if x.startswith("Patch"))[1:]
+        if len(teile) == 2:
+            d1 = lies(os.path.join(teil_karte, teile[0], "PhraseA", "phrase.wav"))[4]
+            d2 = lies(os.path.join(teil_karte, teile[1], "PhraseA", "phrase.wav"))[4]
+            _n2, _r2, _k2, _b2, d0b = lies(lang2)
+            ok = (d1 + d2) == d0b
+            gut &= ok
+            a1 = _array.array("h"); a1.frombytes(d1)
+            a2 = _array.array("h"); a2.frombytes(d2)
+            naht = abs(a2[0] - a1[-1])
+            sag(T("  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s")
+                % (len(teile), T("byte-gleich") if ok else T("abweichend"), naht,
+                   "ok" if ok else "FEHLER"), ok)
+        else:
+            gut = False
+            sag(T("  Teilen:           %d Teile statt 2   FEHLER") % len(teile), False)
+    except Exception as fehler:
+        gut = False
+        sag(T("  Audiotest abgebrochen: %s") % fehler, False)
+    finally:
+        _sh.rmtree(ordner, ignore_errors=True)
+        sag("")
+        sag(T("  Ergebnis: %s") % (T("alles in Ordnung") if gut else T("FEHLER gefunden")))
+    return gut, "\n".join(zeilen)
+
+
 def selbsttest(pfad=None):
     """Sagt, was das Fenster sehen müsste. Für Fehlersuche am Telefon.
 
@@ -11492,6 +11743,11 @@ def selbsttest(pfad=None):
         _f.destroy()
     except Exception:               # bewusst: die Anzeige-Angabe ist Beiwerk
         pass
+    # Audioprüfung gehört zum Selbsttest (Julius, 2.12.2026)
+    try:
+        audiotest(ausgeben=True)
+    except Exception as fehler:
+        print(T("  Audiotest abgebrochen: %s") % fehler)
     print(T("  Kartenwurzeln: %s") % ", ".join(karten_wurzeln()))
     print(T("  Einstellungen: %s") % os.path.expanduser(EINSTELLUNG_DATEI))
     ff = werkzeug_pfad("ffmpeg")
@@ -17072,6 +17328,8 @@ def gui(karte):
                                  command=selbsttest_starten)
     knopf_selbsttest.pack(side="right", padx=(0, 12))
 
+
+
     KNOPF(leiste, text=T("Aktualisieren"),
               command=jetzt_aktualisieren).pack(side="right", padx=(0, 12))
 
@@ -19860,6 +20118,24 @@ def _absturz_protokoll(fehler):
 # ---------------------------------------------------------------- Italiano
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["it"] = {
+        '  Audiotest abgebrochen: %s': '  Test audio interrotto: %s',
+        '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Leggere durata:   %.3f s · %d Hz · %d canale/i · %d bit   %s',
+        '  Ergebnis: %s': '  Esito: %s',
+        '  Kürzen:           %.3f s, Ende auf %d   %s': '  Accorciare:       %.3f s, fine a %d   %s',
+        '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Leggere MP3:      %.3f s (atteso 3,000)   %s',
+        '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         manca ffmpeg — non verificabile',
+        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normalizzare:     picco %.3f dBFS (obiettivo −1,000)   %s',
+        '  Schneiden:        %.3f s, Inhalt %s   %s': '  Tagliare:         %.3f s, contenuto %s   %s',
+        '  Teilen:           %d Teile statt 2   FEHLER': '  Dividere:         %d parti invece di 2   ERRORE',
+        '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Dividere:         %d parti, ricomposizione %s, giunto %d LSB   %s',
+        '  Umwandeln:        48000 → 44100 Hz, %.3f s   %s': '  Convertire:       48000 → 44100 Hz, %.3f s   %s',
+        'AUDIO — geprüft an selbst erzeugten Dateien': 'AUDIO — verificato con file generati',
+        'Audiotest': 'Test audio',
+        'FEHLER gefunden': 'errori trovati',
+        'abweichend': 'diverso',
+        'alles in Ordnung': 'tutto a posto',
+        'byte-gleich': 'identico byte per byte',
+        'identisch': 'identico',
         'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'Questa installazione si trova dentro un bundle di applicazione. macOS non consente di sostituire i file del programma al suo interno.',
         'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': 'Come procedere: scarica la nuova versione e installala come al solito:',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d taglio/i spostato/i alla lunghezza richiesta (%s).',
@@ -20863,6 +21139,24 @@ UEBERSETZUNGSHINWEIS["it"] = 'Traduzione provvisoria — correzioni benvenute.'
 # ---------------------------------------------------------------- Português
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["pt"] = {
+        '  Audiotest abgebrochen: %s': '  Teste de áudio interrompido: %s',
+        '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Ler duração:      %.3f s · %d Hz · %d canal/canais · %d bits   %s',
+        '  Ergebnis: %s': '  Resultado: %s',
+        '  Kürzen:           %.3f s, Ende auf %d   %s': '  Encurtar:         %.3f s, fim em %d   %s',
+        '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  Ler MP3:          %.3f s (esperado 3,000)   %s',
+        '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         falta ffmpeg — não verificável',
+        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  Normalizar:       pico %.3f dBFS (alvo −1,000)   %s',
+        '  Schneiden:        %.3f s, Inhalt %s   %s': '  Cortar:           %.3f s, conteúdo %s   %s',
+        '  Teilen:           %d Teile statt 2   FEHLER': '  Dividir:          %d partes em vez de 2   ERRO',
+        '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  Dividir:          %d partes, recomposição %s, junta %d LSB   %s',
+        '  Umwandeln:        48000 → 44100 Hz, %.3f s   %s': '  Converter:        48000 → 44100 Hz, %.3f s   %s',
+        'AUDIO — geprüft an selbst erzeugten Dateien': 'ÁUDIO — verificado com arquivos gerados',
+        'Audiotest': 'Teste de áudio',
+        'FEHLER gefunden': 'erros encontrados',
+        'abweichend': 'diferente',
+        'alles in Ordnung': 'tudo em ordem',
+        'byte-gleich': 'idêntico byte a byte',
+        'identisch': 'idêntico',
         'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'Esta instalação está dentro de um pacote de aplicação. O macOS não permite substituir os arquivos do programa lá dentro.',
         'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': 'Como proceder: baixe a nova versão e instale como de costume:',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d corte(s) colocado(s) no comprimento pedido (%s).',
@@ -21866,6 +22160,24 @@ UEBERSETZUNGSHINWEIS["pt"] = 'Tradução provisória — correções bem-vindas.
 # ---------------------------------------------------------------- 日本語
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["ja"] = {
+        '  Audiotest abgebrochen: %s': '  オーディオテスト中止: %s',
+        '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  長さの読み取り:   %.3f 秒 · %d Hz · %d チャンネル · %d ビット   %s',
+        '  Ergebnis: %s': '  結果: %s',
+        '  Kürzen:           %.3f s, Ende auf %d   %s': '  短縮:             %.3f 秒、末尾 %d   %s',
+        '  MP3 lesen:        %.3f s (soll 3,000)   %s': '  MP3 読み取り:     %.3f 秒（期待 3,000）   %s',
+        '  MP3/FLAC:         ffmpeg fehlt — nicht prüfbar': '  MP3/FLAC:         ffmpeg がありません — テスト不可',
+        '  Normieren:        Spitze %.3f dBFS (Ziel −1,000)   %s': '  ノーマライズ:     ピーク %.3f dBFS（目標 −1,000）   %s',
+        '  Schneiden:        %.3f s, Inhalt %s   %s': '  切り出し:         %.3f 秒、内容 %s   %s',
+        '  Teilen:           %d Teile statt 2   FEHLER': '  分割:             %d 個（2 個のはず）   エラー',
+        '  Teilen:           %d Teile, Zusammensetzung %s, Naht %d LSB   %s': '  分割:             %d 個、再結合 %s、継ぎ目 %d LSB   %s',
+        '  Umwandeln:        48000 → 44100 Hz, %.3f s   %s': '  変換:             48000 → 44100 Hz、%.3f 秒   %s',
+        'AUDIO — geprüft an selbst erzeugten Dateien': 'オーディオ — 自作ファイルで検査',
+        'Audiotest': 'オーディオテスト',
+        'FEHLER gefunden': 'エラーあり',
+        'abweichend': '不一致',
+        'alles in Ordnung': 'すべて正常',
+        'byte-gleich': 'バイト単位で一致',
+        'identisch': '一致',
         'Diese Installation liegt in einem App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.': 'このインストールは App バンドル内にあります。macOS はその中のプログラムファイルの置き換えを許可しません。',
         'So geht es: die neue Fassung herunterladen und wie gewohnt installieren:': '手順：新しいバージョンをダウンロードし、いつもどおりにインストールしてください。',
         '  %d Schnitt(e) auf die verlangte Länge gelegt (%s).': '  %d か所を指定の長さに合わせました（%s）。',

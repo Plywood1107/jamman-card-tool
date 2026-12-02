@@ -1,5 +1,37 @@
 # Changelog
 
+## 3.145.36 — 2026-12-02
+
+### Der Audiotest steht im Selbsttest
+
+Julius: **»wo ist der knopf für den audiotest, der gehört zum selbsttest«** und **»im
+selbsttest dialog«**.
+
+Der Knopf **Selbsttest …** zeigt jetzt zusätzlich einen Abschnitt **AUDIO** — gemessen an
+selbst erzeugten Dateien, ohne Karte und ohne Pedal:
+
+```
+AUDIO — geprüft an selbst erzeugten Dateien
+  Dauer lesen:      3.000 s · 44100 Hz · 2 Kanäle · 16 Bit   ok
+  Schneiden:        1.000 s, Inhalt identisch   ok
+  Normieren:        Spitze -1.000 dBFS (Ziel −1,000)   ok
+  Kürzen:           5.000 s, Ende auf 0   ok
+  Umwandeln:        48000 → 44100 Hz, 2.000 s   ok
+  MP3 lesen:        3.000 s (soll 3,000)   ok
+  Teilen:           2 Teile, Zusammensetzung byte-gleich, Naht 1028 LSB   ok
+
+  Ergebnis: alles in Ordnung
+```
+
+Kein eigener Knopf: der Test gehört zum Selbsttest, wie gewünscht.
+
+### Die Bau-Automaten waren rot
+
+Die Prüfung im Bau-Auftrag sah `.jamman` **oben im DMG** — seit dem selbsttragenden Bündel
+liegt es unter `JamMan Card Tool.app/Contents/Resources/programm/.jamman/`. Deshalb scheiterte
+der macOS-Auftrag bei **jedem** Bau, und der Schritt »Paket an die Veröffentlichung hängen«
+wurde übersprungen. Jetzt zeigen beide Prüfungen (DMG und PKG) ins Bündel.
+
 ## 3.145.35 — 2026-12-02
 
 ### Übersetzungen der Bündel-Meldung
