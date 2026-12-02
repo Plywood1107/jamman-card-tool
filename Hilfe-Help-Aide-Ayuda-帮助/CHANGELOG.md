@@ -1,5 +1,40 @@
 # Changelog
 
+## 3.145.42 — 2026-12-02
+
+### Sicherungsziel darf ein Alias oder eine Verknüpfung sein — auf allen Systemen
+
+Julius: **»mein jamman backup ordner ist extrem groß geworden, ich habe ihn ausgelagert und ein
+alias erzeugt, kann die app damit umgehen«** — und **»für alle plattformen!«**.
+
+**Die Antwort war: nein.** Ein Finder-Alias ist keine Verknüpfung im Sinne des Dateisystems,
+sondern eine eigene **Datei** (Kennung `book….mark`). Python hätte sie als *Datei* behandelt und
+daneben geschrieben statt hinein. Gemessen:
+
+```
+ist Ordner? False · ist Datei? True · ist Link? False
+```
+
+Jetzt löst das Werkzeug das Ziel selbst auf, **vor** dem Sichern:
+
+| System | was aufgelöst wird | Weg |
+|---|---|---|
+| macOS | **Finder-Alias** und symbolischer Link | CoreFoundation über `ctypes` — kein Zusatzprogramm, kein Finder-Zugriff |
+| Linux | symbolischer Link | `os.path.realpath` |
+| Windows | **`.lnk`-Verknüpfung** und symbolischer Link | Shell über PowerShell |
+
+Es sagt dabei, was es gefunden hat: »Finder-Alias zeigt auf: /Volumes/…«. Ist das Ziel kein
+Ordner, kommt eine klare Meldung statt eines Schreibversuchs.
+
+**Geprüft auf drei Rechnern:**
+
+| Fall | macOS | Linux | Windows |
+|---|---|---|---|
+| Ordner | ✓ | ✓ | ✓ |
+| Verknüpfung | Finder-Alias ✓ · Symlink ✓ | Symlink ✓ | `.lnk` ✓ |
+| kaputte Verknüpfung | — | unverändert, kein Absturz ✓ | — |
+| Datei statt Ordner | ✓ | ✓ | ✓ |
+
 ## 3.145.41 — 2026-12-02
 
 ### Die Aktualisierung im App-Bündel holt die neue Fassung jetzt selbst

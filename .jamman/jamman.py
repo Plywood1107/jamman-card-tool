@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.41 (02.12.2026)"
+FASSUNG = "3.145.42 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2102,8 +2102,100 @@ def kopiere_baum(quelle, ziel, melden=None, titel=None):
     return erledigt, erledigt_bytes
 
 
+def _alias_macos(pfad):
+    """Finder-Alias über CoreFoundation auflösen (ohne Zusatzprogramm, ohne Finder).
+
+    Anlaß 2.12.2026: Julius hat seinen Sicherungsordner ausgelagert und einen Finder-Alias
+    angelegt. Python sieht einen Alias als DATEI — das Werkzeug hätte daneben geschrieben.
+    """
+    import ctypes
+    import ctypes.util
+    try:
+        cf = ctypes.CDLL(ctypes.util.find_library("CoreFoundation"))
+    except OSError:
+        return None
+    cf.CFURLCreateFromFileSystemRepresentation.restype = ctypes.c_void_p
+    cf.CFURLCreateFromFileSystemRepresentation.argtypes = [
+        ctypes.c_void_p, ctypes.c_char_p, ctypes.c_long, ctypes.c_bool]
+    cf.CFURLCreateBookmarkDataFromFile.restype = ctypes.c_void_p
+    cf.CFURLCreateBookmarkDataFromFile.argtypes = [
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+    cf.CFURLCreateByResolvingBookmarkData.restype = ctypes.c_void_p
+    cf.CFURLCreateByResolvingBookmarkData.argtypes = [
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong, ctypes.c_void_p, ctypes.c_void_p,
+        ctypes.POINTER(ctypes.c_bool), ctypes.POINTER(ctypes.c_void_p)]
+    cf.CFURLGetFileSystemRepresentation.restype = ctypes.c_bool
+    cf.CFURLGetFileSystemRepresentation.argtypes = [
+        ctypes.c_void_p, ctypes.c_bool, ctypes.c_char_p, ctypes.c_long]
+    cf.CFRelease.argtypes = [ctypes.c_void_p]
+
+    roh = pfad.encode()
+    url = cf.CFURLCreateFromFileSystemRepresentation(None, roh, len(roh), False)
+    if not url:
+        return None
+    fehler = ctypes.c_void_p()
+    daten = cf.CFURLCreateBookmarkDataFromFile(None, url, ctypes.byref(fehler))
+    if not daten:
+        return None
+    alt = ctypes.c_bool(False)
+    ziel = cf.CFURLCreateByResolvingBookmarkData(
+        None, daten, 0, None, None, ctypes.byref(alt), ctypes.byref(fehler))
+    if not ziel:
+        return None
+    puffer = ctypes.create_string_buffer(4096)
+    return puffer.value.decode() if cf.CFURLGetFileSystemRepresentation(
+        ziel, True, puffer, 4096) else None
+
+
+def _verknuepfung_windows(pfad):
+    """Windows-Verknüpfung (.lnk) auflösen — über die Shell, ohne Zusatzmodul."""
+    import subprocess
+    if not pfad.lower().endswith(".lnk"):
+        return None
+    befehl = ("$s=(New-Object -ComObject WScript.Shell).CreateShortcut('%s');"
+              "if ($s.TargetPath) { $s.TargetPath }" % pfad.replace("'", "''"))
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", befehl],
+                           capture_output=True, text=True, timeout=30)
+    except OSError:
+        return None
+    weg = (r.stdout or "").strip().splitlines()
+    return weg[0] if weg and os.path.isdir(weg[0]) else None
+
+
+def ziel_aufloesen(pfad):
+    """Ein Ziel aus einem Pfad gewinnen — auch aus Verknüpfungen, auf allen Systemen.
+
+    Reihenfolge (2.12.2026):
+      1. Ordner           → unverändert
+      2. symbolischer Link → os.path.realpath (macOS, Linux, Windows)
+      3. Finder-Alias     → CoreFoundation (nur macOS)
+      4. .lnk-Verknüpfung → Shell (nur Windows)
+    Rückgabe: (pfad, hinweis). Der Hinweis ist leer, wenn nichts aufzulösen war.
+    """
+    p = os.path.abspath(os.path.expanduser(str(pfad)))
+    if os.path.isdir(p):
+        echt = os.path.realpath(p)
+        return echt, ("" if echt == p else T("  Verknüpfung zeigt auf: %s") % echt)
+    ziel = None
+    if MAC:
+        ziel = _alias_macos(p)
+        if ziel:
+            return ziel, T("  Finder-Alias zeigt auf: %s") % ziel
+    if WINDOWS:
+        ziel = _verknuepfung_windows(p)
+        if ziel:
+            return ziel, T("  Verknüpfung zeigt auf: %s") % ziel
+    return p, ""
+
+
 def befehl_sichern(basis, ziel, schreiben, melden=None):
-    ziel = os.path.abspath(os.path.expanduser(ziel))
+    ziel, hinweis = ziel_aufloesen(ziel)
+    if hinweis:
+        print(hinweis)
+    if not os.path.isdir(ziel):
+        raise SystemExit(T("Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem "
+                           "gesichert werden soll.") % ziel)
     stempel = datetime.now().strftime("%Y-%m-%d_%H-%M")
     zielordner = os.path.join(ziel, "JamManSicherung_" + stempel)
     print(T("  Quelle: %s") % basis)
@@ -3034,6 +3126,9 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": "Error: '%s' is not a folder. Please choose the folder to back up into.",
+        '  Verknüpfung zeigt auf: %s': '  Link points to: %s',
+        '  Finder-Alias zeigt auf: %s': '  Finder alias points to: %s',
         'Neue Fassung wird geladen …': 'Loading the new version …',
         'Im Finder öffnen …': 'Opening in Finder …',
         'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': 'Drag “JamMan Card Tool” into the “Applications” folder and confirm the replacement. Then close this window and start the tool again.',
@@ -4599,6 +4694,9 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": "Erreur : « %s » n'est pas un dossier. Veuillez choisir le dossier de sauvegarde.",
+        '  Verknüpfung zeigt auf: %s': '  Le lien mène à : %s',
+        '  Finder-Alias zeigt auf: %s': "  L'alias Finder mène à : %s",
         'Neue Fassung wird geladen …': 'Téléchargement de la nouvelle version …',
         'Im Finder öffnen …': 'Ouverture dans le Finder …',
         'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': "Faites glisser « JamMan Card Tool » dans le dossier « Applications » et confirmez le remplacement. Fermez ensuite cette fenêtre et relancez l'outil.",
@@ -6072,6 +6170,9 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": 'Error: «%s» no es una carpeta. Elija la carpeta donde se debe guardar la copia.',
+        '  Verknüpfung zeigt auf: %s': '  El enlace apunta a: %s',
+        '  Finder-Alias zeigt auf: %s': '  El alias del Finder apunta a: %s',
         'Neue Fassung wird geladen …': 'Cargando la nueva versión …',
         'Im Finder öffnen …': 'Abriendo en el Finder …',
         'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': 'Arrastre «JamMan Card Tool» a la carpeta «Aplicaciones» y confirme el reemplazo. Después cierre esta ventana y reinicie la herramienta.',
@@ -7545,6 +7646,9 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": '错误：“%s”不是文件夹。请选择要备份到的文件夹。',
+        '  Verknüpfung zeigt auf: %s': '  链接指向：%s',
+        '  Finder-Alias zeigt auf: %s': '  Finder 替身指向：%s',
         'Neue Fassung wird geladen …': '正在下载新版本 …',
         'Im Finder öffnen …': '正在 Finder 中打开 …',
         'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': '将“JamMan Card Tool”拖入“应用程序”文件夹并确认替换。然后关闭此窗口并重新启动工具。',
@@ -20270,6 +20374,9 @@ def _absturz_protokoll(fehler):
 # ---------------------------------------------------------------- Italiano
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["it"] = {
+        "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": 'Errore: «%s» non è una cartella. Scelga la cartella in cui eseguire il backup.',
+        '  Verknüpfung zeigt auf: %s': '  Il collegamento punta a: %s',
+        '  Finder-Alias zeigt auf: %s': "  L'alias del Finder punta a: %s",
         'Neue Fassung wird geladen …': 'Caricamento della nuova versione …',
         'Im Finder öffnen …': 'Apertura nel Finder …',
         'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': 'Trascini «JamMan Card Tool» nella cartella «Applicazioni» e confermi la sostituzione. Poi chiuda questa finestra e riavvii lo strumento.',
@@ -21303,6 +21410,9 @@ UEBERSETZUNGSHINWEIS["it"] = 'Traduzione provvisoria — correzioni benvenute.'
 # ---------------------------------------------------------------- Português
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["pt"] = {
+        "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": 'Erro: «%s» não é uma pasta. Escolha a pasta onde a cópia deve ser guardada.',
+        '  Verknüpfung zeigt auf: %s': '  O link aponta para: %s',
+        '  Finder-Alias zeigt auf: %s': '  O alias do Finder aponta para: %s',
         'Neue Fassung wird geladen …': 'Baixando a nova versão …',
         'Im Finder öffnen …': 'Abrindo no Finder …',
         'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': 'Arraste «JamMan Card Tool» para a pasta «Aplicativos» e confirme a substituição. Depois feche esta janela e reinicie a ferramenta.',
@@ -22336,6 +22446,9 @@ UEBERSETZUNGSHINWEIS["pt"] = 'Tradução provisória — correções bem-vindas.
 # ---------------------------------------------------------------- 日本語
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["ja"] = {
+        "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": 'エラー: 「%s」はフォルダーではありません。バックアップ先のフォルダーを選んでください。',
+        '  Verknüpfung zeigt auf: %s': '  リンクの参照先: %s',
+        '  Finder-Alias zeigt auf: %s': '  Finder エイリアスの参照先: %s',
         'Neue Fassung wird geladen …': '新しいバージョンを取得しています …',
         'Im Finder öffnen …': 'Finder で開いています …',
         'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': '「JamMan Card Tool」を「アプリケーション」フォルダーへドラッグし、置き換えを確認してください。その後このウィンドウを閉じ、ツールを起動し直してください。',

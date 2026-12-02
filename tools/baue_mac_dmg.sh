@@ -143,6 +143,13 @@ ZIEL="$3/JamMan Card Tool.app"
 find "$ZIEL" \( -name "._*" -o -name ".DS_Store" \) -delete 2>/dev/null || true
 chmod +x "$ZIEL/Contents/MacOS/start" 2>/dev/null || true
 chmod +x "$ZIEL/Contents/Resources/jamman/JamMan-macOS.command" 2>/dev/null || true
+# BESITZ AN DEN NUTZER (2.12.2026): Das Installationsprogramm läuft als root; ohne diese
+# Zeilen gehört die App danach root:wheel und läßt sich nur mit Paßwort ersetzen.
+NUTZER="$(/usr/bin/stat -f%Su /dev/console 2>/dev/null)"
+case "$NUTZER" in
+  ""|root|loginwindow) ;;
+  *) /usr/sbin/chown -R "$NUTZER" "/Applications/JamMan Card Tool.app" 2>/dev/null ;;
+esac
 exit 0
 POST
 chmod 755 "$SKRIPTE/postinstall"
