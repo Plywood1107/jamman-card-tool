@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.145.34 — 2026-12-02
+
+### Selbstaktualisierung scheiterte mit »Is a directory«
+
+Meldung: **»Die Programmdateien lassen sich hier nicht ersetzen: [Errno 21] Is a directory:
+'/Applications/JamMan Card Tool.app/Contents/Resources/programm/'«**.
+
+**Ursache:** Das Paket enthält einen Eintrag für seinen oberen Ordner (`jamman-card-tool/`).
+Nach dem Abschneiden blieb ein **leerer Name** übrig, und der wurde als Zieldatei benutzt —
+geschrieben werden sollte also auf den Programmordner selbst. Betroffen waren **zwei**
+Schleifen (Sicherung und Ersetzen); beide überspringen leere Namen jetzt.
+
+**Zusätzlich:** In einem **App-Bündel** ersetzt das Werkzeug seine Dateien gar nicht mehr —
+macOS verbietet das Schreiben hinein. Statt einer kryptischen Meldung kommt jetzt der
+Hinweis, die neue Fassung wie gewohnt zu installieren.
+
+**Geprüft:**
+- Selbstaktualisierung in einem normalen Ordner: 3.100.0 → 3.145.33, **31 Dateien** ersetzt.
+- Dieselbe Aktualisierung aus einem App-Bündel: **verweigert** mit klarem Text, Datei
+  unverändert (Fassung bleibt 3.100.0).
+
 ## 3.145.33 — 2026-12-02
 
 ### Übersetzungen der neuen Meldungen

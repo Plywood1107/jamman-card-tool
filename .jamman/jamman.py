@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.33 (02.12.2026)"
+FASSUNG = "3.145.34 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -12163,6 +12163,15 @@ def _aktualisieren(melden=None):
     # eine Ebene darüber. Entpackt wird deshalb in die Paketwurzel, sonst
     # entstünde „programm/programm/…" (19.11.2026).
     programm_ordner = os.path.dirname(os.path.abspath(__file__))
+    # Ein App-Bündel wird NICHT von innen ersetzt (2.12.2026): macOS verbietet das
+    # Schreiben in ein Bündel. Statt einer kryptischen Fehlermeldung sagt das Werkzeug,
+    # was zu tun ist — die neue Fassung kommt über DMG/PKG.
+    if ".app/Contents/" in programm_ordner.replace(os.sep, "/"):
+        return False, (T("Diese Installation liegt in einem App-Bündel. macOS erlaubt "
+                         "das Ersetzen der Programmdateien darin nicht.") + "\n\n"
+                       + T("So geht es: die neue Fassung herunterladen und wie gewohnt "
+                           "installieren:") + "\n"
+                       + "https://github.com/Suilui1/jamman-card-tool/releases/latest")
     if os.path.basename(programm_ordner) == ".jamman":
         ziel_ordner = os.path.dirname(programm_ordner)
     else:
@@ -12245,7 +12254,11 @@ def _aktualisieren(melden=None):
             # jedem Update einen weiteren Ordner mit Versionsnummer.
             sicherung = os.path.join(ziel_ordner, "sicherung-vor-update")
             for name in namen:
-                if name.endswith("/") or "__pycache__" in name:
+                # Leerer Name = der obere Ordner des Pakets (»jamman-card-tool/«).
+                # Anlaß 2.12.2026: Danach stand hier ein Schreibversuch auf den Ordner
+                # selbst — »[Errno 21] Is a directory: …/Resources/programm/«.
+                if not name or name in (".", "/") or name.endswith("/") \
+                        or "__pycache__" in name:
                     continue
                 if name.startswith("/") or ".." in name.split("/"):
                     continue
@@ -12271,7 +12284,11 @@ def _aktualisieren(melden=None):
                 _alte_aufteilung_wegraeumen(ziel_ordner)
 
             for name in namen:
-                if name.endswith("/") or "__pycache__" in name:
+                # Leerer Name = der obere Ordner des Pakets (»jamman-card-tool/«). Ohne
+                # diese Zeile schrieb das Werkzeug auf den Ordner SELBST und meldete
+                # »[Errno 21] Is a directory: …/Resources/programm/« (2.12.2026).
+                if not name or name in (".", "/") or name.endswith("/") \
+                        or "__pycache__" in name:
                     continue
                 if name.startswith("/") or ".." in name.split("/"):
                     continue
