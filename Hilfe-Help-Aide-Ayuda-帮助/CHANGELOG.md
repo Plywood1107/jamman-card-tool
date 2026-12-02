@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.145.38 — 2026-12-02
+
+### Bau-Automat: dem ZIP-Schritt fehlte der Checkout
+
+Der Auftrag »Paket an die Veröffentlichung hängen« hatte **kein** `actions/checkout` — er sah
+nur die heruntergeladenen Pakete. Der ZIP-Schritt braucht aber die Quelldateien und scheiterte
+deshalb bei jedem Bau mit `cp: cannot stat 'pyserial-nachinstallieren.bat'`. Jetzt steht der
+Checkout davor.
+
+Inhalt der App unverändert gegenüber 3.145.37.
+
 ## 3.145.37 — 2026-12-02
 
 ### Bau-Automat: PKG-Prüfung um eine Ebene zu tief

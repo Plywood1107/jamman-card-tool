@@ -207,6 +207,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Ohne Checkout fehlten dem ZIP-Schritt alle Quelldateien — der Auftrag scheiterte
+      # bei JEDEM Bau mit »cp: cannot stat 'pyserial-nachinstallieren.bat'« (2.12.2026).
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
           path: pakete
