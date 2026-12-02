@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.145.44 — 2026-12-02
+
+### Update-Prüfung scheiterte an fehlenden Zertifikaten
+
+Julius' Bildschirmfoto zeigte:
+
+```
+Das Laden der neuen Fassung ist gescheitert:
+<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed:
+ unable to get local issuer certificate (_ssl.c:1147)>
+```
+
+**Ursache, gemessen:** Sein Python stammt von python.org
+(`/Library/Frameworks/Python.framework/…/python3`, 3.15.2, Tk 9.0) und bringt **keine
+CA-Liste** mit — die legt erst „Install Certificates.command" nach. Dieselbe Abfrage mit
+`SSL_CERT_FILE=/etc/ssl/cert.pem` ging durch.
+
+**Behoben:** Das Werkzeug setzt beim Start `SSL_CERT_FILE` auf eine vorhandene CA-Liste
+(`/etc/ssl/cert.pem`), wenn keine gesetzt ist oder die gesetzte ins Leere zeigt. Damit
+arbeiten Update-Prüfung und Download auch mit einem Python ohne eigene Zertifikate.
+
+**Zweiter Fehler in derselben Meldung:** Sie begann mit »Diese Installation liegt in einem
+App-Bündel. macOS erlaubt das Ersetzen der Programmdateien darin nicht.« — auch dann, wenn in
+Wahrheit das Zertifikat fehlte. Das schickte auf die falsche Fährte. Jetzt steht der wahre
+Grund oben, die Bündel-Erklärung nur dort, wo sie zutrifft.
+
 ## 3.145.43 — 2026-12-02
 
 ### Sicherungen aufräumen — mit Zahlen, ohne Löschen auf Verdacht

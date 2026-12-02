@@ -85,9 +85,36 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.43 (02.12.2026)"
+FASSUNG = "3.145.44 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
+
+
+def _zertifikate_einrichten():
+    """Ohne CA-Liste scheitert jede HTTPS-Abfrage — auch die Update-Prüfung.
+
+    Anlaß 2.12.2026 (Julius' Bildschirmfoto): »Das Laden der neuen Fassung ist gescheitert:
+    <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] … unable to get local issuer
+    certificate>«. Ursache gemessen: Sein Python stammt von python.org
+    (/Library/Frameworks/Python.framework/…/python3, 3.15.2) und bringt keine CA-Liste mit —
+    erst »Install Certificates.command« würde sie nachlegen. macOS hat sie aber selbst:
+    /etc/ssl/cert.pem. Steht SSL_CERT_FILE nicht (oder zeigt ins Leere), wird es dorthin
+    gesetzt. Geprüft: mit SSL_CERT_FILE=/etc/ssl/cert.pem geht dieselbe Abfrage durch.
+    """
+    if WINDOWS:
+        return
+    aktuell = os.environ.get("SSL_CERT_FILE", "")
+    if aktuell and os.path.exists(aktuell):
+        return
+    for pfad in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt",
+                 "/usr/local/etc/openssl@3/cert.pem",
+                 "/opt/homebrew/etc/openssl@3/cert.pem"):
+        if os.path.exists(pfad):
+            os.environ["SSL_CERT_FILE"] = pfad
+            return
+
+
+_zertifikate_einrichten()
 
 
 def ist_wechselmedium(mountpunkt):
@@ -12672,9 +12699,18 @@ def _bundle_aktualisieren(stand, sag):
         sag(0.6, T("Im Finder öffnen …"))
         subprocess.Popen(["open", ziel])
     except Exception as fehler:            # jeder Grund hilft bei der Meldung
-        return False, (T("Diese Installation liegt in einem App-Bündel. macOS erlaubt "
-                         "das Ersetzen der Programmdateien darin nicht.") + "\n\n"
-                       + T("Das Laden der neuen Fassung ist gescheitert: %s") % fehler
+        # Zwei getrennte Sätze (2.12.2026). Vorher stand die Bündel-Erklärung IMMER oben —
+        # auch als in Wahrheit die Zertifikatsprüfung scheiterte (Julius' Bildschirmfoto:
+        # »Das Laden ist gescheitert: CERTIFICATE_VERIFY_FAILED«, darüber »macOS erlaubt das
+        # Ersetzen nicht«). Das schickte ihn auf die falsche Fährte.
+        grund = str(fehler)
+        zusatz = ""
+        if "CERTIFICATE_VERIFY_FAILED" in grund:
+            zusatz = "\n\n" + T("Dem Python fehlen die Zertifikate. Auf macOS hilft "
+                                 "„Install Certificates.command“ im Python-Ordner, oder: "
+                                 "pip install certifi")
+        return False, (T("Das Laden der neuen Fassung ist gescheitert: %s") % grund
+                       + zusatz
                        + "\n\n" + T("So geht es von Hand:") + "\n"
                        + "https://github.com/Suilui1/jamman-card-tool/releases/latest")
     return True, (T("Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.")
