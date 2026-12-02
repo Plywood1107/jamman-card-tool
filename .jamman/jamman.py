@@ -2189,6 +2189,73 @@ def ziel_aufloesen(pfad):
     return p, ""
 
 
+def befehl_aufraeumen(ziel, behalten=20, schreiben=False, art="Sicherung", melden=None):
+    """Alte automatische Sicherungen aufräumen — behält die neuesten N.
+
+    Julius (2.12.2026): »mein jamman backup ordner ist extrem groß geworden«. Gemessen waren
+    es 264 Kopien »Sicherung_…_vor_…« mit zusammen 53 GB, jede rund 200 MB.
+
+    Regeln:
+      · Es werden NUR Ordner angefaßt, deren Name mit der gewählten Art beginnt
+        (Vorgabe »Sicherung«). »JamManSicherung_…« bleibt unberührt — das sind die
+        ausdrücklichen Sicherungen, die der Nutzer selbst angelegt hat.
+      · Ohne --schreiben wird nichts gelöscht, nur gerechnet und gelistet.
+      · Symbole und Verknüpfungen werden nie angefaßt.
+    """
+    ziel, hinweis = ziel_aufloesen(ziel)
+    if hinweis:
+        print(hinweis)
+    if not os.path.isdir(ziel):
+        raise SystemExit(T("Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem "
+                           "gesichert werden soll.") % ziel)
+    kandidaten = []
+    for name in os.listdir(ziel):
+        pfad = os.path.join(ziel, name)
+        if os.path.islink(pfad) or not os.path.isdir(pfad):
+            continue
+        # »Sicherung_…« ja, »JamManSicherung_…« NICHT (das ist eine eigene Art)
+        if name.startswith(art) and not name.startswith("JamMan" + art):
+            kandidaten.append(name)
+    kandidaten.sort(reverse=True)                  # neueste zuerst (Stempel im Namen)
+    alt = kandidaten[behalten:]
+    print(T("  Ordner:  %s") % ziel)
+    print(T("  Art:     %s") % art)
+    print(T("  Gefunden: %d Sicherungen") % len(kandidaten))
+    print(T("  Behalten: %d (die neuesten)") % min(behalten, len(kandidaten)))
+    if not alt:
+        print(T("  Nichts zu löschen."))
+        return 0
+    groesse = 0
+    for name in alt:
+        try:
+            for w, _d, f in os.walk(os.path.join(ziel, name)):
+                for x in f:
+                    groesse += os.path.getsize(os.path.join(w, x))
+        except OSError:
+            pass
+    print(T("  Löschen: %d Sicherungen, zusammen %.1f GB") % (len(alt), groesse / 1073741824))
+    for name in alt[:10]:
+        print("    " + name)
+    if len(alt) > 10:
+        print(T("    … und %d weitere") % (len(alt) - 10))
+    if not schreiben:
+        print(T("  Trockenlauf — nichts gelöscht. Mit --schreiben ausführen."))
+        return 0
+    weg = 0
+    for name in alt:
+        pfad = os.path.join(ziel, name)
+        if os.path.islink(pfad):
+            continue
+        try:
+            import shutil as _sh
+            _sh.rmtree(pfad)
+            weg += 1
+        except OSError as fehler:
+            print(T("  Nicht gelöscht: %s (%s)") % (name, fehler))
+    print(T("  Gelöscht: %d Sicherungen, %.1f GB frei.") % (weg, groesse / 1073741824))
+    return weg
+
+
 def befehl_sichern(basis, ziel, schreiben, melden=None):
     ziel, hinweis = ziel_aufloesen(ziel)
     if hinweis:
@@ -3063,6 +3130,7 @@ BEFEHLE = {
     "herausgeben": ("Export the card contents", "Karte herausgeben"),
     "namensform": ("Normalise folder names", "Ordnernamen angleichen"),
     "sichern": ("Back up the card", "Karte sichern"),
+    "aufraeumen": ("Tidy up old backups", "Alte Sicherungen aufräumen"),
     "aufspielen": ("Import an audio file as a patch", "Audiodatei als Patch aufspielen"),
     "abspielen": ("Play a patch", "Patch abspielen"),
     "loeschen": ("Delete a patch", "Patch löschen"),
@@ -20024,6 +20092,10 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter)
     # Das Prüfverfahren steht in JEDER Fassung im Info-Feld (Julius, 2.12.2026:
     # »das prüf-prozedere gehört in jede app version ins info feld«).
+    p.add_argument("--behalten", type=int, default=20,
+                   help=T("beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe 20)"))
+    p.add_argument("--art", default="Sicherung",
+                   help=T("beim Aufräumen: Namensanfang der Kopien (Vorgabe »Sicherung«)"))
     p.add_argument("--ohne-audio", action="store_true",
                    help=T("Selbsttest ohne Audioprüfung (schneller)"))
     p.add_argument("--version", action="version", version=(
@@ -20264,6 +20336,9 @@ def main():
         befehl_namensform(basis, a.schreiben, a.sicherung)
     elif a.befehl == "sichern":
         befehl_sichern(basis, a.ziel, a.schreiben)
+    elif a.befehl == "aufraeumen":
+        befehl_aufraeumen(a.ziel, getattr(a, "behalten", 20), a.schreiben,
+                          getattr(a, "art", "Sicherung"))
     elif a.befehl == "aufspielen":
         if not a.wav:
             raise SystemExit(T("Fehler: --wav fehlt."))
