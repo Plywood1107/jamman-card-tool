@@ -1,5 +1,30 @@
 # Changelog
 
+## 3.145.41 — 2026-12-02
+
+### Die Aktualisierung im App-Bündel holt die neue Fassung jetzt selbst
+
+Julius zeigte die Meldung aus 3.145.34: **»Diese Installation liegt in einem App-Bündel. macOS
+erlaubt das Ersetzen der Programmdateien darin nicht. So geht es: … herunterladen …«**
+
+Der Riegel war richtig, aber er half nicht — er schickte den Nutzer auf eine Webseite. Jetzt
+lädt das Werkzeug die neue Fassung **selbst** nach `~/Downloads` und **öffnet sie im Finder**:
+
+```
+  0 %  Neue Fassung wird geladen …
+ 60 %  Im Finder öffnen …
+```
+
+Meldung danach: »Die neue Fassung 3.145.41 liegt in ›Downloads‹ und ist im Finder geöffnet.
+Ziehen Sie ›JamMan Card Tool‹ in den Ordner ›Programme‹ und bestätigen Sie das Ersetzen.«
+
+**Geprüft** an einer Kopie im App-Bündel: Datei geladen (2.066.941 Bytes), im Finder geöffnet,
+Meldung richtig. Dabei fiel ein Fehler auf: der Tag hieß intern `3.145.40`, im Download-Pfad
+braucht GitHub `v3.145.40` — der erste Versuch endete mit **HTTP 404**. Behoben und erneut
+gemessen.
+
+Scheitert das Laden (kein Netz, Datei zu klein), bleibt der Hinweis mit der Webadresse.
+
 ## 3.145.40 — 2026-12-02
 
 ### Der Selbsttest-Dialog sagt jetzt, was er tut — und bietet zwei Wege

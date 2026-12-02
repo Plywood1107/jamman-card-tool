@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.40 (02.12.2026)"
+FASSUNG = "3.145.41 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -3034,6 +3034,13 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Neue Fassung wird geladen …': 'Loading the new version …',
+        'Im Finder öffnen …': 'Opening in Finder …',
+        'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': 'Drag “JamMan Card Tool” into the “Applications” folder and confirm the replacement. Then close this window and start the tool again.',
+        'Die Datei ist zu klein (%d Bytes)': 'The file is too small (%d bytes)',
+        'Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.': 'Version %s is in “Downloads” and has been opened in Finder.',
+        'So geht es von Hand:': 'How to do it by hand:',
+        'Das Laden der neuen Fassung ist gescheitert: %s': 'Loading the new version failed: %s',
         'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'The tool tests itself — without a card and without the pedal.\n\nSimple: builds the window, presses every button, runs the file commands on a test card.\nWith audio test: seven further measurements on self-generated tones (length, cutting, normalising, shortening, converting, MP3, splitting).\n\nSpace: at most 10 MB in the temporary folder — it is emptied afterwards, nothing is left behind.\nYour cards and your files are not changed.\n\nDuration: about 5 seconds simple, about 10 seconds with the audio test.',
         'Einfach (ohne Audio)': 'Simple (without audio)',
         'Mit Audiotest (genauer)': 'With audio test (more thorough)',
@@ -4592,6 +4599,13 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Neue Fassung wird geladen …': 'Téléchargement de la nouvelle version …',
+        'Im Finder öffnen …': 'Ouverture dans le Finder …',
+        'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': "Faites glisser « JamMan Card Tool » dans le dossier « Applications » et confirmez le remplacement. Fermez ensuite cette fenêtre et relancez l'outil.",
+        'Die Datei ist zu klein (%d Bytes)': 'Le fichier est trop petit (%d octets)',
+        'Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.': 'La nouvelle version %s se trouve dans « Téléchargements » et a été ouverte dans le Finder.',
+        'So geht es von Hand:': 'Comment faire à la main :',
+        'Das Laden der neuen Fassung ist gescheitert: %s': 'Le téléchargement de la nouvelle version a échoué : %s',
         'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': "L'outil se teste lui-même — sans carte et sans pédale.\n\nSimple : construit la fenêtre, presse chaque bouton, exécute les commandes de fichier sur une carte de test.\nAvec test audio : sept mesures supplémentaires sur des sons générés (durée, coupe, normalisation, raccourcissement, conversion, MP3, division).\n\nEspace : au plus 10 Mo dans le dossier temporaire — il est vidé ensuite, il ne reste rien.\nVos cartes et vos fichiers ne sont pas modifiés.\n\nDurée : environ 5 secondes en simple, environ 10 secondes avec le test audio.",
         'Einfach (ohne Audio)': 'Simple (sans audio)',
         'Mit Audiotest (genauer)': 'Avec test audio (plus précis)',
@@ -6058,6 +6072,13 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Neue Fassung wird geladen …': 'Cargando la nueva versión …',
+        'Im Finder öffnen …': 'Abriendo en el Finder …',
+        'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': 'Arrastre «JamMan Card Tool» a la carpeta «Aplicaciones» y confirme el reemplazo. Después cierre esta ventana y reinicie la herramienta.',
+        'Die Datei ist zu klein (%d Bytes)': 'El archivo es demasiado pequeño (%d bytes)',
+        'Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.': 'La nueva versión %s está en «Descargas» y se ha abierto en el Finder.',
+        'So geht es von Hand:': 'Cómo hacerlo a mano:',
+        'Das Laden der neuen Fassung ist gescheitert: %s': 'Falló la carga de la nueva versión: %s',
         'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'La herramienta se comprueba a sí misma — sin tarjeta y sin pedal.\n\nSimple: construye la ventana, pulsa cada botón, ejecuta los comandos de archivo en una tarjeta de prueba.\nCon prueba de audio: siete mediciones más sobre tonos generados (duración, corte, normalización, acortar, convertir, MP3, dividir).\n\nEspacio: como máximo 10 MB en la carpeta temporal — se vacía después, no queda nada.\nSus tarjetas y sus archivos no se modifican.\n\nDuración: unos 5 segundos en simple, unos 10 segundos con la prueba de audio.',
         'Einfach (ohne Audio)': 'Simple (sin audio)',
         'Mit Audiotest (genauer)': 'Con prueba de audio (más preciso)',
@@ -7524,6 +7545,13 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Neue Fassung wird geladen …': '正在下载新版本 …',
+        'Im Finder öffnen …': '正在 Finder 中打开 …',
+        'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': '将“JamMan Card Tool”拖入“应用程序”文件夹并确认替换。然后关闭此窗口并重新启动工具。',
+        'Die Datei ist zu klein (%d Bytes)': '文件太小（%d 字节）',
+        'Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.': '新版本 %s 已存放在“下载”中，并已在 Finder 中打开。',
+        'So geht es von Hand:': '手动操作步骤：',
+        'Das Laden der neuen Fassung ist gescheitert: %s': '加载新版本失败：%s',
         'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': '该工具会自我检查——不用存储卡，也不用踏板。\n\n简单：构建窗口、按下每个按钮，并在测试卡上执行文件命令。\n含音频测试：在自建音频上再做七项测量（时长、剪切、归一化、缩短、转换、MP3、拆分）。\n\n占用：临时文件夹中最多 10 MB —— 之后会清空，不留残留。\n您的存储卡和文件不会被改动。\n\n耗时：简单约 5 秒，含音频测试约 10 秒。',
         'Einfach (ohne Audio)': '简单（不含音频）',
         'Mit Audiotest (genauer)': '含音频测试（更精确）',
@@ -12399,6 +12427,47 @@ def entpacke_datei(archiv, stamm, name, ziel):
     return True
 
 
+def _bundle_aktualisieren(stand, sag):
+    """Neue Fassung herunterladen und im Finder öffnen — für Installationen im App-Bündel.
+
+    In ein Bündel darf nicht geschrieben werden; der Weg ist der Installer. Damit der Nutzer
+    nicht selbst suchen muß, lädt das Werkzeug die DMG nach ~/Downloads und öffnet sie.
+    """
+    import subprocess
+    import urllib.request
+
+    tag = stand.get("tag") or ""
+    # neueste_fassung() liefert den Tag OHNE führendes »v« (»3.145.40«); im Download-Pfad
+    # steht er MIT (»v3.145.40«). Ohne diese Zeile kam HTTP 404 (am 2.12.2026 geprüft).
+    pfad_tag = tag if tag.startswith("v") else "v" + tag
+    name = "JamMan-Card-Tool-macos.dmg"
+    adresse = ("https://github.com/Suilui1/jamman-card-tool/releases/download/%s/%s"
+               % (pfad_tag, name))
+    ziel = os.path.join(os.path.expanduser("~/Downloads"), "JamMan-Card-Tool-%s.dmg" % pfad_tag)
+    try:
+        sag(0.05, T("Neue Fassung wird geladen …"))
+        os.makedirs(os.path.dirname(ziel), exist_ok=True)
+        with urllib.request.urlopen(adresse, timeout=120) as antwort, \
+                open(ziel, "wb") as datei:
+            datei.write(antwort.read())
+        groesse = os.path.getsize(ziel)
+        if groesse < 100_000:
+            raise OSError(T("Die Datei ist zu klein (%d Bytes)") % groesse)
+        sag(0.6, T("Im Finder öffnen …"))
+        subprocess.Popen(["open", ziel])
+    except Exception as fehler:            # jeder Grund hilft bei der Meldung
+        return False, (T("Diese Installation liegt in einem App-Bündel. macOS erlaubt "
+                         "das Ersetzen der Programmdateien darin nicht.") + "\n\n"
+                       + T("Das Laden der neuen Fassung ist gescheitert: %s") % fehler
+                       + "\n\n" + T("So geht es von Hand:") + "\n"
+                       + "https://github.com/Suilui1/jamman-card-tool/releases/latest")
+    return True, (T("Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.")
+                  % tag + "\n\n"
+                  + T("Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und "
+                      "bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und "
+                      "das Werkzeug neu starten."))
+
+
 def _aktualisieren(melden=None):
     """Holt die neueste Fassung und ersetzt die Programmdateien.
 
@@ -12456,11 +12525,10 @@ def _aktualisieren(melden=None):
     # Schreiben in ein Bündel. Statt einer kryptischen Fehlermeldung sagt das Werkzeug,
     # was zu tun ist — die neue Fassung kommt über DMG/PKG.
     if ".app/Contents/" in programm_ordner.replace(os.sep, "/"):
-        return False, (T("Diese Installation liegt in einem App-Bündel. macOS erlaubt "
-                         "das Ersetzen der Programmdateien darin nicht.") + "\n\n"
-                       + T("So geht es: die neue Fassung herunterladen und wie gewohnt "
-                           "installieren:") + "\n"
-                       + "https://github.com/Suilui1/jamman-card-tool/releases/latest")
+        # In einem App-Bündel darf nicht ersetzt werden (macOS verbietet es). Statt nur
+        # »geht nicht« zu sagen, holt das Werkzeug die neue Fassung und öffnet sie —
+        # Julius, 2.12.2026: »diese Installation liegt in einem App-Bündel … so geht es«.
+        return _bundle_aktualisieren(stand, sag)
     if os.path.basename(programm_ordner) == ".jamman":
         ziel_ordner = os.path.dirname(programm_ordner)
     else:
@@ -20202,6 +20270,13 @@ def _absturz_protokoll(fehler):
 # ---------------------------------------------------------------- Italiano
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["it"] = {
+        'Neue Fassung wird geladen …': 'Caricamento della nuova versione …',
+        'Im Finder öffnen …': 'Apertura nel Finder …',
+        'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': 'Trascini «JamMan Card Tool» nella cartella «Applicazioni» e confermi la sostituzione. Poi chiuda questa finestra e riavvii lo strumento.',
+        'Die Datei ist zu klein (%d Bytes)': 'Il file è troppo piccolo (%d byte)',
+        'Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.': 'La nuova versione %s è in «Download» ed è stata aperta nel Finder.',
+        'So geht es von Hand:': 'Come procedere a mano:',
+        'Das Laden der neuen Fassung ist gescheitert: %s': 'Il caricamento della nuova versione è fallito: %s',
         'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'Lo strumento verifica se stesso — senza scheda e senza pedale.\n\nSemplice: costruisce la finestra, preme ogni pulsante, esegue i comandi di file su una scheda di prova.\nCon test audio: sette misure in più su toni generati (durata, taglio, normalizzazione, accorciamento, conversione, MP3, divisione).\n\nSpazio: al massimo 10 MB nella cartella temporanea — viene svuotata dopo, non resta nulla.\nLe sue schede e i suoi file non vengono modificati.\n\nDurata: circa 5 secondi in semplice, circa 10 secondi con il test audio.',
         'Einfach (ohne Audio)': 'Semplice (senza audio)',
         'Mit Audiotest (genauer)': 'Con test audio (più preciso)',
@@ -21228,6 +21303,13 @@ UEBERSETZUNGSHINWEIS["it"] = 'Traduzione provvisoria — correzioni benvenute.'
 # ---------------------------------------------------------------- Português
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["pt"] = {
+        'Neue Fassung wird geladen …': 'Baixando a nova versão …',
+        'Im Finder öffnen …': 'Abrindo no Finder …',
+        'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': 'Arraste «JamMan Card Tool» para a pasta «Aplicativos» e confirme a substituição. Depois feche esta janela e reinicie a ferramenta.',
+        'Die Datei ist zu klein (%d Bytes)': 'O arquivo é pequeno demais (%d bytes)',
+        'Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.': 'A nova versão %s está em «Downloads» e foi aberta no Finder.',
+        'So geht es von Hand:': 'Como fazer à mão:',
+        'Das Laden der neuen Fassung ist gescheitert: %s': 'O download da nova versão falhou: %s',
         'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'A ferramenta testa a si mesma — sem cartão e sem pedal.\n\nSimples: constrói a janela, pressiona cada botão, executa os comandos de arquivo num cartão de teste.\nCom teste de áudio: sete medições adicionais em tons gerados (duração, corte, normalização, encurtar, converter, MP3, dividir).\n\nEspaço: no máximo 10 MB na pasta temporária — ela é esvaziada depois, não fica nada.\nSeus cartões e seus arquivos não são alterados.\n\nDuração: cerca de 5 segundos no simples, cerca de 10 segundos com o teste de áudio.',
         'Einfach (ohne Audio)': 'Simples (sem áudio)',
         'Mit Audiotest (genauer)': 'Com teste de áudio (mais preciso)',
@@ -22254,6 +22336,13 @@ UEBERSETZUNGSHINWEIS["pt"] = 'Tradução provisória — correções bem-vindas.
 # ---------------------------------------------------------------- 日本語
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["ja"] = {
+        'Neue Fassung wird geladen …': '新しいバージョンを取得しています …',
+        'Im Finder öffnen …': 'Finder で開いています …',
+        'Ziehen Sie »JamMan Card Tool« in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen und das Werkzeug neu starten.': '「JamMan Card Tool」を「アプリケーション」フォルダーへドラッグし、置き換えを確認してください。その後このウィンドウを閉じ、ツールを起動し直してください。',
+        'Die Datei ist zu klein (%d Bytes)': 'ファイルが小さすぎます（%d バイト）',
+        'Die neue Fassung %s liegt in »Downloads« und ist im Finder geöffnet.': '新しいバージョン %s は「ダウンロード」にあり、Finder で開いています。',
+        'So geht es von Hand:': '手動での手順：',
+        'Das Laden der neuen Fassung ist gescheitert: %s': '新しいバージョンの取得に失敗しました: %s',
         'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'このツールは自分自身を検査します — カードもペダルも使いません。\n\n簡易：ウィンドウを組み立て、すべてのボタンを押し、テストカードでファイル操作を試します。\nオーディオテスト付き：自作の音でさらに七つの測定（長さ、切り出し、ノーマライズ、短縮、変換、MP3、分割）。\n\n容量：一時フォルダーに最大 10 MB — 終了後に空にするので、何も残りません。\nお使いのカードとファイルは変更されません。\n\n所要時間：簡易で約 5 秒、オーディオテスト付きで約 10 秒。',
         'Einfach (ohne Audio)': '簡易（オーディオなし）',
         'Mit Audiotest (genauer)': 'オーディオテスト付き（より精密）',
