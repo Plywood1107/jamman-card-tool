@@ -661,7 +661,8 @@ to describe what this is for.
 native speaker's. One sentence with a better wording is enough; I put it in and
 credit it.
 
-German, English, French, Spanish and Chinese. Three ways to pick one:
+German, English, French, Italian, Spanish, Portuguese, Japanese and Chinese.
+Three ways to pick one:
 
 | Way | Scope |
 |---|---|
@@ -723,8 +724,8 @@ provided again. The newest one is under `releases/latest`.
 **What does it cost?** Nothing. MIT licence, no account, no ads. If you feel like
 it, the "Donate" button is there — nobody has to.
 
-**Which languages?** German, English, French, Spanish, Chinese — interface,
-messages and documentation.
+**Which languages?** German, English, French, Italian, Spanish, Portuguese,
+Japanese, Chinese — interface, messages and documentation.
 
 ## If something is wrong
 

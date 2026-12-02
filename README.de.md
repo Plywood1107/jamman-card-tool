@@ -655,8 +655,8 @@ der Beschreibung, wofür das Werkzeug gedacht ist.
 sind von mir, nicht von Muttersprachlern. Ein Satz mit der besseren Formulierung
 genügt; ich baue ihn ein und nenne die Quelle.
 
-Das Werkzeug spricht Deutsch, Englisch, Französisch, Spanisch und
-Chinesisch. Drei Wege führen zur Sprache:
+Das Werkzeug spricht Deutsch, Englisch, Französisch, Italienisch, Spanisch,
+Portugiesisch, Japanisch und Chinesisch. Drei Wege führen zur Sprache:
 
 | Weg | Geltung |
 |---|---|
@@ -722,8 +722,8 @@ braucht: melden, sie wird wieder bereitgestellt. Die jeweils neueste steht unter
 **Was kostet es?** Nichts. MIT-Lizenz, kein Konto, keine Werbung. Wer mag, kann
 über den Knopf „Spenden" etwas dalassen — müssen tut das niemand.
 
-**Welche Sprachen?** Deutsch, Englisch, Französisch, Spanisch, Chinesisch —
-Oberfläche, Meldungen und Anleitung.
+**Welche Sprachen?** Deutsch, Englisch, Französisch, Italienisch, Spanisch,
+Portugiesisch, Japanisch, Chinesisch — Oberfläche, Meldungen und Anleitung.
 
 ## Wenn etwas nicht stimmt
 
