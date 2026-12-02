@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.39 (02.12.2026)"
+FASSUNG = "3.145.40 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -3034,6 +3034,11 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'The tool tests itself — without a card and without the pedal.\n\nSimple: builds the window, presses every button, runs the file commands on a test card.\nWith audio test: seven further measurements on self-generated tones (length, cutting, normalising, shortening, converting, MP3, splitting).\n\nSpace: at most 10 MB in the temporary folder — it is emptied afterwards, nothing is left behind.\nYour cards and your files are not changed.\n\nDuration: about 5 seconds simple, about 10 seconds with the audio test.',
+        'Einfach (ohne Audio)': 'Simple (without audio)',
+        'Mit Audiotest (genauer)': 'With audio test (more thorough)',
+        'Selbsttest ohne Audioprüfung (schneller)': 'self-test without the audio check (faster)',
+        '  AUDIO — übersprungen (einfacher Selbsttest)': '  AUDIO — skipped (simple self-test)',
         '  Audiotest abgebrochen: %s': '  Audio test aborted: %s',
         '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Read length:      %.3f s · %d Hz · %d channel(s) · %d bit   %s',
         '  Ergebnis: %s': '  Result: %s',
@@ -4587,6 +4592,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': "L'outil se teste lui-même — sans carte et sans pédale.\n\nSimple : construit la fenêtre, presse chaque bouton, exécute les commandes de fichier sur une carte de test.\nAvec test audio : sept mesures supplémentaires sur des sons générés (durée, coupe, normalisation, raccourcissement, conversion, MP3, division).\n\nEspace : au plus 10 Mo dans le dossier temporaire — il est vidé ensuite, il ne reste rien.\nVos cartes et vos fichiers ne sont pas modifiés.\n\nDurée : environ 5 secondes en simple, environ 10 secondes avec le test audio.",
+        'Einfach (ohne Audio)': 'Simple (sans audio)',
+        'Mit Audiotest (genauer)': 'Avec test audio (plus précis)',
+        'Selbsttest ohne Audioprüfung (schneller)': 'autotest sans vérification audio (plus rapide)',
+        '  AUDIO — übersprungen (einfacher Selbsttest)': '  AUDIO — ignoré (autotest simple)',
         '  Audiotest abgebrochen: %s': '  Test audio interrompu : %s',
         '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Lire la durée :   %.3f s · %d Hz · %d canal/canaux · %d bits   %s',
         '  Ergebnis: %s': '  Résultat : %s',
@@ -6048,6 +6058,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'La herramienta se comprueba a sí misma — sin tarjeta y sin pedal.\n\nSimple: construye la ventana, pulsa cada botón, ejecuta los comandos de archivo en una tarjeta de prueba.\nCon prueba de audio: siete mediciones más sobre tonos generados (duración, corte, normalización, acortar, convertir, MP3, dividir).\n\nEspacio: como máximo 10 MB en la carpeta temporal — se vacía después, no queda nada.\nSus tarjetas y sus archivos no se modifican.\n\nDuración: unos 5 segundos en simple, unos 10 segundos con la prueba de audio.',
+        'Einfach (ohne Audio)': 'Simple (sin audio)',
+        'Mit Audiotest (genauer)': 'Con prueba de audio (más preciso)',
+        'Selbsttest ohne Audioprüfung (schneller)': 'autocomprobación sin prueba de audio (más rápida)',
+        '  AUDIO — übersprungen (einfacher Selbsttest)': '  AUDIO — omitido (autocomprobación simple)',
         '  Audiotest abgebrochen: %s': '  Prueba de audio interrumpida: %s',
         '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Leer duración:    %.3f s · %d Hz · %d canal/canales · %d bits   %s',
         '  Ergebnis: %s': '  Resultado: %s',
@@ -7509,6 +7524,11 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': '该工具会自我检查——不用存储卡，也不用踏板。\n\n简单：构建窗口、按下每个按钮，并在测试卡上执行文件命令。\n含音频测试：在自建音频上再做七项测量（时长、剪切、归一化、缩短、转换、MP3、拆分）。\n\n占用：临时文件夹中最多 10 MB —— 之后会清空，不留残留。\n您的存储卡和文件不会被改动。\n\n耗时：简单约 5 秒，含音频测试约 10 秒。',
+        'Einfach (ohne Audio)': '简单（不含音频）',
+        'Mit Audiotest (genauer)': '含音频测试（更精确）',
+        'Selbsttest ohne Audioprüfung (schneller)': '自我检查但不做音频测试（更快）',
+        '  AUDIO — übersprungen (einfacher Selbsttest)': '  音频 —— 已跳过（简单自我检查）',
         '  Audiotest abgebrochen: %s': '  音频测试中断：%s',
         '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  读取时长：        %.3f 秒 · %d Hz · %d 声道 · %d 位   %s',
         '  Ergebnis: %s': '  结果：%s',
@@ -11091,7 +11111,7 @@ def _funktionstest_einzeln(sprachen):
     return gesamt
 
 
-def funktionstest(sprachen=None, still=False):
+def funktionstest(sprachen=None, still=False, mit_audio=True):
     """Prüft das Werkzeug auf DIESEM Rechner — ohne Pedal, ohne Netzzugang.
 
     Anlaß (19.11.2026): Ein Knopf, der nichts tut, ein Fenster, das offen
@@ -11128,12 +11148,17 @@ def funktionstest(sprachen=None, still=False):
     print(T("  Python:  %s") % sys.executable)
     print(T("  Fassung: %s") % FASSUNG)
     print()
-    # Audioprüfung gehört in DIESEN Bericht (Julius, 2.12.2026: »im selbsttest dialog«)
-    try:
-        audiotest(ausgeben=True)
-    except Exception as fehler:
-        print(T("  Audiotest abgebrochen: %s") % fehler)
-    print()
+    # Audioprüfung gehört in DIESEN Bericht (Julius, 2.12.2026: »im selbsttest dialog«).
+    # Sie läßt sich abschalten (»Einfach«) — sie ist der längste Teil des Laufs.
+    if mit_audio:
+        try:
+            audiotest(ausgeben=True)
+        except Exception as fehler:
+            print(T("  Audiotest abgebrochen: %s") % fehler)
+        print()
+    else:
+        print(T("  AUDIO — übersprungen (einfacher Selbsttest)"))
+        print()
 
     # 1. Testkarte anlegen
     temp = tempfile.mkdtemp(prefix="jamman-test-")
@@ -15039,6 +15064,52 @@ def frage_ja_nein_mit_haken(haupfenster, titel, text, haken_text, haken_wert):
     return antwort["ja"], bool(var.get())
 
 
+def frage_selbsttest(haupfenster, text, haken_text, haken_wert):
+    """Der Selbsttest-Dialog: was er tut, wieviel Platz er braucht, zwei Wege.
+
+    Julius (2.12.2026): »der prüfen dialog ist zu undifferenziert, sagt nicht wieviel speicher
+    es braucht und was es tut, option einfach/mit audio«.
+
+    Rückgabe: ("einfach" | "audio" | None, haken_an)
+    """
+    import tkinter as tk
+
+    fenster = tk.Toplevel(haupfenster)
+    fenster.title(T("Selbsttest"))
+    fenster.configure(bg=FARBE_HINTERGRUND)
+    fenster.resizable(False, False)
+    var = tk.BooleanVar(value=bool(haken_wert))
+    antwort = {"weg": None}
+
+    tk.Label(fenster, text=text, bg=FARBE_HINTERGRUND, fg=FARBE_SCHRIFT,
+             font=schrift(11), wraplength=560, justify="left").pack(
+        padx=18, pady=(18, 10))
+    HAKEN(fenster, text=haken_text, variable=var,
+          bg=FARBE_HINTERGRUND, fg=FARBE_LEISE,
+          activebackground=FARBE_HINTERGRUND, activeforeground=FARBE_SCHRIFT,
+          selectcolor=FARBE_HINTERGRUND).pack(anchor="w", padx=18, pady=(0, 12))
+
+    def schliessen(weg):
+        antwort["weg"] = weg
+        fenster.destroy()
+
+    leiste = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
+    leiste.pack(fill="x", padx=18, pady=(0, 16))
+    KNOPF(leiste, text=T("Abbrechen"), command=lambda: schliessen(None)).pack(side="right")
+    KNOPF(leiste, text=T("Mit Audiotest (genauer)"), width=24,
+          command=lambda: schliessen("audio")).pack(side="right", padx=(0, 8))
+    KNOPF(leiste, haupt=True, text=T("Einfach (ohne Audio)"), width=22,
+          command=lambda: schliessen("einfach")).pack(side="right", padx=(0, 8))
+    fenster.bind("<Escape>", lambda e: schliessen(None))
+    try:
+        fenster.grab_set()
+        fenster.transient(haupfenster)
+        fenster.wait_window()
+    except Exception:
+        pass
+    return antwort["weg"], bool(var.get())
+
+
 def frage_ja_nein(haupfenster, titel, text):
     """Ja/Nein-Frage mit eigenen Knöpfen.
 
@@ -17287,13 +17358,19 @@ def gui(karte):
     # (19.11.2026 — der Nutzer fragte, wo er ihn findet; ein Knopf ist
     # leichter zu finden als ein Aufruf mit Argument).
     def selbsttest_starten():
-        weiter, autom = frage_ja_nein_mit_haken(
-            fenster, T("Selbsttest"),
-            T("Das Werkzeug prüft sich selbst: es legt eine Testkarte an, "
-              "drückt jeden Knopf und spielt die Dateibefehle durch.\n\n"
-              "Dabei gehen kurz Fenster auf und zu. Das Pedal bleibt "
-              "unberührt, es wird nichts an Ihren Karten geändert.\n\n"
-              "Dauert ein paar Sekunden. Fortfahren?"),
+        # Der Dialog sagt, WAS geprüft wird, WIEVIEL PLATZ es braucht und bietet zwei Wege
+        # (Julius, 2.12.2026: »zu undifferenziert … option einfach/mit audio«).
+        weg, autom = frage_selbsttest(
+            fenster,
+            T("Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\n"
+              "Einfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle "
+              "auf einer Testkarte durch.\n"
+              "Mit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen "
+              "(Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\n"
+              "Platz: höchstens 10 MB im temporären Ordner — er wird danach wieder "
+              "geleert, es bleibt nichts zurück.\n"
+              "Ihre Karten und Ihre Dateien werden nicht verändert.\n\n"
+              "Dauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden."),
             T("nach jedem Update automatisch prüfen"), test_after_var.get())
         try:
             # dieselbe Einstellung wie in der Zeile „Aktualisierung"
@@ -17302,15 +17379,19 @@ def gui(karte):
                                   "ja" if autom else "nein")
         except Exception:
             pass
-        if not weiter:
+        if weg is None:
             return
         lauf = {"fertig": False, "text": ""}
 
         def arbeit():
             import subprocess
+            befehl = [sys.executable, os.path.abspath(__file__), "funktionstest"]
+            if weg == "einfach":
+                befehl.append("--ohne-audio")
+            umgebung = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
             versuch = subprocess.run(
-                [sys.executable, os.path.abspath(__file__), "funktionstest"],
-                capture_output=True, text=True, timeout=300)
+                befehl, capture_output=True, text=True, timeout=300,
+                encoding="utf-8", errors="replace", env=umgebung)
             lauf["text"] = (versuch.stdout or "") + (versuch.stderr or "")
             lauf["fertig"] = True
 
@@ -19771,6 +19852,8 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter)
     # Das Prüfverfahren steht in JEDER Fassung im Info-Feld (Julius, 2.12.2026:
     # »das prüf-prozedere gehört in jede app version ins info feld«).
+    p.add_argument("--ohne-audio", action="store_true",
+                   help=T("Selbsttest ohne Audioprüfung (schneller)"))
     p.add_argument("--version", action="version", version=(
         "JamMan Card Tool " + FASSUNG + "\n"
         "Geprüft vor dieser Fassung:\n"
@@ -19859,7 +19942,8 @@ def main():
     if a.befehl == "funktionstest":
         alle = getattr(a, "alle_sprachen", False)
         ergebnis = funktionstest(None if not alle
-                                 else ["de", "en", "fr", "es", "zh"])
+                                 else ["de", "en", "fr", "es", "zh"],
+                                 mit_audio=not getattr(a, "ohne_audio", False))
         # HART BEENDEN (1.12.2026): Der Bericht war fertig (»keine Befunde«), aber der
         # Prozeß blieb am Leben — im Bau lief er dadurch in die Zeitüberschreitung, und der
         # Auftrag wurde stundenlang nicht fertig. Ein Prüflauf, der seinen Bericht
@@ -20118,6 +20202,11 @@ def _absturz_protokoll(fehler):
 # ---------------------------------------------------------------- Italiano
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["it"] = {
+        'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'Lo strumento verifica se stesso — senza scheda e senza pedale.\n\nSemplice: costruisce la finestra, preme ogni pulsante, esegue i comandi di file su una scheda di prova.\nCon test audio: sette misure in più su toni generati (durata, taglio, normalizzazione, accorciamento, conversione, MP3, divisione).\n\nSpazio: al massimo 10 MB nella cartella temporanea — viene svuotata dopo, non resta nulla.\nLe sue schede e i suoi file non vengono modificati.\n\nDurata: circa 5 secondi in semplice, circa 10 secondi con il test audio.',
+        'Einfach (ohne Audio)': 'Semplice (senza audio)',
+        'Mit Audiotest (genauer)': 'Con test audio (più preciso)',
+        'Selbsttest ohne Audioprüfung (schneller)': 'autotest senza verifica audio (più veloce)',
+        '  AUDIO — übersprungen (einfacher Selbsttest)': '  AUDIO — saltato (autotest semplice)',
         '  Audiotest abgebrochen: %s': '  Test audio interrotto: %s',
         '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Leggere durata:   %.3f s · %d Hz · %d canale/i · %d bit   %s',
         '  Ergebnis: %s': '  Esito: %s',
@@ -21139,6 +21228,11 @@ UEBERSETZUNGSHINWEIS["it"] = 'Traduzione provvisoria — correzioni benvenute.'
 # ---------------------------------------------------------------- Português
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["pt"] = {
+        'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'A ferramenta testa a si mesma — sem cartão e sem pedal.\n\nSimples: constrói a janela, pressiona cada botão, executa os comandos de arquivo num cartão de teste.\nCom teste de áudio: sete medições adicionais em tons gerados (duração, corte, normalização, encurtar, converter, MP3, dividir).\n\nEspaço: no máximo 10 MB na pasta temporária — ela é esvaziada depois, não fica nada.\nSeus cartões e seus arquivos não são alterados.\n\nDuração: cerca de 5 segundos no simples, cerca de 10 segundos com o teste de áudio.',
+        'Einfach (ohne Audio)': 'Simples (sem áudio)',
+        'Mit Audiotest (genauer)': 'Com teste de áudio (mais preciso)',
+        'Selbsttest ohne Audioprüfung (schneller)': 'autoteste sem verificação de áudio (mais rápido)',
+        '  AUDIO — übersprungen (einfacher Selbsttest)': '  ÁUDIO — ignorado (autoteste simples)',
         '  Audiotest abgebrochen: %s': '  Teste de áudio interrompido: %s',
         '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Ler duração:      %.3f s · %d Hz · %d canal/canais · %d bits   %s',
         '  Ergebnis: %s': '  Resultado: %s',
@@ -22160,6 +22254,11 @@ UEBERSETZUNGSHINWEIS["pt"] = 'Tradução provisória — correções bem-vindas.
 # ---------------------------------------------------------------- 日本語
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["ja"] = {
+        'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle auf einer Testkarte durch.\nMit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\nPlatz: höchstens 10 MB im temporären Ordner — er wird danach wieder geleert, es bleibt nichts zurück.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.': 'このツールは自分自身を検査します — カードもペダルも使いません。\n\n簡易：ウィンドウを組み立て、すべてのボタンを押し、テストカードでファイル操作を試します。\nオーディオテスト付き：自作の音でさらに七つの測定（長さ、切り出し、ノーマライズ、短縮、変換、MP3、分割）。\n\n容量：一時フォルダーに最大 10 MB — 終了後に空にするので、何も残りません。\nお使いのカードとファイルは変更されません。\n\n所要時間：簡易で約 5 秒、オーディオテスト付きで約 10 秒。',
+        'Einfach (ohne Audio)': '簡易（オーディオなし）',
+        'Mit Audiotest (genauer)': 'オーディオテスト付き（より精密）',
+        'Selbsttest ohne Audioprüfung (schneller)': 'オーディオ検査を省いた自己検査（速い）',
+        '  AUDIO — übersprungen (einfacher Selbsttest)': '  オーディオ — 省略（簡易自己検査）',
         '  Audiotest abgebrochen: %s': '  オーディオテスト中止: %s',
         '  Dauer lesen:      %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  長さの読み取り:   %.3f 秒 · %d Hz · %d チャンネル · %d ビット   %s',
         '  Ergebnis: %s': '  結果: %s',

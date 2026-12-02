@@ -1,5 +1,34 @@
 # Changelog
 
+## 3.145.40 — 2026-12-02
+
+### Der Selbsttest-Dialog sagt jetzt, was er tut — und bietet zwei Wege
+
+Julius: **»der prüfen dialog ist zu undifferenziert, sagt nicht wieviel speicher es braucht und
+was es tut, option einfach/mit audio. und löscht der test temp automatisch«**.
+
+Der Dialog nennt jetzt:
+
+- **was geprüft wird** — Einfach: Fenster bauen, jeden Knopf drücken, Dateibefehle auf einer
+  Testkarte. Mit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen.
+- **wieviel Platz** — höchstens 10 MB im temporären Ordner, danach geleert.
+- **daß Karten und Dateien unberührt bleiben**.
+- **wie lange es dauert** — einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden.
+
+Zwei Knöpfe statt Ja/Nein: **Einfach (ohne Audio)** und **Mit Audiotest (genauer)**, dazu
+Abbrechen. Auf der Kommandozeile entspricht das `funktionstest --ohne-audio`.
+
+**Gemessen** (nicht geschätzt):
+
+| Lauf | Platz im Temp | Dauer | Reste danach |
+|---|---|---|---|
+| Einfach | **0,2 MB** | 3,6 s | **0** |
+| Mit Audiotest | **9,9 MB** | 4,3 s | **0** |
+
+**Zum Aufräumen:** Der Test löscht seine temporären Dateien selbst — nach beiden Läufen blieb
+nichts zurück. Gefunden hatte ich 109 alte Ordner mit 8,4 GB: die stammten aus früheren
+Läufen und älteren Prüfskripten, nicht aus dem heutigen Weg. Sie sind entfernt.
+
 ## 3.145.39 — 2026-12-02
 
 ### Sprachliste in Anleitung und Paket richtiggestellt
