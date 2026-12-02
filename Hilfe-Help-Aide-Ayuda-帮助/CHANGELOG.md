@@ -1,5 +1,49 @@
 # Changelog
 
+## 3.145.32 — 2026-12-02
+
+### Audiokern auf drei Plattformen gemessen — zwei Fehler behoben
+
+Julius: **»teste komplett alle audiofunktionen, das ist das kernstück der app und muss auf
+allen plattformen einwandfrei funktionieren«** und **»prüfe alles präzise und behebe alle
+fehler«**.
+
+Neu: `werkzeuge/audio_pruefung.py` — **39 Prüfungen** in zehn Gruppen, nur mit der
+Standardbibliothek. Ergebnis auf **allen drei** Systemen gleich: 37 von 39 bestanden, zwei
+Fehler. Beide sind jetzt behoben.
+
+**Fehler 1: `--laenge` wurde übergangen.** Angekündigt war »2 × etwa 10:00«, geliefert wurden
+2 × 6:00. Grund: Die Suche nach einer Pause setzte selbst »rechnerische« Schnittpunkte
+(gleichmäßig), und der Rückfall griff deshalb nie. Jetzt werden rechnerische Punkte durch die
+verlangte Länge ersetzt — gefundene Pausen bleiben erhalten.
+
+**Fehler 2: Eine Pause hinter der Grenze führte zum Abbruch.** Angesagt war »Teil 1 wäre
+10.3 min – er wird auf 9:59 gekürzt«, gekürzt wurde nichts; das Werkzeug brach ab und legte
+**nichts** an. Jetzt wird ein zu langer Teil an der Grenze **geteilt** — kein Ton geht
+verloren, kein Teil ist zu lang.
+
+### Das Prüfverfahren steht in jeder Fassung im Info-Feld
+
+`--version` nennt jetzt, was vor dieser Fassung geprüft wurde:
+
+```
+Geprüft vor dieser Fassung:
+  · 39 Audioprüfungen (werkzeuge/audio_pruefung.py) auf macOS, Ubuntu und Windows
+    Lesen · Umwandeln · Schneiden (sample-genau) · Teilen (Naht byte-gleich)
+    Pegel · Kürzen · Rückwärts · FLAC/MP3/OGG · Karte · Befehlszeile
+  · 23 Ablaufprüfungen · 8 Fensterprüfungen in acht Sprachen
+  · Übertragung über USB ins Pedal, byte-gleich, Inhalt zurückgelesen
+```
+
+**Gemessen** (Auszug, alle drei Systeme): Zusammensetzung geteilter Dateien byte-gleich
+(Abweichung 0 bei 127.008.000 Bytes) · Naht ein normaler Wellenschritt (1028 gegen 1029 LSB)
+· Normieren −1,000 dBFS · +6 dB Faktor 1,995 · Begrenzung 0,00 dBFS · Kürzen 599,000 s ·
+Rückwärts 0 LSB · FLAC/MP3/OGG als 44,1 kHz/16 Bit importiert.
+
+**Über USB ins Pedal** (`werkzeuge/audio_pruefung_usb.py`): 8 Prüfungen, 8 bestanden —
+kleine und große Datei byte-gleich zurückgelesen (8 MB bei 1,32 MB/s), Testpatch danach
+gelöscht, Pedal unverändert (19 Plätze).
+
 ## 3.145.31 — 2026-12-02
 
 ### 1. USB-Fehler endgültig behoben: das Werkzeug schreibt nie ins App-Bündel

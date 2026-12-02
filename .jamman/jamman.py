@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.31 (01.12.2026)"
+FASSUNG = "3.145.32 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2477,11 +2477,33 @@ def befehl_teilen(basis, wav, name, schreiben, teile=None, laenge=None,
                                                          fenster=max(90.0, stueck/4),
                                                          min_pause=min_pause,
                                                          schwelle=schwelle)
+        if laenge and len(punkte) == anzahl - 1:
+            # Die Suche hat geschnitten — aber vielleicht »rechnerisch« (gleichmäßig).
+            # Mit --laenge gilt die verlangte Länge; gefundene Pausen bleiben erhalten.
+            ersetzt = 0
+            _p, _g, _pa = [], [], []
+            for k, (punkt, grund, paar) in enumerate(zip(punkte, gruende, paare)):
+                gewuenscht = min(dauer, (k + 1) * stueck)
+                if "rechnerisch" in str(grund) and abs(punkt - gewuenscht) > 0.5:
+                    _p.append(gewuenscht); _g.append("rechnerisch"); _pa.append(None)
+                    ersetzt += 1
+                else:
+                    _p.append(punkt); _g.append(grund); _pa.append(paar)
+            if ersetzt:
+                print(T("  %d Schnitt(e) auf die verlangte Länge gelegt (%s).")
+                      % (ersetzt, sekunden(stueck)))
+                punkte, gruende, paare = _p, _g, _pa
         if len(punkte) != anzahl - 1:
             print(T("  Hinweis: keine brauchbaren Pausen gefunden (%s) -")
                   % (gruende[0] if gruende else "kein Ergebnis"))
             print(T("           es wird gleichmäßig geschnitten."))
-            punkte = [dauer * k / float(anzahl) for k in range(1, anzahl)]
+            # F1 (2.12.2026): Mit --laenge wird an der VERLANGTEN Länge geschnitten, nicht
+            # gleichmäßig. Vorher stand hier dauer*k/anzahl — angekündigt waren 10:00+2:00,
+            # geliefert wurden 6:00+6:00 (Audioprüfung auf allen drei Systemen).
+            if laenge:
+                punkte = [min(dauer, k * stueck) for k in range(1, anzahl)]
+            else:
+                punkte = [dauer * k / float(anzahl) for k in range(1, anzahl)]
             gruende = ["rechnerisch"] * len(punkte)
             paare = [None] * len(punkte)
         grenzen = [0.0, *punkte, dauer]
@@ -2506,11 +2528,28 @@ def befehl_teilen(basis, wav, name, schreiben, teile=None, laenge=None,
         for i, (pu, gr) in enumerate(zip(punkte, gruende), start=1):
             print(T("      Schnitt %d bei %s: %s") % (i, sekunden(pu), T(gr)))
         mitteilen = [(max(0.0, v), min(dauer, b)) for v, b in mitteilen]
-        # Sicherheit: kein Teil über der Grenze
-        for i, (von, bis) in enumerate(mitteilen, start=1):
-            if bis - von > MAX_LOOP_SEKUNDEN:
-                print(T("  Hinweis: Teil %d wäre %.1f min - er wird auf 9:59 gekürzt.")
-                      % (i, (bis - von) / 60.0))
+        # F2 (2.12.2026): Die Grenze wird EINGEHALTEN. Vorher stand hier nur ein Hinweis
+        # (»er wird auf 9:59 gekürzt«), gekürzt wurde nichts — eine gefundene Pause hinter
+        # der Grenze führte deshalb zum Abbruch, und es wurde NICHTS angelegt. Jetzt wird
+        # ein zu langer Teil an der Grenze geteilt: kein Ton geht verloren, kein Teil ist
+        # zu lang.
+        zu_lang = [i for i, (v, b) in enumerate(mitteilen, 1)
+                   if b - v > MAX_LOOP_SEKUNDEN]
+        if zu_lang:
+            neu = []
+            for von, bis in mitteilen:
+                while bis - von > MAX_LOOP_SEKUNDEN:
+                    neu.append((von, von + MAX_LOOP_SEKUNDEN))
+                    von += MAX_LOOP_SEKUNDEN
+                neu.append((von, bis))
+            print(T("  Teil %s wäre länger als %d Minuten — er wird geteilt, damit nichts")
+                  % (", ".join(str(i) for i in zu_lang), MAX_LOOP_SEKUNDEN // 60))
+            print(T("  verlorengeht. Aus %d Teilen werden %d.") % (len(mitteilen), len(neu)))
+            # Leere Teile verwerfen — beim Teilen an der Grenze kann ein 0-s-Rest
+            # entstehen; schneide_bereich() lehnt ihn ab (»Teil 3 ließ sich nicht
+            # schneiden«, Audioprüfung 2.12.2026).
+            mitteilen = [(v, b) for v, b in neu if b - v > 0.001]
+            anzahl = len(mitteilen)
     else:
         for i in range(anzahl):
             von = i * stueck
@@ -19438,7 +19477,18 @@ def main():
         description=T("JamMan Solo XT — Speicherkarte verwalten"),
         epilog=befehlsliste(),
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--version", action="version", version="JamMan Card Tool " + FASSUNG)
+    # Das Prüfverfahren steht in JEDER Fassung im Info-Feld (Julius, 2.12.2026:
+    # »das prüf-prozedere gehört in jede app version ins info feld«).
+    p.add_argument("--version", action="version", version=(
+        "JamMan Card Tool " + FASSUNG + "\n"
+        "Geprüft vor dieser Fassung:\n"
+        "  · 39 Audioprüfungen (werkzeuge/audio_pruefung.py) auf macOS, Ubuntu und Windows\n"
+        "    Lesen · Umwandeln · Schneiden (sample-genau) · Teilen (Naht byte-gleich)\n"
+        "    Pegel · Kürzen · Rückwärts · FLAC/MP3/OGG · Karte · Befehlszeile\n"
+        "  · 23 Ablaufprüfungen (werkzeuge/jamman_ablauf_pruefen.py)\n"
+        "  · 8 Fensterprüfungen in acht Sprachen (werkzeuge/jamman_fenster_pruefen.py)\n"
+        "  · Übertragung über USB ins Pedal, byte-gleich, Inhalt zurückgelesen\n"
+        "Prüfskripte liegen im Projektordner unter werkzeuge/."))
     # Nur für „funktionstest": alle fünf Sprachen prüfen (19.11.2026).
     p.add_argument("--alle-sprachen", action="store_true",
                    help=T("Funktionstest in allen fünf Sprachen"))
