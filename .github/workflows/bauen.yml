@@ -173,9 +173,11 @@ jobs:
           hdiutil detach -quiet /tmp/dmg
           # PKG: auspacken und dieselben Punkte prüfen
           pkgutil --expand-full bau/JamMan-Card-Tool-macos.pkg /tmp/pkg
-          test -f "/tmp/pkg/Payload/JamMan Card Tool/JamMan Card Tool.app/Contents/Resources/programm/.jamman/jamman.py" \
+          # Der Payload des PKG hat KEINE Zwischenebene: Payload/JamMan Card Tool.app/…
+          # (am 2.12.2026 durch Auspacken gemessen — vorher stand hier eine Ebene zu tief).
+          test -f "/tmp/pkg/Payload/JamMan Card Tool.app/Contents/Resources/programm/.jamman/jamman.py" \
             || { echo "PKG: Programmdateien fehlen im Bündel"; exit 1; }
-          test -x "/tmp/pkg/Payload/JamMan Card Tool/JamMan Card Tool.app/Contents/MacOS/start" || { echo "PKG: Startdatei fehlt"; exit 1; }
+          test -x "/tmp/pkg/Payload/JamMan Card Tool.app/Contents/MacOS/start" || { echo "PKG: Startdatei fehlt"; exit 1; }
           test -f "/tmp/pkg/Scripts/postinstall" || { echo "PKG: postinstall fehlt"; exit 1; }
           echo "DMG und PKG in Ordnung"
       - uses: actions/upload-artifact@v4

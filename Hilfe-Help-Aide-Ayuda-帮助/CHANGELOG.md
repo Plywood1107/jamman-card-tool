@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.145.37 — 2026-12-02
+
+### Bau-Automat: PKG-Prüfung um eine Ebene zu tief
+
+Nach dem Fix in 3.145.36 blieb der macOS-Auftrag rot: Die Prüfung sah
+`Payload/JamMan Card Tool/JamMan Card Tool.app/…` — der Payload des PKG hat aber **keine**
+Zwischenebene (`Payload/JamMan Card Tool.app/…`, durch Auspacken gemessen). Beide Zeilen
+zeigen jetzt auf den richtigen Pfad; lokal gegen die gebauten Pakete geprüft.
+
+Inhalt der App unverändert gegenüber 3.145.36 (Audiotest im Selbsttest).
+
 ## 3.145.36 — 2026-12-02
 
 ### Der Audiotest steht im Selbsttest
