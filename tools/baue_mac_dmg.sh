@@ -58,11 +58,13 @@ cat > "$INHALT/So installieren.txt" <<TXT
 JamMan Card Tool $FASSUNG — so installieren
 =============================================
 
-Zwei Wege. Das .pkg ist der einfachere.
+Zwei Wege. Der erste braucht keine Administratorrechte: dabei gehört das Programm DIR.
+Beim .pkg (Weg B) läuft das Apple-Installationsprogramm als root — es braucht dein Paßwort,
+und das Paket übergibt die App danach an dein Benutzerkonto.
 
 
-A) Das .pkg — der einfache Weg
-------------------------------
+A) Das .dmg — zum Ziehen (empfohlen: keine Administratorrechte nötig)
+---------------------------------------------------------------------
 1. Doppelklick auf JamMan-Card-Tool-macos.pkg.
 2. macOS meldet: »… kann nicht geöffnet werden, weil Apple nicht prüfen kann, ob sie
    Schadsoftware enthält.« Darunter zwei Knöpfe: »In den Papierkorb« und »Fertig«.
@@ -78,8 +80,8 @@ A) Das .pkg — der einfache Weg
 6. Fertig: JamMan Card Tool liegt in »Programme« und startet per Doppelklick.
 
 
-B) Das .dmg — zum Ziehen
-------------------------
+B) Das .pkg — der Installer-Weg (fragt nach Paßwort)
+---------------------------------------------------
 1. Doppelklick auf das .dmg, das Fenster öffnet sich.
 2. JamMan Card Tool auf den Ordner »Programme« ziehen, Fenster schließen.
 3. Beim ersten Start dasselbe wie oben ab Schritt 2: Doppelklick auf das Programm,

@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.42 (02.12.2026)"
+FASSUNG = "3.145.43 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -3194,6 +3194,17 @@ TEXTE = {
     "de": {},          # Deutsch ist die Quelle
 
     "en": {
+        '  Ordner:  %s': '  Folder:  %s',
+        '  Art:     %s': '  Type:    %s',
+        '  Gefunden: %d Sicherungen': '  Found:   %d backups',
+        '  Behalten: %d (die neuesten)': '  Keeping: %d (the newest)',
+        '  Nichts zu löschen.': '  Nothing to delete.',
+        '  Löschen: %d Sicherungen, zusammen %.1f GB': '  Deleting: %d backups, %.1f GB in total',
+        '    … und %d weitere': '    … and %d more',
+        '  Nicht gelöscht: %s (%s)': '  Not deleted: %s (%s)',
+        '  Gelöscht: %d Sicherungen, %.1f GB frei.': '  Deleted: %d backups, %.1f GB free.',
+        'beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe %(default)s)': 'when tidying up: how many backups stay (default %(default)s)',
+        'beim Aufräumen: Namensanfang der Kopien (Vorgabe %(default)s)': 'when tidying up: name prefix of the copies (default %(default)s)',
         "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": "Error: '%s' is not a folder. Please choose the folder to back up into.",
         '  Verknüpfung zeigt auf: %s': '  Link points to: %s',
         '  Finder-Alias zeigt auf: %s': '  Finder alias points to: %s',
@@ -4762,6 +4773,17 @@ TEXTE = {
         "Sicherung beim Start: %s": "Backup on start: %s",
     },
     "fr": {
+        '  Ordner:  %s': '  Dossier : %s',
+        '  Art:     %s': '  Type :   %s',
+        '  Gefunden: %d Sicherungen': '  Trouvé : %d sauvegardes',
+        '  Behalten: %d (die neuesten)': '  Conservé : %d (les plus récentes)',
+        '  Nichts zu löschen.': '  Rien à supprimer.',
+        '  Löschen: %d Sicherungen, zusammen %.1f GB': '  Supprimer : %d sauvegardes, %.1f Go au total',
+        '    … und %d weitere': '    … et %d de plus',
+        '  Nicht gelöscht: %s (%s)': '  Non supprimé : %s (%s)',
+        '  Gelöscht: %d Sicherungen, %.1f GB frei.': '  Supprimé : %d sauvegardes, %.1f Go libres.',
+        'beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe %(default)s)': 'lors du rangement : combien de sauvegardes restent (défaut %(default)s)',
+        'beim Aufräumen: Namensanfang der Kopien (Vorgabe %(default)s)': 'lors du rangement : début du nom des copies (défaut %(default)s)',
         "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": "Erreur : « %s » n'est pas un dossier. Veuillez choisir le dossier de sauvegarde.",
         '  Verknüpfung zeigt auf: %s': '  Le lien mène à : %s',
         '  Finder-Alias zeigt auf: %s': "  L'alias Finder mène à : %s",
@@ -6238,6 +6260,17 @@ TEXTE = {
         "Sicherung beim Start: %s": "Sauvegarde au démarrage : %s",
     },
     "es": {
+        '  Ordner:  %s': '  Carpeta: %s',
+        '  Art:     %s': '  Tipo:    %s',
+        '  Gefunden: %d Sicherungen': '  Encontradas: %d copias',
+        '  Behalten: %d (die neuesten)': '  Conservadas: %d (las más recientes)',
+        '  Nichts zu löschen.': '  Nada que borrar.',
+        '  Löschen: %d Sicherungen, zusammen %.1f GB': '  Borrar: %d copias, %.1f GB en total',
+        '    … und %d weitere': '    … y %d más',
+        '  Nicht gelöscht: %s (%s)': '  No borrado: %s (%s)',
+        '  Gelöscht: %d Sicherungen, %.1f GB frei.': '  Borradas: %d copias, %.1f GB libres.',
+        'beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe %(default)s)': 'al ordenar: cuántas copias quedan (por defecto %(default)s)',
+        'beim Aufräumen: Namensanfang der Kopien (Vorgabe %(default)s)': 'al ordenar: inicio del nombre de las copias (por defecto %(default)s)',
         "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": 'Error: «%s» no es una carpeta. Elija la carpeta donde se debe guardar la copia.',
         '  Verknüpfung zeigt auf: %s': '  El enlace apunta a: %s',
         '  Finder-Alias zeigt auf: %s': '  El alias del Finder apunta a: %s',
@@ -7714,6 +7747,17 @@ TEXTE = {
         "Sicherung beim Start: %s": "Copia al iniciar: %s",
     },
     "zh": {
+        '  Ordner:  %s': '  文件夹：%s',
+        '  Art:     %s': '  类型：    %s',
+        '  Gefunden: %d Sicherungen': '  找到：%d 份备份',
+        '  Behalten: %d (die neuesten)': '  保留：%d（最新的）',
+        '  Nichts zu löschen.': '  无需删除。',
+        '  Löschen: %d Sicherungen, zusammen %.1f GB': '  删除：%d 份备份，共 %.1f GB',
+        '    … und %d weitere': '    …… 另有 %d 份',
+        '  Nicht gelöscht: %s (%s)': '  未删除：%s（%s）',
+        '  Gelöscht: %d Sicherungen, %.1f GB frei.': '  已删除：%d 份备份，释放 %.1f GB',
+        'beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe %(default)s)': '清理时：保留多少份备份（默认 %(default)s）',
+        'beim Aufräumen: Namensanfang der Kopien (Vorgabe %(default)s)': '清理时：副本名称的开头（默认 %(default)s）',
         "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": '错误：“%s”不是文件夹。请选择要备份到的文件夹。',
         '  Verknüpfung zeigt auf: %s': '  链接指向：%s',
         '  Finder-Alias zeigt auf: %s': '  Finder 替身指向：%s',
@@ -20093,9 +20137,9 @@ def main():
     # Das Prüfverfahren steht in JEDER Fassung im Info-Feld (Julius, 2.12.2026:
     # »das prüf-prozedere gehört in jede app version ins info feld«).
     p.add_argument("--behalten", type=int, default=20,
-                   help=T("beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe 20)"))
+                   help=T("beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe %(default)s)"))
     p.add_argument("--art", default="Sicherung",
-                   help=T("beim Aufräumen: Namensanfang der Kopien (Vorgabe »Sicherung«)"))
+                   help=T("beim Aufräumen: Namensanfang der Kopien (Vorgabe %(default)s)"))
     p.add_argument("--ohne-audio", action="store_true",
                    help=T("Selbsttest ohne Audioprüfung (schneller)"))
     p.add_argument("--version", action="version", version=(
@@ -20449,6 +20493,17 @@ def _absturz_protokoll(fehler):
 # ---------------------------------------------------------------- Italiano
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["it"] = {
+        '  Ordner:  %s': '  Cartella: %s',
+        '  Art:     %s': '  Tipo:    %s',
+        '  Gefunden: %d Sicherungen': '  Trovate: %d copie',
+        '  Behalten: %d (die neuesten)': '  Conservate: %d (le più recenti)',
+        '  Nichts zu löschen.': '  Niente da eliminare.',
+        '  Löschen: %d Sicherungen, zusammen %.1f GB': '  Eliminare: %d copie, %.1f GB in totale',
+        '    … und %d weitere': '    … e altre %d',
+        '  Nicht gelöscht: %s (%s)': '  Non eliminato: %s (%s)',
+        '  Gelöscht: %d Sicherungen, %.1f GB frei.': '  Eliminate: %d copie, %.1f GB liberi',
+        'beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe %(default)s)': 'durante la pulizia: quante copie restano (predefinito %(default)s)',
+        'beim Aufräumen: Namensanfang der Kopien (Vorgabe %(default)s)': 'durante la pulizia: inizio del nome delle copie (predefinito %(default)s)',
         "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": 'Errore: «%s» non è una cartella. Scelga la cartella in cui eseguire il backup.',
         '  Verknüpfung zeigt auf: %s': '  Il collegamento punta a: %s',
         '  Finder-Alias zeigt auf: %s': "  L'alias del Finder punta a: %s",
@@ -21485,6 +21540,17 @@ UEBERSETZUNGSHINWEIS["it"] = 'Traduzione provvisoria — correzioni benvenute.'
 # ---------------------------------------------------------------- Português
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["pt"] = {
+        '  Ordner:  %s': '  Pasta:    %s',
+        '  Art:     %s': '  Tipo:    %s',
+        '  Gefunden: %d Sicherungen': '  Encontradas: %d cópias',
+        '  Behalten: %d (die neuesten)': '  Mantidas: %d (as mais recentes)',
+        '  Nichts zu löschen.': '  Nada a excluir.',
+        '  Löschen: %d Sicherungen, zusammen %.1f GB': '  Excluir: %d cópias, %.1f GB no total',
+        '    … und %d weitere': '    … e mais %d',
+        '  Nicht gelöscht: %s (%s)': '  Não excluído: %s (%s)',
+        '  Gelöscht: %d Sicherungen, %.1f GB frei.': '  Excluídas: %d cópias, %.1f GB livres',
+        'beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe %(default)s)': 'ao arrumar: quantas cópias ficam (padrão %(default)s)',
+        'beim Aufräumen: Namensanfang der Kopien (Vorgabe %(default)s)': 'ao arrumar: início do nome das cópias (padrão %(default)s)',
         "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": 'Erro: «%s» não é uma pasta. Escolha a pasta onde a cópia deve ser guardada.',
         '  Verknüpfung zeigt auf: %s': '  O link aponta para: %s',
         '  Finder-Alias zeigt auf: %s': '  O alias do Finder aponta para: %s',
@@ -22521,6 +22587,17 @@ UEBERSETZUNGSHINWEIS["pt"] = 'Tradução provisória — correções bem-vindas.
 # ---------------------------------------------------------------- 日本語
 # Eingehängt am 29.11.2026 aus den Stapeln in notizen/uebersetzung/.
 TEXTE["ja"] = {
+        '  Ordner:  %s': '  フォルダー: %s',
+        '  Art:     %s': '  種類:     %s',
+        '  Gefunden: %d Sicherungen': '  見つかったバックアップ: %d 件',
+        '  Behalten: %d (die neuesten)': '  保持: %d 件（最新）',
+        '  Nichts zu löschen.': '  削除するものはありません。',
+        '  Löschen: %d Sicherungen, zusammen %.1f GB': '  削除: %d 件、合計 %.1f GB',
+        '    … und %d weitere': '    … ほか %d 件',
+        '  Nicht gelöscht: %s (%s)': '  削除できません: %s（%s）',
+        '  Gelöscht: %d Sicherungen, %.1f GB frei.': '  削除しました: %d 件、%.1f GB 空きました',
+        'beim Aufräumen: wie viele Sicherungen bleiben (Vorgabe %(default)s)': '片付け時：残すバックアップ数（既定 %(default)s）',
+        'beim Aufräumen: Namensanfang der Kopien (Vorgabe %(default)s)': '片付け時：コピー名の先頭（既定 %(default)s）',
         "Fehler: '%s' ist kein Ordner. Bitte den Ordner auswählen, in dem gesichert werden soll.": 'エラー: 「%s」はフォルダーではありません。バックアップ先のフォルダーを選んでください。',
         '  Verknüpfung zeigt auf: %s': '  リンクの参照先: %s',
         '  Finder-Alias zeigt auf: %s': '  Finder エイリアスの参照先: %s',

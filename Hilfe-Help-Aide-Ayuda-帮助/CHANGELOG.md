@@ -1,5 +1,38 @@
 # Changelog
 
+## 3.145.43 — 2026-12-02
+
+### Sicherungen aufräumen — mit Zahlen, ohne Löschen auf Verdacht
+
+Julius: **»mein jamman backup ordner ist extrem groß geworden«**. Gemessen in seinem Ordner:
+
+| Art | Anzahl | Größe |
+|---|---|---|
+| `Sicherung_…_vor_…` (automatisch, je ~200 MB) | **264** | **53,2 GB** |
+| `JamManSicherung_…` (ausdrücklich angelegt) | 6 | 4,7 GB |
+| `Umbenennung_…`, `Einstellungen_…`, `Pegelprotokoll_…` | 291 | < 0,1 GB |
+
+Neu: `aufraeumen` — hält die neuesten N und sagt vorher, was weggeht:
+
+```
+jamman.py aufraeumen --ziel "…/JamMan-Sicherung" --behalten 20
+```
+
+```
+  Gefunden: 264 Sicherungen
+  Behalten: 20 (die neuesten)
+  Löschen: 244 Sicherungen, zusammen 49.1 GB
+  Trockenlauf — nichts gelöscht. Mit --schreiben ausführen.
+```
+
+**Regeln:** Es werden nur Ordner angefaßt, deren Name mit der Art beginnt (Vorgabe
+»Sicherung«). **`JamManSicherung_…` bleibt unberührt** — das sind die ausdrücklichen
+Sicherungen. Verknüpfungen werden nie angefaßt. Ohne `--schreiben` passiert nichts.
+
+Dazu: die Anleitung in der DMG nennt jetzt **zuerst** den Weg ohne Administratorrechte, und
+das `.pkg` trägt den Hinweis, daß das Apple-Installationsprogramm als root läuft und die App
+danach an das Benutzerkonto übergeben wird.
+
 ## 3.145.42 — 2026-12-02
 
 ### Sicherungsziel darf ein Alias oder eine Verknüpfung sein — auf allen Systemen
