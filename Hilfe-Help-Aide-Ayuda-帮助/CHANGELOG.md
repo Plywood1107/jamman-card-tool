@@ -1,5 +1,33 @@
 # Changelog
 
+## 3.145.45 — 2026-12-02
+
+### Der Selbsttest fand ffprobe nicht (vom Finder gestartet)
+
+Julius' Ausgabe des Funktionstests:
+
+```
+  Audiotest abgebrochen: [Errno 2] No such file or directory: 'ffprobe'
+  Ergebnis: FEHLER gefunden
+```
+
+**Ursache, gemessen:** `ffprobe` und `ffmpeg` liegen in `/usr/local/bin`. Eine vom **Finder**
+gestartete App hat aber nur `/usr/bin:/bin:/usr/sbin:/sbin` im PATH. Das Werkzeug *suchte*
+richtig (`werkzeug_pfad` prüft auch `/usr/local/bin` und `/opt/homebrew/bin`) — rief die
+gefundene Stelle dann aber nicht auf, sondern nur den blanken Namen `ffprobe`.
+
+**Behoben:** Beide Aufrufe benutzen jetzt den gefundenen Pfad. Gegengeprobe mit genau dem
+PATH einer Finder-App:
+
+```
+env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin python3 .jamman/jamman.py funktionstest
+  MP3 lesen:  3.000 s (soll 3,000)   ok
+  Teilen:     2 Teile, Zusammensetzung byte-gleich, Naht 1028 LSB   ok
+  Ergebnis: alles in Ordnung
+```
+
+Vorher brach derselbe Lauf an dieser Stelle ab.
+
 ## 3.145.44 — 2026-12-02
 
 ### Update-Prüfung scheiterte an fehlenden Zertifikaten

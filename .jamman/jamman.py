@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.44 (02.12.2026)"
+FASSUNG = "3.145.45 (02.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -1704,7 +1704,9 @@ def wav_rueckwaerts(pfad, ziel=None):
         pass
     ziel = ziel or zwischen
     with _Zeit("ffmpeg areverse"):
-        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pfad,
+        # Denselben Grund wie bei ffprobe: vom Finder gestartet fehlt /usr/local/bin im PATH.
+        ffmpeg = werkzeug_pfad("ffmpeg") or "ffmpeg"
+        r = subprocess.run([ffmpeg, "-v", "error", "-y", "-i", pfad,
                             "-af", "areverse", ziel],
                            capture_output=True)
     if r.returncode != 0 or not os.path.exists(ziel):
@@ -1729,8 +1731,14 @@ def wav_info(pfad):
     except Exception:
         pass
     werte = {}
-    if werkzeug_pfad("ffprobe"):         # ohne ffmpeg gibt es ffprobe nicht
-        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+    ffprobe = werkzeug_pfad("ffprobe")   # ohne ffmpeg gibt es ffprobe nicht
+    if ffprobe:
+        # Mit dem GEFUNDENEN Pfad aufrufen (2.12.2026). Vorher stand hier nur »ffprobe«:
+        # Vom Finder gestartet hat die App den PATH /usr/bin:/bin:/usr/sbin:/sbin — dort
+        # liegt ffprobe nicht (es liegt in /usr/local/bin). Der Selbsttest meldete dann
+        # »Audiotest abgebrochen: No such file or directory: 'ffprobe'« und damit
+        # »FEHLER gefunden«, obwohl ffprobe vorhanden war (Julius' Ausgabe, 2.12.2026).
+        r = subprocess.run([ffprobe, "-v", "error", "-show_entries",
                             "stream=sample_rate,channels,bits_per_sample:format=duration",
                             "-of", "default=noprint_wrappers=1", pfad],
                            capture_output=True, text=True)
