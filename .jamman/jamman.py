@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.54 (03.12.2026)"
+FASSUNG = "3.145.55 (03.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -4854,6 +4854,14 @@ TEXTE = {
         "Alles sichern": "Back up all",
         "Neu laden": "Reload",
         "Anhören": "Play",
+        "  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel, %d Ziehversuche, %d Rechtsklicks": "  [ok]   controls: %d selections, %d entries, %d wave clicks, %d shortcuts, %d drags, %d right-clicks",
+        "Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: Fenster, Knöpfe, Eingabefelder, Wellenform, Dateibefehle.\nMit Audiotest: zusätzlich acht Tonmessungen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen, Import).\nAlle Sprachen: derselbe Lauf in acht Sprachen — etwa eine Minute.\n\nPlatz: höchstens 10 MB im temporären Ordner, danach geleert.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 8 s, mit Ton etwa 10 s.": "The tool tests itself — without a card and without the pedal.\n\nSimple: window, buttons, text fields, waveform, file commands.\nWith audio test: eight further sound measurements (length, cutting, normalising, shortening, converting, MP3, splitting, import).\nAll languages: the same run in eight languages — about a minute.\n\nSpace: at most 10 MB in the temporary folder, emptied afterwards.\nYour cards and your files are not changed.\n\nDuration: about 8 s simple, about 10 s with audio.",
+        "Alle Sprachen (mit Audio)": "All languages (with audio)",
+        "  Import:           nicht prüfbar: %s": "  Import:           not checkable: %s",
+        "  Import:           keine Datei angelegt   FEHLER": "  Import:           no file created   ERROR",
+        "  Import:           %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s": "  Import:           %.3f s · %d Hz · %d channel(s) · %d bit   %s",
+        "Alles": "All",
+        "am Anfang": "at the beginning",
         "  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)": "  [note] mouse wheel has no effect in the test window (not a finding)",
         "  [ok]   Pfeiltaste bewegt den Cursor": "  [ok]   arrow key moves the cursor",
         "Mausrad wirkt nicht": "mouse wheel has no effect",
@@ -4871,7 +4879,7 @@ TEXTE = {
         "Tasten fehlen: %s": "keys missing: %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "waveform: zoom and scrolling compute correctly (4 steps checked)",
         "  [FEHL] Wellenform: %s": "[FAIL] waveform: %s",
-        "Ziehen scrubbt · ←/→ springt": "ドラッグでスクラブ · ←/→ で移動",
+        "Ziehen scrubbt · ←/→ springt": "Drag scrubs · ←/→ jumps",
         "Leertaste spielt/an": "Space plays/stops",
         "Stopp": "Stop",
         "Umbenennen": "Rename",
@@ -6355,6 +6363,15 @@ TEXTE = {
         "Pegel zurückrechnen": "Annuler le niveau",
         "Neu laden": "Recharger",
         "Anhören": "Écouter",
+        "  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel, %d Ziehversuche, %d Rechtsklicks": "  [ok]   commandes : %d sélections, %d saisies, %d clics sur l’onde, %d raccourcis, %d glissers, %d clics droits",
+        "Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: Fenster, Knöpfe, Eingabefelder, Wellenform, Dateibefehle.\nMit Audiotest: zusätzlich acht Tonmessungen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen, Import).\nAlle Sprachen: derselbe Lauf in acht Sprachen — etwa eine Minute.\n\nPlatz: höchstens 10 MB im temporären Ordner, danach geleert.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 8 s, mit Ton etwa 10 s.": "L’outil se teste lui-même — sans carte et sans pédale.\n\nSimple : fenêtre, boutons, champs, forme d’onde, commandes de fichier.\nAvec test audio : huit mesures de son en plus (durée, coupe, normalisation, raccourcissement, conversion, MP3, division, import).\nToutes les langues : le même essai en huit langues — environ une minute.\n\nEspace : au plus 10 Mo dans le dossier temporaire, vidé ensuite.\nVos cartes et vos fichiers ne sont pas modifiés.\n\nDurée : environ 8 s en simple, environ 10 s avec le son.",
+        "Alle Sprachen (mit Audio)": "Toutes les langues (avec audio)",
+        "  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel": "  [ok]   commandes : %d sélections, %d saisies, %d clics sur l’onde, %d raccourcis",
+        "  Import:           nicht prüfbar: %s": "  Import :          non vérifiable : %s",
+        "  Import:           keine Datei angelegt   FEHLER": "  Import :          aucun fichier créé   ERREUR",
+        "  Import:           %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s": "  Import :          %.3f s · %d Hz · %d canal/canaux · %d bit   %s",
+        "Alles": "Tout",
+        "am Anfang": "au début",
         "  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)": "  [note] la molette n’a pas d’effet dans la fenêtre de test (pas un défaut)",
         "  [ok]   Pfeiltaste bewegt den Cursor": "  [ok]   la flèche déplace le curseur",
         "Mausrad wirkt nicht": "la molette n’a aucun effet",
@@ -6372,7 +6389,7 @@ TEXTE = {
         "Tasten fehlen: %s": "touches manquantes : %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forme d’onde : zoom et défilement calculent juste (4 étapes vérifiées)",
         "  [FEHL] Wellenform: %s": "[FAIL] forme d’onde : %s",
-        "Ziehen scrubbt · ←/→ springt": "Molette défile · + - zoome",
+        "Ziehen scrubbt · ←/→ springt": "Glisser scrubbe · ←/→ saute",
         "Leertaste spielt/an": "Espace lit/arrête",
         "Stopp": "Arrêter",
         "Umbenennen": "Renommer",
@@ -7861,6 +7878,15 @@ TEXTE = {
         "Pegel zurückrechnen": "Deshacer nivel",
         "Neu laden": "Recargar",
         "Anhören": "Escuchar",
+        "  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel, %d Ziehversuche, %d Rechtsklicks": "  [ok]   controles: %d selecciones, %d entradas, %d clics en la onda, %d atajos, %d arrastres, %d clics derechos",
+        "Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: Fenster, Knöpfe, Eingabefelder, Wellenform, Dateibefehle.\nMit Audiotest: zusätzlich acht Tonmessungen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen, Import).\nAlle Sprachen: derselbe Lauf in acht Sprachen — etwa eine Minute.\n\nPlatz: höchstens 10 MB im temporären Ordner, danach geleert.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 8 s, mit Ton etwa 10 s.": "La herramienta se comprueba a sí misma — sin tarjeta y sin pedal.\n\nSimple: ventana, botones, campos, forma de onda, comandos de archivo.\nCon prueba de audio: ocho mediciones más (duración, corte, normalizar, acortar, convertir, MP3, dividir, importar).\nTodos los idiomas: la misma prueba en ocho idiomas — alrededor de un minuto.\n\nEspacio: como máximo 10 MB en la carpeta temporal, se vacía después.\nSus tarjetas y archivos no se modifican.\n\nDuración: unos 8 s simple, unos 10 s con audio.",
+        "Alle Sprachen (mit Audio)": "Todos los idiomas (con audio)",
+        "  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel": "  [ok]   controles: %d selecciones, %d entradas, %d clics en la onda, %d atajos",
+        "  Import:           nicht prüfbar: %s": "  Importar:         no comprobable: %s",
+        "  Import:           keine Datei angelegt   FEHLER": "  Importar:         no se creó ningún archivo   ERROR",
+        "  Import:           %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s": "  Importar:         %.3f s · %d Hz · %d canal/canales · %d bit   %s",
+        "Alles": "Todo",
+        "am Anfang": "al principio",
         "  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)": "  [nota] la rueda no tiene efecto en la ventana de prueba (no es un fallo)",
         "  [ok]   Pfeiltaste bewegt den Cursor": "  [ok]   la flecha mueve el cursor",
         "Mausrad wirkt nicht": "la rueda no tiene efecto",
@@ -7878,7 +7904,7 @@ TEXTE = {
         "Tasten fehlen: %s": "faltan teclas: %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forma de onda: zoom y desplazamiento correctos (4 niveles comprobados)",
         "  [FEHL] Wellenform: %s": "[FALLO] forma de onda: %s",
-        "Ziehen scrubbt · ←/→ springt": "Rueda desplaza · + - acerca",
+        "Ziehen scrubbt · ←/→ springt": "Arrastrar hace scrubbing · ←/→ salta",
         "Leertaste spielt/an": "Espacio reproduce/para",
         "Stopp": "Parar",
         "Umbenennen": "Renombrar",
@@ -9367,6 +9393,15 @@ TEXTE = {
         "Pegel zurückrechnen": "撤销音量",
         "Neu laden": "重新载入",
         "Anhören": "试听",
+        "  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel, %d Ziehversuche, %d Rechtsklicks": "  [ok]   控件：%d 次选择、%d 次输入、%d 次波形点击、%d 个快捷键、%d 次拖动、%d 次右键",
+        "Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: Fenster, Knöpfe, Eingabefelder, Wellenform, Dateibefehle.\nMit Audiotest: zusätzlich acht Tonmessungen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen, Import).\nAlle Sprachen: derselbe Lauf in acht Sprachen — etwa eine Minute.\n\nPlatz: höchstens 10 MB im temporären Ordner, danach geleert.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 8 s, mit Ton etwa 10 s.": "该工具自检 — 无需存储卡和踏板。\n\n简单：窗口、按钮、输入框、波形、文件命令。\n含音频测试：另加八项声音测量（时长、剪切、归一化、缩短、转换、MP3、分割、导入）。\n所有语言：同样的检查用八种语言 — 约一分钟。\n\n占用：临时文件夹中最多 10 MB，结束后清空。\n您的存储卡和文件不会被修改。\n\n时长：简单约 8 秒，含音频约 10 秒。",
+        "Alle Sprachen (mit Audio)": "所有语言（含音频）",
+        "  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel": "  [ok]   控件：%d 次选择、%d 次输入、%d 次波形点击、%d 个快捷键",
+        "  Import:           nicht prüfbar: %s": "  导入：            无法检查：%s",
+        "  Import:           keine Datei angelegt   FEHLER": "  导入：            未创建文件   错误",
+        "  Import:           %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s": "  导入：            %.3f 秒 · %d Hz · %d 声道 · %d 位   %s",
+        "Alles": "全部",
+        "am Anfang": "在开头",
         "  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)": "  [提示] 测试窗口中滚轮无效果（不是缺陷）",
         "  [ok]   Pfeiltaste bewegt den Cursor": "  [ok]   方向键移动光标",
         "Mausrad wirkt nicht": "滚轮无效",
@@ -9384,7 +9419,7 @@ TEXTE = {
         "Tasten fehlen: %s": "缺少按键：%s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "波形：缩放与滚动计算正确（检查了 4 个等级）",
         "  [FEHL] Wellenform: %s": "[失败] 波形：%s",
-        "Ziehen scrubbt · ←/→ springt": "滚轮滚动 · + - 缩放",
+        "Ziehen scrubbt · ←/→ springt": "拖动可拖动定位 · ←/→ 跳转",
         "Leertaste spielt/an": "空格播放/停止",
         "Stopp": "停止",
         "Umbenennen": "重命名",
@@ -11541,6 +11576,189 @@ def _funktionstest_einzeln(sprachen):
     return gesamt
 
 
+def _bedienung_pruefen(fenster, basis, fehler, T):
+    """Drückt und tippt auf ALLES, was im Fenster zu sehen ist.
+
+    Anlaß 3.12.2026 (Julius: »ist alles was dort steht im selbsttest integriert«): Der
+    Fenstertest drückte nur Knöpfe und Kontrollkästchen. Auswahllisten (6), Eingabefelder (4),
+    Wellenform und Tastenkürzel blieben unberührt. Jede Handlung läuft gegen die
+    Wegwerf-Testkarte; Fehler landen im Bericht.
+    """
+    import time as _time
+    zahlen = PRUEF_ZUSTAND.setdefault("bedienung", {})
+    for schluessel in ("auswahlen", "eingaben", "wellenklicks", "kuerzel",
+                       "ziehversuche", "rechtsklicks"):
+        zahlen.setdefault(schluessel, 0)
+
+    def schritt(name, tu):
+        try:
+            tu()
+            fenster.update()
+        except Exception as ausnahme:
+            fehler.append("%s: %s" % (name, ausnahme))
+
+    # 1) AUSWAHLLISTEN: jede Option einmal anwenden. Die Menüs hängen an eigenen Flächen,
+    #    nicht an Menubuttons — deshalb werden die Menü-Objekte selbst gesucht. Das
+    #    SPRACHMENÜ bleibt unberührt (es würde mitten im Lauf umschalten), und „Beenden"
+    #    o. ä. wird übersprungen. Die Darstellung wird vorher gemerkt und zurückgesetzt.
+    def _alle(w):
+        for k in w.winfo_children():
+            yield k
+            for t2 in _alle(k):
+                yield t2
+
+    def menues():
+        alt_darstellung = None
+        try:
+            alt_darstellung = einstellung_lesen("darstellung")
+        except Exception:
+            alt_darstellung = None
+        for w in _alle(fenster):
+            if w.winfo_class() != "Menu":
+                continue
+            beschriftungen = []
+            ende = w.index("end")
+            for i in range(0, (ende + 1) if ende is not None else 0):
+                try:
+                    beschriftungen.append(w.entrycget(i, "label"))
+                except Exception:
+                    beschriftungen.append("")
+            zusammen = " ".join(beschriftungen)
+            if "English" in zusammen and "Deutsch" in zusammen:
+                continue                     # Sprachmenü
+            if any(wort in zusammen for wort in ("Beenden", "Quit", "Löschen", "brennen")):
+                continue
+            for i, label in enumerate(beschriftungen):
+                if not label:
+                    continue
+                try:
+                    w.invoke(i)
+                    zahlen["auswahlen"] += 1
+                    fenster.update()
+                    _time.sleep(0.01)
+                except Exception as ausnahme:
+                    fehler.append("Auswahl %s: %s" % (label, ausnahme))
+        # Darstellung zurücksetzen
+        if alt_darstellung:
+            try:
+                einstellung_schreiben("darstellung", alt_darstellung)
+                farbsatz_setzen(alt_darstellung)
+            except Exception:
+                pass
+
+    schritt("Auswahllisten", menues)
+
+    # 2) Eingabefelder: Unsinn und Gutes eingeben, Return und Fokuswechsel auslösen
+    def felder():
+        for w in _alle(fenster):
+            if w.winfo_class() not in ("Entry", "TEntry"):
+                continue
+            for wert in ("abc", "12", ""):
+                try:
+                    w.delete(0, "end")
+                    w.insert(0, wert)
+                    zahlen["eingaben"] += 1
+                    w.event_generate("<Return>")
+                    fenster.update()
+                    w.event_generate("<FocusOut>")
+                    fenster.update()
+                except Exception as ausnahme:
+                    fehler.append("Eingabefeld %s: %s" % (wert, ausnahme))
+
+    schritt("Eingabefelder", felder)
+
+    # 3) Wellenform: Klick, Doppelklick (zwei Klicks), Ziehen, Zoom-Knöpfe
+    def welle():
+        for w in _alle(fenster):
+            if w.winfo_class() != "Canvas" or not w.winfo_ismapped():
+                continue
+            hoehe = w.winfo_height()
+            breite = w.winfo_width()
+            if hoehe < 40 or breite < 100:
+                continue                     # Knöpfe sind auch Canvas-Flächen
+            for x in (5, breite // 2, breite - 5):
+                zahlen["wellenklicks"] += 1
+                w.event_generate("<Button-1>", x=x, y=hoehe // 2)
+                w.event_generate("<ButtonRelease-1>", x=x, y=hoehe // 2)
+                fenster.update()
+            # zwei Klicks schnell hintereinander = Doppelklick
+            w.event_generate("<Button-1>", x=breite // 2, y=hoehe // 2)
+            w.event_generate("<ButtonRelease-1>", x=breite // 2, y=hoehe // 2)
+            _time.sleep(0.05)
+            w.event_generate("<Button-1>", x=breite // 2, y=hoehe // 2)
+            w.event_generate("<ButtonRelease-1>", x=breite // 2, y=hoehe // 2)
+            # Ziehen
+            for x in range(10, breite - 10, max(40, breite // 8)):
+                w.event_generate("<B1-Motion>", x=x, y=hoehe // 2)
+                fenster.update()
+
+    schritt("Wellenform", welle)
+
+    # 4) Tastenkürzel: ⌘O/⌘S/⌘L und Escape (Dialoge werden vom Wächter geschlossen)
+    def kuerzel():
+        for folge in ("<Command-o>", "<Command-s>", "<Command-l>", "<Escape>"):
+            try:
+                fenster.event_generate(folge)
+                zahlen["kuerzel"] += 1
+                fenster.update()
+                _time.sleep(0.05)
+            except Exception as ausnahme:
+                fehler.append("Kürzel %s: %s" % (folge, ausnahme))
+
+    schritt("Tastenkürzel", kuerzel)
+
+    # 5) ZIEHEN IN DER LISTE (Umsortieren mit der Maus) — 3.12.2026 aufgenommen
+    def liste_ziehen():
+        for w in _alle(fenster):
+            if w.winfo_class() != "Listbox" or not w.winfo_ismapped():
+                continue
+            if w.size() < 2:
+                continue
+            kasten = w.bbox(0)
+            if not kasten:
+                continue
+            y1 = kasten[1] + kasten[3] // 2
+            kasten2 = w.bbox(1)
+            y2 = (kasten2[1] + kasten2[3] // 2) if kasten2 else y1 + 30
+            w.event_generate("<Button-1>", x=20, y=y1)
+            fenster.update()
+            for y in (y1 + 6, (y1 + y2) // 2, y2):
+                w.event_generate("<B1-Motion>", x=20, y=y)
+                fenster.update()
+                _time.sleep(0.02)
+            w.event_generate("<ButtonRelease-1>", x=20, y=y2)
+            fenster.update()
+            zahlen["ziehversuche"] = zahlen.get("ziehversuche", 0) + 1
+
+    schritt("Ziehen in der Liste", liste_ziehen)
+
+    # 6) RECHTSKLICK-MENÜS — 3.12.2026 aufgenommen. Was dabei aufgeht, wird wieder
+    #    geschlossen (der Wächter tut das ohnehin) und die Einträge werden angeklickt,
+    #    sofern sie nichts Löschen.
+    def rechtsklick():
+        geprueft = 0
+        for w in _alle(fenster):
+            if geprueft >= 4:
+                break
+            if w.winfo_class() not in ("Listbox", "Canvas") or not w.winfo_ismapped():
+                continue
+            if w.winfo_width() < 100 or w.winfo_height() < 40:
+                continue                      # Knopf-Flächen überspringen
+            geprueft += 1
+            for folge in ("<Button-2>", "<Button-3>"):
+                try:
+                    w.event_generate(folge, x=30, y=30)
+                    fenster.update()
+                    _time.sleep(0.05)
+                    zahlen["rechtsklicks"] = zahlen.get("rechtsklicks", 0) + 1
+                except Exception as ausnahme:
+                    fehler.append("Rechtsklick: %s" % ausnahme)
+
+    schritt("Rechtsklick", rechtsklick)
+    # Die eben geöffneten Menüs einmal durchgehen (Einträge anklicken, außer Löschen)
+    schritt("Menüs nach Rechtsklick", menues)
+
+
 def funktionstest(sprachen=None, still=False, mit_audio=True):
     """Prüft das Werkzeug auf DIESEM Rechner — ohne Pedal, ohne Netzzugang.
 
@@ -11815,10 +12033,16 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
                                 except Exception:
                                     pass
                         self.after(250, waechter)
+
                     except Exception:
                         pass
 
                 self.after(250, waechter)
+                # VOLLSTÄNDIG: AUCH AUSWAHLLISTEN, EINGABEFELDER UND DIE WELLENFORM
+                # (3.12.2026, Julius: »ein voller selbsttest sollte alles abdecken«).
+                # Gemessen war das vorher NICHT der Fall: 6 Auswahllisten und 4 Eingabefelder
+                # blieben unberührt. Alles hier spielt auf der Wegwerf-Testkarte.
+                self.after(120, lambda: _bedienung_pruefen(self, basis, fehler_liste, T))
 
                 def sammeln(w, ziel):
                     for kind in w.winfo_children():
@@ -12034,9 +12258,9 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
                             fenster_w.update()
                             fenster_merker["pfeil_ok"] = float(zustand_w.get("marke") or 0) > 1.0
                             # MAUSRAD: Tk 9 auf macOS meldet Scrollen als <TouchpadScroll>.
-                            # Synthetische Ereignisse kommen an — damit ist prüfbar, ob die
-                            # Bindung im Werkzeug wirkt (3.12.2026).
-                            welle_w = PRUEF_ZUSTAND.get("welle")
+                            # Das Rad ist seit 3.12.2026 standardmäßig AUS (es störte) —
+                            # geprüft wird es nur, wenn es eingeschaltet ist.
+                            welle_w = PRUEF_ZUSTAND.get("welle") if os.environ.get("JAMMAN_MAUSRAD") == "1" else None
                             if welle_w is not None:
                                 zustand_w["marke"] = 1.0
                                 welle_w.event_generate("<TouchpadScroll>", delta=5,
@@ -12085,6 +12309,13 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
             else:
                 print(T("  [ok]   Fenster (%s): %d Knöpfe, keine Ausnahme")
                       % (sprache, len(set(fenster_merker.get("knoepfe", [])))))
+                _zahlen = PRUEF_ZUSTAND.get("bedienung") or {}
+                if _zahlen:
+                    print(T("  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, "
+                            "%d Kürzel, %d Ziehversuche, %d Rechtsklicks")
+                          % (_zahlen.get("auswahlen", 0), _zahlen.get("eingaben", 0),
+                             _zahlen.get("wellenklicks", 0), _zahlen.get("kuerzel", 0),
+                             _zahlen.get("ziehversuche", 0), _zahlen.get("rechtsklicks", 0)))
                 if fenster_merker.get("pfeil_ok") is not None:
                     print(T("  [ok]   Pfeiltaste bewegt den Cursor")
                           if fenster_merker["pfeil_ok"]
@@ -12308,6 +12539,55 @@ def audiotest(basis=None, ausgeben=True):
         _sh.rmtree(ordner, ignore_errors=True)
         sag("")
         sag(T("  Ergebnis: %s") % (T("alles in Ordnung") if gut else T("FEHLER gefunden")))
+    # IMPORT PRÜFEN (3.12.2026, Julius: »ist der audio import korrekt und im selbsttest«).
+    # Gemessen: Der Selbsttest fuhr nur lesende und normierende Befehle; »aufspielen« (der
+    # Import) war NICHT dabei. Hier wird eine Datei in eine Wegwerf-Karte mit Vorlagen-Patch
+    # importiert und nachgesehen, was ankommt: Dauer, Abtastrate, Kanäle, Bit.
+    try:
+        probe_wurzel = tempfile.mkdtemp(prefix="jamman-import-")
+        probe_karte = os.path.join(probe_wurzel, "JamManSoloXT")
+        vorlage = os.path.join(probe_karte, "Patch01", "PhraseA")
+        os.makedirs(vorlage)
+        with open(os.path.join(probe_karte, "Patch01", "patch.xml"), "w",
+                  encoding="utf-8") as f:
+            f.write("<JamManPatch><PatchName>Vorlage</PatchName>"
+                    "<StopMode>FadeOut</StopMode><RhythmType>Silence</RhythmType>"
+                    "</JamManPatch>")
+        with open(os.path.join(vorlage, "phrase.xml"), "w", encoding="utf-8") as f:
+            f.write("<phrase><IsLoop>1</IsLoop><IsReversed>0</IsReversed></phrase>")
+        with wave.open(os.path.join(vorlage, "phrase.wav"), "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100)
+            w.writeframes(b"\x00\x00\x00\x00" * 4410)      # 0,1 s als Vorlage
+        quelle = os.path.join(probe_wurzel, "quelle.wav")
+        with wave.open(quelle, "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100)
+            # Ein hörbarer Ton, KEINE Stille: »aufspielen« lehnt stille Dateien ab
+            # (»keine hörbare Aufnahme«) — mit Stille wäre der Test wertlos.
+            import math as _math
+            import struct as _struct
+            rahmen = b"".join(_struct.pack("<hh", int(6000 * _math.sin(i / 20.0)),
+                                           int(6000 * _math.sin(i / 20.0)))
+                              for i in range(44100))
+            w.writeframes(rahmen)
+        import contextlib as _cl
+        import io as _io
+        with _cl.redirect_stdout(_io.StringIO()):
+            befehl_aufspielen(probe_karte, quelle, "Prüfimport", True)
+        ziel = os.path.join(probe_karte, "Patch02", "PhraseA", "phrase.wav")
+        if os.path.exists(ziel):
+            dauer_i, rate_i, kanaele_i, bits_i = wav_info(ziel)
+            ok_i = abs(dauer_i - 1.0) < 0.2 and rate_i == 44100 and kanaele_i == 2 and bits_i == 16
+            sag(T("  Import:           %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s")
+                % (dauer_i, rate_i, kanaele_i, bits_i, "ok" if ok_i else "FEHLER"))
+            if not ok_i:
+                gut = False
+        else:
+            sag(T("  Import:           keine Datei angelegt   FEHLER"))
+            gut = False
+    except BaseException as fehler:
+        gut = False
+        sag(T("  Import:           nicht prüfbar: %s") % fehler)
+
     return gut, "\n".join(zeilen)
 
 
@@ -15731,6 +16011,8 @@ def frage_selbsttest(haupfenster, text, haken_text, haken_wert):
     leiste = tk.Frame(fenster, bg=FARBE_HINTERGRUND)
     leiste.pack(fill="x", padx=18, pady=(0, 16))
     KNOPF(leiste, text=T("Abbrechen"), command=lambda: schliessen(None)).pack(side="right")
+    KNOPF(leiste, text=T("Alle Sprachen (mit Audio)"), width=24,
+          command=lambda: schliessen("alle")).pack(side="right", padx=(0, 8))
     KNOPF(leiste, text=T("Mit Audiotest (genauer)"), width=24,
           command=lambda: schliessen("audio")).pack(side="right", padx=(0, 8))
     KNOPF(leiste, haupt=True, text=T("Einfach (ohne Audio)"), width=22,
@@ -17998,14 +18280,13 @@ def gui(karte):
         weg, autom = frage_selbsttest(
             fenster,
             T("Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\n"
-              "Einfach: baut das Fenster, drückt jeden Knopf, spielt die Dateibefehle "
-              "auf einer Testkarte durch.\n"
-              "Mit Audiotest: zusätzlich sieben Messungen an selbst erzeugten Tönen "
-              "(Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen).\n\n"
-              "Platz: höchstens 10 MB im temporären Ordner — er wird danach wieder "
-              "geleert, es bleibt nichts zurück.\n"
+              "Einfach: Fenster, Knöpfe, Eingabefelder, Wellenform, Dateibefehle.\n"
+              "Mit Audiotest: zusätzlich acht Tonmessungen (Dauer, Schneiden, Normieren, "
+              "Kürzen, Umwandeln, MP3, Teilen, Import).\n"
+              "Alle Sprachen: derselbe Lauf in acht Sprachen — etwa eine Minute.\n\n"
+              "Platz: höchstens 10 MB im temporären Ordner, danach geleert.\n"
               "Ihre Karten und Ihre Dateien werden nicht verändert.\n\n"
-              "Dauer: einfach etwa 5 Sekunden, mit Audiotest etwa 10 Sekunden."),
+              "Dauer: einfach etwa 8 s, mit Ton etwa 10 s."),
             T("nach jedem Update automatisch prüfen"), test_after_var.get())
         try:
             # dieselbe Einstellung wie in der Zeile „Aktualisierung"
@@ -18023,6 +18304,9 @@ def gui(karte):
             befehl = [sys.executable, os.path.abspath(__file__), "funktionstest"]
             if weg == "einfach":
                 befehl.append("--ohne-audio")
+            elif weg == "alle":
+                # acht Sprachen, jede mit Ton und voller Bedienprüfung (3.12.2026)
+                befehl.append("--alle-sprachen")
             umgebung = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
             versuch = subprocess.run(
                 befehl, capture_output=True, text=True, timeout=300,
@@ -18303,6 +18587,16 @@ def gui(karte):
                    command=lambda s=_sekunden: springe_nach(s), width=8)
         _k.pack(side="left", padx=(0, 4))
         welle_knoepfe[_name] = _k
+    # BREITEN-ZOOM (3.12.2026, Julius: »bei langen patches wäre ein breiten zoom nützlich«)
+    tk.Label(zeile_welle, text="Zoom", bg=FARBE_HINTERGRUND,
+             fg=FARBE_LEISE).pack(side="left", padx=(10, 4))
+    _k = KNOPF(zeile_welle, text="−", command=lambda: zoom_setzen(1 / 1.5), width=3)
+    _k.pack(side="left", padx=(0, 4)); welle_knoepfe["zoom_raus"] = _k
+    _k = KNOPF(zeile_welle, text="+", command=lambda: zoom_setzen(1.5), width=3)
+    _k.pack(side="left", padx=(0, 4)); welle_knoepfe["zoom_rein"] = _k
+    _k = KNOPF(zeile_welle, text=T("Alles"), command=lambda: zoom_setzen(0), width=6)
+    _k.pack(side="left", padx=(0, 4)); welle_knoepfe["zoom_alles"] = _k
+    # Die Zoom-Anzeige entsteht weiter unten, wenn »zustand« angelegt ist.
     zustand_an = tk.StringVar(value="")
     tk.Label(zeile_welle, textvariable=zustand_an, bg=FARBE_HINTERGRUND,
              fg=FARBE_LEISE).pack(side="left", padx=(8, 0))
@@ -18460,6 +18754,10 @@ def gui(karte):
                "welle": [], "marke": None, "abschnitte": [],
                "zeilen": [], "auswahl": [], "oben": 0,
                "ziehung": None, "strich": None, "auto": None}
+    # Zoom-Anzeige (3.12.2026): erst hier, weil »zustand« vorher noch nicht existiert.
+    zustand["zoom_anzeige"] = tk.StringVar(value="1×")
+    tk.Label(zeile_welle, textvariable=zustand["zoom_anzeige"], bg=FARBE_HINTERGRUND,
+             fg=FARBE_LEISE).pack(side="left", padx=(6, 0))
 
     # ---------------- Liste: füllen, auswählen, Strich ----------------
     def liste_zeichnen():
@@ -18646,7 +18944,12 @@ def gui(karte):
             except OSError:
                 pass
             zustand["temp"] = None
-        zustand["marke"] = None
+        # MARKE BEHALTEN (3.12.2026, Julius: »leertaste stoppt bei cursorposition aber nochmal
+        # leertaste startet wieder vom anfang«). Hier wurde die Marke bei JEDEM Stopp auf None
+        # gesetzt — der nächste Start begann deshalb am Anfang. Beim Anhalten (merker_weg=False)
+        # bleibt die Stelle jetzt stehen.
+        if merker_weg:
+            zustand["marke"] = None
         alt = zustand.get("beobachter")
         if alt:
             try:
@@ -19001,6 +19304,44 @@ def gui(karte):
             zeichne_welle()
             zeit_var.set(T("kein Patch gewählt"))
 
+    def anzeige_werte():
+        """Zoom und Ausschnitt der Wellenform (nur Anzeige — der Ton bleibt unberührt)."""
+        zoom = max(1.0, min(64.0, float(zustand.get("zoom") or 1.0)))
+        spanne = 1.0 / zoom
+        versatz = max(0.0, min(1.0 - spanne, float(zustand.get("ausschnitt") or 0.0)))
+        return zoom, versatz
+
+    def anzeige_aktualisieren():
+        """Schreibt den Zoom neben die Knöpfe (»4×«)."""
+        try:
+            anzeige = zustand.get("zoom_anzeige")
+            if anzeige is not None:
+                anzeige.set("%.0f×" % anzeige_werte()[0])
+        except Exception:
+            pass
+
+    def zoom_setzen(faktor):
+        """Zoomt die Anzeige um »faktor« — die Marke bleibt im Blick.
+
+        faktor 0 bedeutet: zurück auf »alles« (3.12.2026).
+        """
+        if not faktor:
+            zustand["zoom"] = 1.0
+            zustand["ausschnitt"] = 0.0
+            anzeige_aktualisieren()
+            zeichne_welle()
+            return
+        zoom, versatz = anzeige_werte()
+        neu = max(1.0, min(64.0, zoom * faktor))
+        # um die Marke herum zoomen
+        if zustand.get("dauer") and zustand.get("marke") is not None:
+            anteil = zustand["marke"] / zustand["dauer"]
+            versatz = max(0.0, min(1.0 - 1.0 / neu, anteil - 0.5 / neu))
+        zustand["zoom"] = neu
+        zustand["ausschnitt"] = versatz
+        anzeige_aktualisieren()
+        zeichne_welle()
+
     def marke_zeichnen(breite=None, hoehe=84):
         """Setzt den roten Strich: verschiebt ihn, wenn er da ist, legt ihn sonst neu an.
 
@@ -19013,7 +19354,18 @@ def gui(karte):
             return
         breite = max(200, breite or leinwand.winfo_width() or 900)
         hoehe = hoehe or max(20, leinwand.winfo_height() or 84)
-        x = welle_anteil_zu_x(zustand["marke"] / zustand["dauer"], breite, 0.0, 1.0)
+        # Die Marke folgt der Anzeige (Zoom/Ausschnitt). Liegt sie außerhalb, wird der
+        # Ausschnitt nachgezogen, damit sie sichtbar bleibt (3.12.2026, für lange Patches).
+        zoom, versatz = anzeige_werte()
+        anteil = zustand["marke"] / zustand["dauer"]
+        spanne = 1.0 / zoom
+        if anteil < versatz:
+            versatz = max(0.0, anteil)
+        elif anteil > versatz + spanne:
+            versatz = max(0.0, min(1.0 - spanne, anteil - spanne * 0.5))
+        if versatz != zustand.get("ausschnitt"):
+            zustand["ausschnitt"] = versatz
+        x = welle_anteil_zu_x(anteil, breite, versatz, zoom)
         x = max(-2.0, min(breite + 2.0, x))
         kid = zustand.get("marke_id")
         try:
@@ -19047,8 +19399,7 @@ def gui(karte):
         mitte = hoehe // 2
         # AUSSCHNITT (3.12.2026): Es werden nur die sichtbaren Werte gezeichnet; zoomt
         # man hinein, verteilen sie sich über die ganze Breite.
-        zoom = 1.0
-        versatz = 0.0
+        zoom, versatz = anzeige_werte()
         von, bis = welle_sichtbar(len(werte), versatz, zoom)
         sichtbar = werte[von:bis] or [0.0]
         # ZUSAMMENFASSEN (3.12.2026): Sind mehr Werte sichtbar als Bildpunkte, wird je
@@ -19158,9 +19509,8 @@ def gui(karte):
         if not zustand.get("welle") or not zustand.get("dauer"):
             return
         breite = max(1, leinwand.winfo_width())
-        anteil = welle_x_zu_anteil(e.x, breite,
-                                   0.0,
-                                   1.0)
+        zoom, versatz = anzeige_werte()
+        anteil = welle_x_zu_anteil(e.x, breite, versatz, zoom)
         ziel = max(0.0, min(zustand["dauer"], anteil * zustand["dauer"]))
         zustand["marke"] = ziel
         zustand["spring_ziel"] = ziel
@@ -19169,6 +19519,17 @@ def gui(karte):
         marke_zeichnen()
         if laeuft():
             stoppen(merker_weg=False)
+
+    def welle_doppelklick(e):
+        """Doppelklick in die Spur: Cursor dorthin und AB DORT spielen.
+
+        3.12.2026, Julius: »klick startet sofort den track — 1× klick soll stoppen,
+        doppelklick starten«. Der Einzelklick setzt nur den Cursor und hält an; erst der
+        Doppelklick spielt.
+        """
+        welle_setzen(e)
+        zustand["spring_ziel"] = zustand.get("marke")
+        springen_ausfuehren()
 
     def welle_loslassen(e):
         """Nach dem Ziehen (oder einem Klick) dort weiterspielen."""
@@ -19260,9 +19621,8 @@ def gui(karte):
         if ziel is None or not zustand.get("dauer"):
             return
         breite = max(1, leinwand.winfo_width())
-        x = welle_anteil_zu_x(ziel / zustand["dauer"], breite,
-                              0.0,
-                              1.0)
+        zoom, versatz = anzeige_werte()
+        x = welle_anteil_zu_x(ziel / zustand["dauer"], breite, versatz, zoom)
 
         class _Ereignis:
             pass
@@ -19464,9 +19824,8 @@ def gui(karte):
         if not zustand["welle"] or not zustand["dauer"]:
             return
         breite = max(1, leinwand.winfo_width())
-        anteil = welle_x_zu_anteil(event.x, breite,
-                                   0.0,
-                                   1.0)
+        zoom, versatz = anzeige_werte()
+        anteil = welle_x_zu_anteil(event.x, breite, versatz, zoom)
         ziel = anteil * zustand["dauer"]
         nummer = gewaehlt()
         if not nummer:
@@ -20424,9 +20783,9 @@ def gui(karte):
         except SystemExit as f:
             messagebox.showerror(T("Fehler"), str(f))
 
-    leinwand.bind("<Button-1>", welle_setzen)
-    leinwand.bind("<B1-Motion>", welle_setzen)
-    leinwand.bind("<ButtonRelease-1>", welle_loslassen)
+    leinwand.bind("<Button-1>", welle_setzen)          # Einzelklick: Cursor setzen, anhalten
+    leinwand.bind("<B1-Motion>", welle_setzen)         # Ziehen: Cursor folgt dem Zeiger
+    leinwand.bind("<Double-Button-1>", welle_doppelklick)   # Doppelklick: ab hier spielen
     def umplan_welle(e=None):
         if zustand.get("t_welle"):
             try:
@@ -20536,6 +20895,38 @@ def gui(karte):
     # Gilt im ganzen Fenster, aber NICHT in Eingabefeldern (Suche, Pegel, Fade) — dort muß
     # das Leerzeichen ein Leerzeichen bleiben — und nicht auf einem Knopf, der damit sich
     # selbst auslösen würde.
+    def abspielen_von_marke():
+        """Leertaste: spielt AB DER CURSORSTELLE (3.12.2026, Julius).
+
+        Vorher begann jedes Abspielen am Anfang und setzte den Cursor auf 0 —
+        »leertaste muss bei cursor position abspielen«. Nur der Doppelklick in der Liste
+        springt weiterhin an den Anfang (das ist der ausdrückliche Wunsch).
+        """
+        # DOPPELDRUCK AUF DIE LEERTASTE = AN DEN ANFANG (3.12.2026, Julius: »doppelklick auf
+        # leertaste geht nicht zum anfang«). Ein Druck spielt ab dem Cursor bzw. hält an;
+        # zwei Drücke innerhalb von 0,4 s setzen den Cursor auf 0 und spielen von vorn.
+        jetzt = time.time()
+        letzter = float(zustand.get("letzte_leertaste") or 0.0)
+        zustand["letzte_leertaste"] = jetzt
+        if jetzt - letzter < 0.4:
+            # Doppeldruck: an den Anfang und ANHALTEN (Julius: »stoppt am Anfang ist besser«)
+            if laeuft():
+                stoppen(merker_weg=False)
+            zustand["marke"] = 0.0
+            zustand["spring_ziel"] = 0.0
+            marke_zeichnen()
+            status_var.set(T("am Anfang"))
+            return
+        if laeuft():
+            stoppen(merker_weg=False)
+            return
+        marke = zustand.get("marke")
+        if marke is None or float(marke) <= 0.01:
+            abspielen()                     # Anfang: der einfache Weg (auch mit Kette)
+            return
+        zustand["spring_ziel"] = float(marke)
+        springen_ausfuehren()
+
     def leertaste(e=None):
         try:
             fokus = fenster.focus_get()
@@ -20545,10 +20936,7 @@ def gui(karte):
         if klasse in ("Entry", "TEntry", "Text", "Spinbox", "TSpinbox",
                       "Button", "TButton", "Checkbutton", "TCheckbutton"):
             return None
-        if laeuft():
-            stoppen(merker_weg=False)
-        else:
-            abspielen()
+        abspielen_von_marke()
         return "break"
 
     fenster.bind("<space>", leertaste)
@@ -20559,6 +20947,7 @@ def gui(karte):
     PRUEF_ZUSTAND["zustand"] = zustand
     PRUEF_ZUSTAND["liste"] = liste
     PRUEF_ZUSTAND["fenster"] = fenster
+    PRUEF_ZUSTAND["knoepfe"] = welle_knoepfe
     PRUEF_ZUSTAND["welle"] = leinwand
 
     # WELLENFORM: ZOOMEN UND ROLLEN (3.12.2026, Julius: »scrollen in der wellenform mit der
@@ -20568,13 +20957,51 @@ def gui(karte):
     # SPRINGEN IM TON (3.12.2026): Pfeiltasten und Mausrad bewegen den Cursor im Stück.
     # Feine Schritte, damit es flüssig wirkt: ←/→ = 0,25 s (mit Umschalt 5 s), Mausrad
     # über der Welle = 0,5 s je Raste.
-    def pfeil_links(e):
-        springe_nach(-5.0 if (getattr(e, "state", 0) & 0x0001) else -0.25)
+    # FEINE SCHRITTE UND WIEDERHOLUNG GEBREMST (3.12.2026): »linke pfeiltaste springt bei
+    # mehrfachklick zum anfang«. Ursache gemessen: macOS wiederholt eine gehaltene Taste mit
+    # etwa 30 Ereignissen je Sekunde — mit 0,25 s Schritt sind das 7,5 s je Sekunde, man ist
+    # sofort am Anfang. Jetzt 0,1 s je Druck, und Wiederholungen unter 50 ms werden
+    # verworfen (gehalten ≈ 2 s je Sekunde).
+    def pfeil_schritt(richtung, e):
+        jetzt = time.time()
+        # BESCHLEUNIGUNG (3.12.2026, Julius: »langes drücken im maximalen zoom zu langsam«):
+        # Einzeldrücke bleiben maximal fein; wer die Taste hält, wird stufenweise schneller
+        # (×1 → ×8 → ×64 → ×512). Nach 0,3 s Pause beginnt die Serie von vorn.
+        letzter = float(zustand.get("letzter_pfeil") or 0.0)
+        serie = int(zustand.get("pfeil_serie") or 0)
+        serie = serie + 1 if (jetzt - letzter) < 0.3 else 1
+        zustand["pfeil_serie"] = serie
+        if jetzt - letzter < 0.08:
+            return "break"
+        zustand["letzter_pfeil"] = jetzt
+        # MAXIMALE FEINHEIT (3.12.2026, Julius: »gehe auf die maximal umsetzbare feinheit
+        # der sprünge«). Ein Druck verschiebt den Cursor um eine HALBE Bildspalte der
+        # Wellenfläche — feiner ist beim Zeichnen nicht mehr sichtbar. Untergrenze 0,2 ms,
+        # Obergrenze 50 ms. Mit Umschalt ein Zwölftel des sichtbaren Ausschnitts (max. 1 s).
+        dauer = float(zustand.get("dauer") or 0.0)
+        zoom = max(1.0, float(zustand.get("zoom") or 1.0))
+        sichtbar = (dauer / zoom) if dauer else 1.0
+        breite = max(200, leinwand.winfo_width() or 900)
+        weit = bool(getattr(e, "state", 0) & 0x0001)
+        if weit:
+            schritt = max(0.01, min(1.0, sichtbar / 12.0))
+        else:
+            schritt = max(0.0002, min(0.05, sichtbar / breite / 2.0))
+            # Stufen der Beschleunigung: 1–2 Drücke fein, dann schneller.
+            if serie >= 26:
+                schritt *= 512
+            elif serie >= 10:
+                schritt *= 64
+            elif serie >= 3:
+                schritt *= 8
+        springe_nach(richtung * schritt)
         return "break"
 
+    def pfeil_links(e):
+        return pfeil_schritt(-1, e)
+
     def pfeil_rechts(e):
-        springe_nach(5.0 if (getattr(e, "state", 0) & 0x0001) else 0.25)
-        return "break"
+        return pfeil_schritt(+1, e)
 
     # DIREKT an Liste und Wellenfläche (3.12.2026): Die Listbox fängt die RECHTE
     # Pfeiltaste ab (sie scrollt waagerecht und bricht die Weitergabe ab) — sie kam deshalb
@@ -21576,6 +22003,15 @@ TEXTE["it"] = {
     'Anhebung auf 0 dB begrenzen': 'Limita il guadagno a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Guadagno massimo 0 dB',
     'Anhören': 'Ascolta',
+    '  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel, %d Ziehversuche, %d Rechtsklicks': '  [ok]   comandi: %d selezioni, %d immissioni, %d clic sull’onda, %d scorciatoie, %d trascinamenti, %d clic destri',
+    'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: Fenster, Knöpfe, Eingabefelder, Wellenform, Dateibefehle.\nMit Audiotest: zusätzlich acht Tonmessungen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen, Import).\nAlle Sprachen: derselbe Lauf in acht Sprachen — etwa eine Minute.\n\nPlatz: höchstens 10 MB im temporären Ordner, danach geleert.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 8 s, mit Ton etwa 10 s.': 'Lo strumento verifica se stesso — senza scheda e senza pedale.\n\nSemplice: finestra, pulsanti, campi, forma d’onda, comandi di file.\nCon test audio: otto misurazioni in più (durata, taglio, normalizzazione, accorciamento, conversione, MP3, divisione, importazione).\nTutte le lingue: la stessa prova in otto lingue — circa un minuto.\n\nSpazio: al massimo 10 MB nella cartella temporanea, svuotata dopo.\nLe sue schede e i suoi file non vengono modificati.\n\nDurata: circa 8 s semplice, circa 10 s con l’audio.',
+    'Alle Sprachen (mit Audio)': 'Tutte le lingue (con audio)',
+    '  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel': '  [ok]   comandi: %d selezioni, %d immissioni, %d clic sull’onda, %d scorciatoie',
+    '  Import:           nicht prüfbar: %s': '  Importa:          non verificabile: %s',
+    '  Import:           keine Datei angelegt   FEHLER': '  Importa:          nessun file creato   ERRORE',
+    '  Import:           %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Importa:          %.3f s · %d Hz · %d canale/canali · %d bit   %s',
+    'Alles': 'Tutto',
+    'am Anfang': 'all’inizio',
     '  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)': '  [nota] la rotella non ha effetto nella finestra di prova (non è un difetto)',
     '  [ok]   Pfeiltaste bewegt den Cursor': '  [ok]   la freccia sposta il cursore',
     'Mausrad wirkt nicht': 'la rotella non ha effetto',
@@ -21593,7 +22029,7 @@ TEXTE["it"] = {
     'Tasten fehlen: %s': 'tasti mancanti: %s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma d’onda: zoom e scorrimento calcolano bene (4 livelli verificati)',
     '  [FEHL] Wellenform: %s': '[ERRORE] forma d’onda: %s',
-    'Ziehen scrubbt · ←/→ springt': 'ドラッグでスクラブ · ←/→ で移動',
+    'Ziehen scrubbt · ←/→ springt': 'Trascinare fa scrubbing · ←/→ salta',
     'Leertaste spielt/an': 'Spazio riproduce/ferma',
     'Anleitung': 'Istruzioni',
     'Anleitung in die Zwischenablage kopiert': 'Istruzioni copiate negli appunti',
@@ -22642,6 +23078,15 @@ TEXTE["pt"] = {
     'Anhebung auf 0 dB begrenzen': 'Limitar o reforço a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Reforço no máximo até 0 dB',
     'Anhören': 'Ouvir',
+    '  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel, %d Ziehversuche, %d Rechtsklicks': '  [ok]   controles: %d seleções, %d entradas, %d cliques na onda, %d atalhos, %d arrastos, %d cliques direitos',
+    'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: Fenster, Knöpfe, Eingabefelder, Wellenform, Dateibefehle.\nMit Audiotest: zusätzlich acht Tonmessungen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen, Import).\nAlle Sprachen: derselbe Lauf in acht Sprachen — etwa eine Minute.\n\nPlatz: höchstens 10 MB im temporären Ordner, danach geleert.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 8 s, mit Ton etwa 10 s.': 'A ferramenta testa a si mesma — sem cartão e sem pedal.\n\nSimples: janela, botões, campos, forma de onda, comandos de arquivo.\nCom teste de áudio: oito medições adicionais (duração, corte, normalizar, encurtar, converter, MP3, dividir, importar).\nTodos os idiomas: o mesmo teste em oito idiomas — cerca de um minuto.\n\nEspaço: no máximo 10 MB na pasta temporária, esvaziada depois.\nSeus cartões e arquivos não são alterados.\n\nDuração: cerca de 8 s simples, cerca de 10 s com áudio.',
+    'Alle Sprachen (mit Audio)': 'Todos os idiomas (com áudio)',
+    '  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel': '  [ok]   controles: %d seleções, %d entradas, %d cliques na onda, %d atalhos',
+    '  Import:           nicht prüfbar: %s': '  Importar:         não verificável: %s',
+    '  Import:           keine Datei angelegt   FEHLER': '  Importar:         nenhum arquivo criado   FALHA',
+    '  Import:           %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  Importar:         %.3f s · %d Hz · %d canal/canais · %d bit   %s',
+    'Alles': 'Tudo',
+    'am Anfang': 'no início',
     '  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)': '  [nota] a roda não tem efeito na janela de teste (não é falha)',
     '  [ok]   Pfeiltaste bewegt den Cursor': '  [ok]   a seta move o cursor',
     'Mausrad wirkt nicht': 'a roda não funciona',
@@ -22659,7 +23104,7 @@ TEXTE["pt"] = {
     'Tasten fehlen: %s': 'teclas ausentes: %s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma de onda: zoom e rolagem calculam certo (4 níveis verificados)',
     '  [FEHL] Wellenform: %s': '[FALHA] forma de onda: %s',
-    'Ziehen scrubbt · ←/→ springt': 'Roda rola · + - amplia',
+    'Ziehen scrubbt · ←/→ springt': 'Arrastar faz scrubbing · ←/→ salta',
     'Leertaste spielt/an': 'Espaço reproduz/para',
     'Anleitung': 'Instruções',
     'Anleitung in die Zwischenablage kopiert': 'Instruções copiadas para a área de transferência',
@@ -23708,6 +24153,15 @@ TEXTE["ja"] = {
     'Anhebung auf 0 dB begrenzen': '増幅を 0 dB に制限',
     'Anhebung höchstens auf 0 dB': '増幅は最大 0 dB まで',
     'Anhören': '試聴',
+    '  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel, %d Ziehversuche, %d Rechtsklicks': '  [ok]   操作：%d 回の選択、%d 回の入力、%d 回の波形クリック、%d 個のショートカット、%d 回のドラッグ、%d 回の右クリック',
+    'Das Werkzeug prüft sich selbst — ohne Karte und ohne Pedal.\n\nEinfach: Fenster, Knöpfe, Eingabefelder, Wellenform, Dateibefehle.\nMit Audiotest: zusätzlich acht Tonmessungen (Dauer, Schneiden, Normieren, Kürzen, Umwandeln, MP3, Teilen, Import).\nAlle Sprachen: derselbe Lauf in acht Sprachen — etwa eine Minute.\n\nPlatz: höchstens 10 MB im temporären Ordner, danach geleert.\nIhre Karten und Ihre Dateien werden nicht verändert.\n\nDauer: einfach etwa 8 s, mit Ton etwa 10 s.': 'ツールは自分自身を検査します — カードもペダルも不要です。\n\n簡易：ウィンドウ、ボタン、入力欄、波形、ファイルコマンド。\n音声テスト付き：さらに八つの音声測定（長さ、切り取り、正規化、短縮、変換、MP3、分割、取り込み）。\nすべての言語：同じ検査を八つの言語で — 約一分。\n\n容量：一時フォルダに最大 10 MB、終了後に削除されます。\nお客様のカードとファイルは変更されません。\n\n所要時間：簡易で約 8 秒、音声付きで約 10 秒。',
+    'Alle Sprachen (mit Audio)': 'すべての言語（音声あり）',
+    '  [ok]   Bedienung: %d Auswahlen, %d Eingaben, %d Wellenklicks, %d Kürzel': '  [ok]   操作：%d 回の選択、%d 回の入力、%d 回の波形クリック、%d 個のショートカット',
+    '  Import:           nicht prüfbar: %s': '  取り込み：        確認できません：%s',
+    '  Import:           keine Datei angelegt   FEHLER': '  取り込み：        ファイルが作成されません   失敗',
+    '  Import:           %.3f s · %d Hz · %d Kanal/Kanäle · %d Bit   %s': '  取り込み：        %.3f 秒 · %d Hz · %d チャンネル · %d ビット   %s',
+    'Alles': 'すべて',
+    'am Anfang': '先頭です',
     '  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)': '  [注記] テスト窓ではホイールが効きません（不具合ではありません）',
     '  [ok]   Pfeiltaste bewegt den Cursor': '  [ok]   矢印キーでカーソルが移動します',
     'Mausrad wirkt nicht': 'ホイールが効きません',
@@ -23725,7 +24179,7 @@ TEXTE["ja"] = {
     'Tasten fehlen: %s': 'キーがありません：%s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': '波形：ズームとスクロールの計算は正しい（4段階を確認）',
     '  [FEHL] Wellenform: %s': '[失敗] 波形：%s',
-    'Ziehen scrubbt · ←/→ springt': 'ホイールでスクロール · + - で拡大',
+    'Ziehen scrubbt · ←/→ springt': 'ドラッグでスクラブ · ←/→ で移動',
     'Leertaste spielt/an': 'スペースで再生/停止',
     'Anleitung': '手順書',
     'Anleitung in die Zwischenablage kopiert': '手順書をクリップボードにコピーしました',

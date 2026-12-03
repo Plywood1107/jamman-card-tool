@@ -1,3 +1,15 @@
+## 3.145.55 — 2026-12-03
+
+- **Leertaste** spielt ab der Cursorstelle; nochmal hält an; **Doppeldruck** springt an den
+  Anfang und hält an.
+- **Maus in der Wellenform:** Einzelklick setzt den Cursor und hält an, **Doppelklick** spielt
+  ab dort.
+- **Breiten-Zoom** für lange Patches: Knöpfe `−` / `+` / `Alles` neben „Springen", Stufe
+  wird angezeigt (1× bis 64×). Der Klick trifft auch im Zoom die Stelle genau.
+- **Pfeiltasten** richten sich nach der Anzeige: ein Druck ist eine halbe Bildspalte
+  (bei 1× rund 0,02 s, bei 64× 0,2 ms); gehalten wird stufenweise schneller.
+- Das **Mausrad** ist standardmäßig aus (`JAMMAN_MAUSRAD=1` schaltet es ein).
+
 ## 3.145.54 — 2026-12-03
 
 - **Der Cursor verschwindet nicht mehr beim Springen.** Bei jedem Sprung wurde die ganze
