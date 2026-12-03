@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.47 (03.12.2026)"
+FASSUNG = "3.145.48 (03.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2378,7 +2378,35 @@ def setze_wert(text, tag, wert):
     return neu, False
 
 
-def wellenform(pfad, breite=900):
+# ZOOM UND AUSSCHNITT DER WELLENFORM (3.12.2026, Julius: »scrollen in der wellenform mit
+# der maus und pfeiltasten«). Die drei Funktionen rechnen NUR — ohne Fenster, ohne Datei —
+# und werden deshalb im Selbsttest einzeln geprüft.
+def welle_sichtbar(anzahl, versatz, zoom):
+    """Welcher Bereich der Werte ist sichtbar? Liefert (von, bis) als Index."""
+    if anzahl <= 0:
+        return 0, 0
+    spanne = max(1, int(round(anzahl / max(1.0, zoom))))
+    von = int(round(max(0.0, min(1.0, versatz)) * (anzahl - spanne)))
+    return von, von + spanne
+
+
+def welle_x_zu_anteil(x, breite, versatz, zoom):
+    """Klickposition in der Anzeige → Anteil des ganzen Stücks (0 … 1)."""
+    breite = max(1, breite)
+    spanne = 1.0 / max(1.0, zoom)
+    von = max(0.0, min(1.0 - spanne, versatz))
+    return max(0.0, min(1.0, von + (x / float(breite)) * spanne))
+
+
+def welle_anteil_zu_x(anteil, breite, versatz, zoom):
+    """Anteil des ganzen Stücks → x in der Anzeige (Umkehrung der Funktion darüber)."""
+    breite = max(1, breite)
+    spanne = 1.0 / max(1.0, zoom)
+    von = max(0.0, min(1.0 - spanne, versatz))
+    return ((max(0.0, min(1.0, anteil)) - von) / spanne) * breite
+
+
+def wellenform(pfad, breite=3600):
     """Hüllkurve für die Anzeige: je Bildspalte der größte Ausschlag.
 
     Liefert eine Liste von Werten zwischen 0 und 1, dazu die Dauer und
@@ -4798,6 +4826,8 @@ TEXTE = {
         "Alles sichern": "Back up all",
         "Neu laden": "Reload",
         "Anhören": "Play",
+        "Mausrad zoomt · ←/→ rollt": "Wheel zooms · ←/→ scroll the wave",
+        "Leertaste spielt/an": "Space plays/stops",
         "Stopp": "Stop",
         "Umbenennen": "Rename",
         "Platz ändern": "Change slot",
@@ -6280,6 +6310,8 @@ TEXTE = {
         "Pegel zurückrechnen": "Annuler le niveau",
         "Neu laden": "Recharger",
         "Anhören": "Écouter",
+        "Mausrad zoomt · ←/→ rollt": "Molette zoome · ←/→ défile",
+        "Leertaste spielt/an": "Espace lit/arrête",
         "Stopp": "Arrêter",
         "Umbenennen": "Renommer",
         "Platz ändern": "Changer l'emplacement",
@@ -7767,6 +7799,8 @@ TEXTE = {
         "Pegel zurückrechnen": "Deshacer nivel",
         "Neu laden": "Recargar",
         "Anhören": "Escuchar",
+        "Mausrad zoomt · ←/→ rollt": "Rueda acerca · ←/→ desplaza",
+        "Leertaste spielt/an": "Espacio reproduce/para",
         "Stopp": "Parar",
         "Umbenennen": "Renombrar",
         "Platz ändern": "Cambiar posición",
@@ -9254,6 +9288,8 @@ TEXTE = {
         "Pegel zurückrechnen": "撤销音量",
         "Neu laden": "重新载入",
         "Anhören": "试听",
+        "Mausrad zoomt · ←/→ rollt": "滚轮缩放 · ←/→ 滚动",
+        "Leertaste spielt/an": "空格播放/停止",
         "Stopp": "停止",
         "Umbenennen": "重命名",
         "Platz ändern": "更改位置",
@@ -11457,6 +11493,30 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
     else:
         print(T("  AUDIO — übersprungen (einfacher Selbsttest)"))
         print()
+
+    # WELLENFORM: ZOOM UND ROLLEN (3.12.2026). Reine Rechnung, ohne Fenster — prüft, ob
+    # Klick, Marke und gezeichneter Ausschnitt dieselbe Stelle meinen.
+    try:
+        fehler = []
+        for zoom in (1.0, 2.0, 5.0, 32.0):
+            for versatz in (0.0, 0.25, 0.5, 1.0):
+                von, bis = welle_sichtbar(3600, versatz, zoom)
+                if not (0 <= von < bis <= 3600):
+                    fehler.append("sichtbar %s/%s → %d..%d" % (zoom, versatz, von, bis))
+                breite = 900
+                for x in (0, 450, 899):
+                    anteil = welle_x_zu_anteil(x, breite, versatz, zoom)
+                    zurueck = welle_anteil_zu_x(anteil, breite, versatz, zoom)
+                    if abs(zurueck - x) > 1.5:
+                        fehler.append("x %d (zoom %s, versatz %s) → %.1f" % (x, zoom, versatz, zurueck))
+        if fehler:
+            print(T("  [FEHL] Wellenform: %s") % "; ".join(fehler[:3]))
+            befunde.append("Wellenform-Zoom")
+        else:
+            print(T("  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)"))
+    except Exception as ausnahme:
+        print(T("  [FEHL] Wellenform: %s") % ausnahme)
+        befunde.append("Wellenform-Zoom: %s" % ausnahme)
 
     # 1. Testkarte anlegen
     temp = tempfile.mkdtemp(prefix="jamman-test-")
@@ -18702,7 +18762,9 @@ def gui(karte):
         breite = max(200, leinwand.winfo_width() or 900)
         hoehe = 84
         if nur_marke and zustand.get("marke_id") and zustand["dauer"]:
-            x = breite * (zustand["marke"] / zustand["dauer"])
+            x = welle_anteil_zu_x(zustand["marke"] / zustand["dauer"], breite,
+                                  float(zustand.get("ausschnitt") or 0.0),
+                                  max(1.0, float(zustand.get("zoom") or 1.0)))
             leinwand.coords(zustand["marke_id"], x, 0, x, hoehe)
             return
         leinwand.delete("all")
@@ -18712,17 +18774,25 @@ def gui(karte):
                                  text=T("Patch markieren — dann hier klicken zum Springen"))
             return
         werte = zustand["welle"]
-        schritt = breite / float(len(werte))
         mitte = hoehe // 2
-        for i, wert in enumerate(werte):
+        # AUSSCHNITT (3.12.2026): Es werden nur die sichtbaren Werte gezeichnet; zoomt
+        # man hinein, verteilen sie sich über die ganze Breite.
+        zoom = max(1.0, float(zustand.get("zoom") or 1.0))
+        versatz = float(zustand.get("ausschnitt") or 0.0)
+        von, bis = welle_sichtbar(len(werte), versatz, zoom)
+        sichtbar = werte[von:bis] or [0.0]
+        schritt = breite / float(len(sichtbar))
+        for i, wert in enumerate(sichtbar):
             x = i * schritt
             h = max(1, int(wert * (hoehe/2 - 4)))
             leinwand.create_line(x, mitte - h, x, mitte + h, fill="#5a9fd4")
         leinwand.create_line(0, mitte, breite, mitte, fill="#333333")
         if zustand["marke"] is not None and zustand["dauer"]:
-            x = breite * (zustand["marke"] / zustand["dauer"])
-            zustand["marke_id"] = leinwand.create_line(x, 0, x, hoehe,
-                                                       fill="#e05a5a", width=2)
+            anteil = zustand["marke"] / zustand["dauer"]
+            x = welle_anteil_zu_x(anteil, breite, versatz, zoom)
+            if -2 <= x <= breite + 2:
+                zustand["marke_id"] = leinwand.create_line(x, 0, x, hoehe,
+                                                           fill="#e05a5a", width=2)
 
     def welle_laden():
         nummer = gewaehlt()
@@ -18732,6 +18802,9 @@ def gui(karte):
         zustand["welle_fuer"] = nummer
         zustand["welle"] = []
         zustand["dauer"] = 0.0
+        # Neuer Patch, neue Ansicht: Zoom und Ausschnitt zurück auf »alles«.
+        zustand["zoom"] = 1.0
+        zustand["ausschnitt"] = 0.0
         # Marke NICHT löschen: beim Weiterspielen wird sie gleich wieder
         # gesetzt, und ein Neuzeichnen soll sie nicht verschlucken.
 
@@ -18945,7 +19018,9 @@ def gui(karte):
         if not zustand["welle"] or not zustand["dauer"]:
             return
         breite = max(1, leinwand.winfo_width())
-        anteil = min(1.0, max(0.0, event.x / float(breite)))
+        anteil = welle_x_zu_anteil(event.x, breite,
+                                   float(zustand.get("ausschnitt") or 0.0),
+                                   max(1.0, float(zustand.get("zoom") or 1.0)))
         ziel = anteil * zustand["dauer"]
         nummer = gewaehlt()
         if not nummer:
@@ -19804,6 +19879,10 @@ def gui(karte):
     tk.Label(fenster, textvariable=status_var, bg=FARBE_HINTERGRUND,
              fg=FARBE_TON).pack(pady=(6, 0))
     tk.Label(fenster, text=T("Doppelklick spielt · Ziehen ordnet um · ⌘ zwei markieren, dann Tauschen · Esc hält an · ⌘O Karte, ⌘S Sicherungen, ⌘L Lücken"),
+             bg=FARBE_HINTERGRUND, fg=FARBE_LEISE).pack(pady=(0, 2))
+    # Eigene Zeile (3.12.2026): In einer Zeile lief der Hinweis über den Fensterrand —
+    # im Bildschirmfoto war »←/→ rollt« abgeschnitten.
+    tk.Label(fenster, text=T("Leertaste spielt/an") + "   ·   " + T("Mausrad zoomt · ←/→ rollt"),
              bg=FARBE_HINTERGRUND, fg=FARBE_LEISE).pack(pady=(0, 10))
 
     # --- Ziehen und Ablegen: Reihenfolge ändern -------------------------
@@ -20002,6 +20081,98 @@ def gui(karte):
 
     liste.bind("<Double-Button-1>", lambda e: abspielen())
     fenster.bind("<Escape>", lambda e: stoppen())
+
+    # LEERTASTE SPIELT UND HÄLT AN (3.12.2026, Julius: »start/stop mit leertaste wäre cool«).
+    # Gilt im ganzen Fenster, aber NICHT in Eingabefeldern (Suche, Pegel, Fade) — dort muß
+    # das Leerzeichen ein Leerzeichen bleiben — und nicht auf einem Knopf, der damit sich
+    # selbst auslösen würde.
+    def leertaste(e=None):
+        try:
+            fokus = fenster.focus_get()
+        except Exception:
+            fokus = None
+        klasse = fokus.winfo_class() if fokus is not None else ""
+        if klasse in ("Entry", "TEntry", "Text", "Spinbox", "TSpinbox",
+                      "Button", "TButton", "Checkbutton", "TCheckbutton"):
+            return None
+        if laeuft():
+            stoppen(merker_weg=False)
+        else:
+            abspielen()
+        return "break"
+
+    fenster.bind("<space>", leertaste)
+
+    # WELLENFORM: ZOOMEN UND ROLLEN (3.12.2026, Julius: »scrollen in der wellenform mit der
+    # maus und pfeiltasten«). Tasten wirken überall; das Mausrad kommt auf einer
+    # Zeichenfläche nicht auf jedem System an (siehe Kommentar an der Liste, 10.11.2026),
+    # deshalb ist es die Zugabe, nicht der einzige Weg.
+    def welle_zoomen(faktor):
+        zoom = max(1.0, min(32.0, float(zustand.get("zoom") or 1.0) * faktor))
+        zustand["zoom"] = zoom
+        # Beim Herauszoomen den Ausschnitt wieder ins Bild holen
+        zustand["ausschnitt"] = max(0.0, min(1.0 - 1.0 / zoom,
+                                            float(zustand.get("ausschnitt") or 0.0)))
+        zeichne_welle()
+
+    def welle_rollen(anteil):
+        zoom = max(1.0, float(zustand.get("zoom") or 1.0))
+        schritt = 1.0 / zoom
+        zustand["ausschnitt"] = max(0.0, min(1.0 - schritt,
+                                            float(zustand.get("ausschnitt") or 0.0) + anteil * schritt))
+        zeichne_welle()
+
+    def zoom_taste(e):
+        if e.keysym in ("plus", "equal", "KP_Add"):
+            welle_zoomen(1.5)
+        elif e.keysym in ("minus", "KP_Subtract"):
+            welle_zoomen(1 / 1.5)
+        elif e.keysym == "Home":
+            zustand["ausschnitt"] = 0.0
+            zeichne_welle()
+        elif e.keysym == "End":
+            zoom = max(1.0, float(zustand.get("zoom") or 1.0))
+            zustand["ausschnitt"] = 1.0 - 1.0 / zoom
+            zeichne_welle()
+        else:
+            return None
+        return "break"
+
+    def pfeil_links(e):
+        welle_rollen(-0.25)
+        return "break"
+
+    def pfeil_rechts(e):
+        welle_rollen(0.25)
+        return "break"
+
+    fenster.bind("<plus>", zoom_taste)
+    fenster.bind("<equal>", zoom_taste)
+    fenster.bind("<minus>", zoom_taste)
+    fenster.bind("<Home>", zoom_taste)
+    fenster.bind("<End>", zoom_taste)
+    fenster.bind("<Left>", pfeil_links)
+    fenster.bind("<Right>", pfeil_rechts)
+
+    # Mausrad: EIN Zuhörer für das ganze Fenster, der zuerst nachsieht, ÜBER WELCHEM Feld
+    # der Zeiger steht. Über der Liste passiert nichts von uns — dort rollt die Listbox wie
+    # bisher. Über der Wellenform wird gezoomt (Umschalt: gerollt).
+    def rad(e):
+        try:
+            unter = fenster.winfo_containing(e.x_root, e.y_root)
+        except Exception:
+            unter = None
+        if unter is not leinwand:
+            return None                      # Liste und alles andere: unberührt
+        schritt = 1 if getattr(e, "delta", 0) > 0 else -1
+        if getattr(e, "state", 0) & 0x0001:   # Umschalttaste: rollen
+            welle_rollen(-0.25 * schritt)
+        else:
+            welle_zoomen(1.25 if schritt > 0 else 1 / 1.25)
+        return "break"
+
+    for folge in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+        fenster.bind_all(folge, rad, add="+")
 
     def feld_fokus(e):
         """Klick in ein Eingabefeld gibt ihm den Tastaturfokus."""
@@ -20908,6 +21079,8 @@ TEXTE["it"] = {
     'Anhebung auf 0 dB begrenzen': 'Limita il guadagno a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Guadagno massimo 0 dB',
     'Anhören': 'Ascolta',
+    'Mausrad zoomt · ←/→ rollt': 'Rotella ingrandisce · ←/→ scorre',
+    'Leertaste spielt/an': 'Spazio riproduce/ferma',
     'Anleitung': 'Istruzioni',
     'Anleitung in die Zwischenablage kopiert': 'Istruzioni copiate negli appunti',
     'Anleitung speichern': 'Salva istruzioni',
@@ -21955,6 +22128,8 @@ TEXTE["pt"] = {
     'Anhebung auf 0 dB begrenzen': 'Limitar o reforço a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Reforço no máximo até 0 dB',
     'Anhören': 'Ouvir',
+    'Mausrad zoomt · ←/→ rollt': 'Roda amplia · ←/→ rola',
+    'Leertaste spielt/an': 'Espaço reproduz/para',
     'Anleitung': 'Instruções',
     'Anleitung in die Zwischenablage kopiert': 'Instruções copiadas para a área de transferência',
     'Anleitung speichern': 'Salvar instruções',
@@ -23002,6 +23177,8 @@ TEXTE["ja"] = {
     'Anhebung auf 0 dB begrenzen': '増幅を 0 dB に制限',
     'Anhebung höchstens auf 0 dB': '増幅は最大 0 dB まで',
     'Anhören': '試聴',
+    'Mausrad zoomt · ←/→ rollt': 'ホイールで拡大 · ←/→ でスクロール',
+    'Leertaste spielt/an': 'スペースで再生/停止',
     'Anleitung': '手順書',
     'Anleitung in die Zwischenablage kopiert': '手順書をクリップボードにコピーしました',
     'Anleitung speichern': '手順書を保存',

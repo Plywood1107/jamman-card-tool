@@ -1,3 +1,12 @@
+## 3.145.48 — 2026-12-03
+
+- **Leertaste** startet den gewählten Patch und hält ihn wieder an — überall im Fenster,
+  aber nicht in Eingabefeldern.
+- **Wellenform:** Mausrad zoomt (Umschalt + Mausrad rollt), `←`/`→` rollt, `+`/`-` zoomt,
+  `Home`/`End` springt an Anfang und Ende. Der Klick trifft auch im Zoom die richtige Stelle,
+  die Marke bleibt sichtbar.
+- Der **Selbsttest** prüft das Rechnen von Zoom und Rollen in vier Stufen.
+
 ## 3.145.47 — 2026-12-03
 
 - Der Bau prüft sich jetzt selbst: zehn Einzeltests für die Helfer (Fassung, Werkzeugsuche,
