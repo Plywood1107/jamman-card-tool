@@ -12345,6 +12345,15 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
             pass
         return 1
     print(T("  Ergebnis: keine Befunde."))
+    # PRÜFSTAND RÄUMEN (3.12.2026): In PRUEF_ZUSTAND hängen Verweise auf Fenster und
+    # Widgets. Bleiben sie bis zum Programmende stehen, räumt Python sie NACH dem Abbau
+    # von Tk ab — dann meldet der Kind-Prozeß »main thread is not in main loop« und endet
+    # mit Rückgabe 1, obwohl alle Prüfungen grün sind. Belegt: Abschnitt 11 der
+    # Gesamtprüfung schlug fehl, obwohl der Bericht »keine Befunde« sagte.
+    try:
+        PRUEF_ZUSTAND.clear()
+    except Exception:
+        pass
     return 0
 
 
