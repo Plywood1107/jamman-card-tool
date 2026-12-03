@@ -1,3 +1,10 @@
+## 3.145.56 — 2026-12-03
+
+- **Der Selbsttest endet ruhig.** Bisher erschien nach einem grünen Lauf eine Reihe von
+  Meldungen („main thread is not in main loop"), weil beim Beenden Anzeige-Variablen
+  abgeräumt werden, nachdem die Anzeige schon geschlossen ist. Das war kein Fehler, aber
+  unschön — jetzt bleibt es aus.
+
 ## 3.145.55 — 2026-12-03
 
 - **Leertaste** spielt ab der Cursorstelle; nochmal hält an; **Doppeldruck** springt an den
