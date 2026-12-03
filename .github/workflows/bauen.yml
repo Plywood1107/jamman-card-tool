@@ -287,10 +287,20 @@ jobs:
           if ! gh release view "${{ github.ref_name }}" --repo "${{ github.repository }}" \
                  >/dev/null 2>&1; then
             echo "Veröffentlichung fehlt — wird angelegt"
-            gh release create "${{ github.ref_name }}" \
-              --repo "${{ github.repository }}" \
-              --title "JamMan Card Tool ${{ github.ref_name }}" \
-              --notes "Linux-Paket (.deb) samt signierter Paketquelle, macOS (.dmg/.pkg) und Windows-Installer."
+            # Je Fassung eine eigene Ankündigung (3.12.2026, wie im Text-Repo): englisch
+            # zuerst; fehlt sie, gilt der kurze Sammelsatz.
+            ANKUENDIGUNG="notizen/release-${GITHUB_REF_NAME#v}-en.md"
+            if [ -f "$ANKUENDIGUNG" ]; then
+              gh release create "${{ github.ref_name }}" \
+                --repo "${{ github.repository }}" \
+                --title "JamMan Card Tool ${{ github.ref_name }}" \
+                --notes-file "$ANKUENDIGUNG"
+            else
+              gh release create "${{ github.ref_name }}" \
+                --repo "${{ github.repository }}" \
+                --title "JamMan Card Tool ${{ github.ref_name }}" \
+                --notes "Linux-Paket (.deb) samt signierter Paketquelle, macOS (.dmg/.pkg) und Windows-Installer."
+            fi
           fi
           # Zusätzlich unter FESTEM Namen: Die Website verweist auf
           # releases/latest/download/<name>; ein Name mit Fassungsnummer bricht bei jeder

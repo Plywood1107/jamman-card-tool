@@ -1,3 +1,11 @@
+## 3.145.47 — 2026-12-03
+
+- Der Bau prüft sich jetzt selbst: zehn Einzeltests für die Helfer (Fassung, Werkzeugsuche,
+  Pfad-Auflösung, Sprachwahl), die sieben Tonprüfungen mit ffmpeg/ffprobe und eine Testkarte
+  mit zwei Patches. Schlägt etwas fehl, wird die Fassung nicht ausgeliefert.
+- Der Homebrew-Eintrag wird beim Veröffentlichen selbst fortgeschrieben; `brew install` geht
+  damit sofort nach jeder Fassung.
+
 # Changelog
 
 ## 3.145.46 — 2026-12-02
