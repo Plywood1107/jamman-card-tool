@@ -3,31 +3,31 @@ Hash: SHA256
 
 Origin: Text schwärzen Plus
 Label: Text schwärzen Plus
-Date: Thu, 03 Dec 2026 03:03:04 GMT
+Date: Thu, 03 Dec 2026 03:44:17 GMT
 Suite: stable
 Codename: stable
 Architectures: all amd64 arm64
 Components: main
 Description: Paketquelle für Text schwärzen Plus
 MD5Sum:
- 7016de12d26522b36edbca33755b7d56 591 Packages
- f54c73656254b03a237719368b68cecc 441 Packages.gz
+ afee62405070f13541d18993bf57f069 591 Packages
+ 69e00fca9c64033b5516166ee6085dd3 443 Packages.gz
 SHA256:
- 5faeea3ea004d362cdbb065ba46893c354ac9d986cd061bcf65d2a6cddf724b0 591 Packages
- 472080f3fb86f77e27d25101b742c470c861bb5f9ca45f9c09d43ef943aef68f 441 Packages.gz
+ 5ea005425cc4a8eb379ecf84aff2e4f48875b1e5526db218cd91f072b13b4e18 591 Packages
+ 75a40ac4584f946cd0bbe94aa0d8a826f9efdc0a2332b16dd2967a8655f0acc3 443 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCAAdFiEESWRiF8aSZwgTw0bAuG3Mgl7pk68FAmsQ2+kACgkQuG3Mgl7p
-k6+kpw/9HvhpGaddjbL2OTHIyRJX4cIw3cdP4oQ7lgrILI8Ly4QS5bdAF1VIjdiQ
-hZlTYkONHhpLvM+zldLEmdyXS+e37B4MYWbmskpmNEX6FumiWUzbWEEcCN0NJ+jv
-e1TqvGIxnDAnhre3H7QA9cmgbA4Xs9W6bMN+BzB3ryo5sQi11kaOWFdQfGS4lJje
-YuZ6erFLciJr3k2wAIe2hljgp38ZayrzUJ52f+oW6bgZ7DN1mHf1m0VEiVI6+A0H
-HDj0NNptrqf6vBH1es4z+8AtlqaKnQWKArVJ8BjC7WvjLby23gzDsH4ghHJhjmJR
-rx18PmxBA2j569sYDotvQxDOeY4flRBTmwvKa/iFayBVnJx+/UJfEdtwNHDCOglG
-4YWOirGEZi9zcDFi/CZwLUSW+UH3SXC/fXR870OuDUlJ4j34/KSKEDqRMx+Ofv+5
-IG8UsT51QaSOmAVNJm+qwOMNkmJ/1nookU2aeFeFcM/p75HZk6qlgNf6oq0PdI9T
-ax6ISn2qWyRHpVh9ZrOU/aYJlDjv2xuTERu19peOrVpMKjbs40SUb3GIwRWb1CnQ
-cU2D/20MxEvjUMKBJgb7mN7JXbUbOg9ZKq715tGVa1PcWWH1fRHmH5ponmyNkAjl
-k9TAfqPICdotRzJNBR8gndPy2UuwaQGKyCER3ji4md/FlrDlGG0=
-=u+0t
+iQIzBAEBCAAdFiEESWRiF8aSZwgTw0bAuG3Mgl7pk68FAmsQ5ZEACgkQuG3Mgl7p
+k6/GiQ//ckV87xCMWK59IgEzdqi2vpijXY5+3a8119IaSWNPcifTTM7Gz2QpKyTL
+i/eUaBvvTKI264s6ZJmjM6kA3O07+d50VTAVR636qI7GUiIJGTNivH0Ls1qavDXz
+pcDwToJTjBXI6F4UO0S2B5Pb22N+c3BbVfoendicwD6FINugmW4+jnOSNlwEddlL
+x05cLxGqPHsCz3eRM+GbZvNjwifiMaiaibQz/m4dUiRTLlngIb8aiyogIxhp70ke
+reKRutu42hthiyW1l5czuq8rsnX/l1jOFxxS/mbCF4+h+WIdbQifSWSAlGGURFVL
+pep5n77eaC3El49vcMB0o+gld502JGm+D7cHrU5OY+Vjx97eKqC8eX6wHkkodqEn
+hoQGSqAEkXBa06IxGnLGrca4rqdEUxopDesjZSOCmLGj9Dpmg4SkbN0MnMETbB0H
+lkwMZn83P6NTHRCflelUhsLumwz0PwbJkPAGPqtIev56sRwq5rADrfyi/7KWsNor
+0DIJCOADdZZo05Klv8W3+vVsN+FrIVZ9lBs+Uo/Cp7UAtt9W5mh8hqofhAW3r22P
+NBxEgZSJlAqBzflis3OJV7E2hz4KAE7ussLmY6vqg25JKn18TnYuz8R6vJPpB/FD
+hIWLrO1AQZiiKakL3d2xZJ2+MzWlSpK9vmMgrqIFPr+4P8RZBw4=
+=fRD2
 -----END PGP SIGNATURE-----
