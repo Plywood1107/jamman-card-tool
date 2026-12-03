@@ -1,3 +1,10 @@
+## 3.145.49 — 2026-12-03
+
+- Die neuen Selbsttest-Zeilen (Wellenform: Zoom und Rollen) sind in allen acht Sprachen
+  übersetzt.
+- Die Fensterbilder für die Seite sind im Abend-Farbsatz neu aufgenommen — sie zeigen den
+  Stand dieser Fassung (Leertaste, Zoom-Hinweis).
+
 ## 3.145.48 — 2026-12-03
 
 - **Leertaste** startet den gewählten Patch und hält ihn wieder an — überall im Fenster,

@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.48 (03.12.2026)"
+FASSUNG = "3.145.49 (03.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -4826,6 +4826,8 @@ TEXTE = {
         "Alles sichern": "Back up all",
         "Neu laden": "Reload",
         "Anhören": "Play",
+        "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "waveform: zoom and scrolling compute correctly (4 steps checked)",
+        "  [FEHL] Wellenform: %s": "[FAIL] waveform: %s",
         "Mausrad zoomt · ←/→ rollt": "Wheel zooms · ←/→ scroll the wave",
         "Leertaste spielt/an": "Space plays/stops",
         "Stopp": "Stop",
@@ -6310,6 +6312,8 @@ TEXTE = {
         "Pegel zurückrechnen": "Annuler le niveau",
         "Neu laden": "Recharger",
         "Anhören": "Écouter",
+        "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forme d’onde : zoom et défilement calculent juste (4 étapes vérifiées)",
+        "  [FEHL] Wellenform: %s": "[FAIL] forme d’onde : %s",
         "Mausrad zoomt · ←/→ rollt": "Molette zoome · ←/→ défile",
         "Leertaste spielt/an": "Espace lit/arrête",
         "Stopp": "Arrêter",
@@ -7799,6 +7803,8 @@ TEXTE = {
         "Pegel zurückrechnen": "Deshacer nivel",
         "Neu laden": "Recargar",
         "Anhören": "Escuchar",
+        "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forma de onda: zoom y desplazamiento correctos (4 niveles comprobados)",
+        "  [FEHL] Wellenform: %s": "[FALLO] forma de onda: %s",
         "Mausrad zoomt · ←/→ rollt": "Rueda acerca · ←/→ desplaza",
         "Leertaste spielt/an": "Espacio reproduce/para",
         "Stopp": "Parar",
@@ -9288,6 +9294,8 @@ TEXTE = {
         "Pegel zurückrechnen": "撤销音量",
         "Neu laden": "重新载入",
         "Anhören": "试听",
+        "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "波形：缩放与滚动计算正确（检查了 4 个等级）",
+        "  [FEHL] Wellenform: %s": "[失败] 波形：%s",
         "Mausrad zoomt · ←/→ rollt": "滚轮缩放 · ←/→ 滚动",
         "Leertaste spielt/an": "空格播放/停止",
         "Stopp": "停止",
@@ -21079,6 +21087,8 @@ TEXTE["it"] = {
     'Anhebung auf 0 dB begrenzen': 'Limita il guadagno a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Guadagno massimo 0 dB',
     'Anhören': 'Ascolta',
+    '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma d’onda: zoom e scorrimento calcolano bene (4 livelli verificati)',
+    '  [FEHL] Wellenform: %s': '[ERRORE] forma d’onda: %s',
     'Mausrad zoomt · ←/→ rollt': 'Rotella ingrandisce · ←/→ scorre',
     'Leertaste spielt/an': 'Spazio riproduce/ferma',
     'Anleitung': 'Istruzioni',
@@ -22128,6 +22138,8 @@ TEXTE["pt"] = {
     'Anhebung auf 0 dB begrenzen': 'Limitar o reforço a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Reforço no máximo até 0 dB',
     'Anhören': 'Ouvir',
+    '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma de onda: zoom e rolagem calculam certo (4 níveis verificados)',
+    '  [FEHL] Wellenform: %s': '[FALHA] forma de onda: %s',
     'Mausrad zoomt · ←/→ rollt': 'Roda amplia · ←/→ rola',
     'Leertaste spielt/an': 'Espaço reproduz/para',
     'Anleitung': 'Instruções',
@@ -23177,6 +23189,8 @@ TEXTE["ja"] = {
     'Anhebung auf 0 dB begrenzen': '増幅を 0 dB に制限',
     'Anhebung höchstens auf 0 dB': '増幅は最大 0 dB まで',
     'Anhören': '試聴',
+    '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': '波形：ズームとスクロールの計算は正しい（4段階を確認）',
+    '  [FEHL] Wellenform: %s': '[失敗] 波形：%s',
     'Mausrad zoomt · ←/→ rollt': 'ホイールで拡大 · ←/→ でスクロール',
     'Leertaste spielt/an': 'スペースで再生/停止',
     'Anleitung': '手順書',
