@@ -1,3 +1,9 @@
+## 3.145.54 — 2026-12-03
+
+- **Der Cursor verschwindet nicht mehr beim Springen.** Bei jedem Sprung wurde die ganze
+  Wellenform gelöscht und neu gezeichnet — der rote Strich entstand erst danach. Jetzt bleibt
+  die Wellenform stehen und nur der Strich wandert (fehlt er, wird er angelegt).
+
 ## 3.145.53 — 2026-12-03
 
 - **Mausrad im Ton ist standardmäßig aus** — die Bewegung war nicht ruhig genug. Wer es

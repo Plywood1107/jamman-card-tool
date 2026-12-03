@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.53 (03.12.2026)"
+FASSUNG = "3.145.54 (03.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -18654,7 +18654,7 @@ def gui(karte):
             except Exception:
                 pass
             zustand["beobachter"] = None
-        zeichne_welle()
+        marke_zeichnen()
         if knopf_stopp is not None:
             knopf_stopp.config(state="disabled")
         status_var.set("")
@@ -19001,6 +19001,31 @@ def gui(karte):
             zeichne_welle()
             zeit_var.set(T("kein Patch gewählt"))
 
+    def marke_zeichnen(breite=None, hoehe=84):
+        """Setzt den roten Strich: verschiebt ihn, wenn er da ist, legt ihn sonst neu an.
+
+        3.12.2026, Julius: »der cursor verschwindet immer kurz beim springen«. Ursache war
+        das vollständige Neuzeichnen bei jedem Sprung — dabei wird die Fläche geleert, und
+        der Strich entsteht erst danach. Jetzt bleibt die Wellenform stehen, nur der Strich
+        wandert; fehlt er, wird er angelegt. Gelöscht wird nichts.
+        """
+        if zustand.get("marke") is None or not zustand.get("dauer"):
+            return
+        breite = max(200, breite or leinwand.winfo_width() or 900)
+        hoehe = hoehe or max(20, leinwand.winfo_height() or 84)
+        x = welle_anteil_zu_x(zustand["marke"] / zustand["dauer"], breite, 0.0, 1.0)
+        x = max(-2.0, min(breite + 2.0, x))
+        kid = zustand.get("marke_id")
+        try:
+            vorhanden = kid is not None and kid in leinwand.find_all()
+        except Exception:
+            vorhanden = False
+        if vorhanden:
+            leinwand.coords(kid, x, 0, x, hoehe)
+        else:
+            zustand["marke_id"] = leinwand.create_line(x, 0, x, hoehe,
+                                                       fill="#e05a5a", width=2)
+
     def zeichne_welle(nur_marke=False):
         """Wellenform zeichnen - oder nur die Marke verschieben.
 
@@ -19009,11 +19034,8 @@ def gui(karte):
         """
         breite = max(200, leinwand.winfo_width() or 900)
         hoehe = 84
-        if nur_marke and zustand.get("marke_id") and zustand["dauer"]:
-            x = welle_anteil_zu_x(zustand["marke"] / zustand["dauer"], breite,
-                                  0.0,
-                                  1.0)
-            leinwand.coords(zustand["marke_id"], x, 0, x, hoehe)
+        if nur_marke:
+            marke_zeichnen(breite, hoehe)
             return
         leinwand.delete("all")
         zustand["marke_id"] = None
@@ -19043,12 +19065,7 @@ def gui(karte):
             h = max(1, int(wert * (hoehe/2 - 4)))
             leinwand.create_line(x, mitte - h, x, mitte + h, fill="#5a9fd4")
         leinwand.create_line(0, mitte, breite, mitte, fill="#333333")
-        if zustand["marke"] is not None and zustand["dauer"]:
-            anteil = zustand["marke"] / zustand["dauer"]
-            x = welle_anteil_zu_x(anteil, breite, versatz, zoom)
-            if -2 <= x <= breite + 2:
-                zustand["marke_id"] = leinwand.create_line(x, 0, x, hoehe,
-                                                           fill="#e05a5a", width=2)
+        marke_zeichnen(breite, hoehe)
 
     def _feine_welle_nachladen(wav, nummer):
         """Holt die feinen 3600 Werte im Hintergrund und ersetzt die grobe Welle.
@@ -19147,10 +19164,9 @@ def gui(karte):
         ziel = max(0.0, min(zustand["dauer"], anteil * zustand["dauer"]))
         zustand["marke"] = ziel
         zustand["spring_ziel"] = ziel
-        # IMMER vollständig zeichnen (3.12.2026): »beim nächsten Klick ist der Cursor
-        # verschwunden« — die Kennung des Strichs kann veralten. Ein volles Neuzeichnen
-        # kostet gemessen 1,8 ms und ist damit billiger als jeder Fehler dieser Art.
-        zeichne_welle()
+        # NUR den Strich bewegen: die Wellenform bleibt stehen, nichts wird gelöscht —
+        # damit kann der Cursor nicht mehr kurz verschwinden (3.12.2026).
+        marke_zeichnen()
         if laeuft():
             stoppen(merker_weg=False)
 
