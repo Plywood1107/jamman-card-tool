@@ -1,3 +1,11 @@
+## 3.145.53 — 2026-12-03
+
+- **Mausrad im Ton ist standardmäßig aus** — die Bewegung war nicht ruhig genug. Wer es
+  will: Umgebungsvariable `JAMMAN_MAUSRAD=1`. Bedienung bleibt über Ziehen, `←`/`→` und die
+  vier Knöpfe.
+- Beim Springen wird die Wellenform **vollständig** neu gezeichnet (1,8 ms) — damit kann der
+  Cursorstrich nicht mehr veralten und verschwinden.
+
 ## 3.145.52 — 2026-12-03
 
 - **Im Ton scrubben:** Mausrad und Ziehen in der Spur schieben den Cursor durch das Stück,

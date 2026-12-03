@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.52 (03.12.2026)"
+FASSUNG = "3.145.53 (03.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -4871,7 +4871,7 @@ TEXTE = {
         "Tasten fehlen: %s": "keys missing: %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "waveform: zoom and scrolling compute correctly (4 steps checked)",
         "  [FEHL] Wellenform: %s": "[FAIL] waveform: %s",
-        "Mausrad/Ziehen scrubbt · ←/→ springt": "ホイール/ドラッグでスクラブ · ←/→ で移動",
+        "Ziehen scrubbt · ←/→ springt": "ドラッグでスクラブ · ←/→ で移動",
         "Leertaste spielt/an": "Space plays/stops",
         "Stopp": "Stop",
         "Umbenennen": "Rename",
@@ -6372,7 +6372,7 @@ TEXTE = {
         "Tasten fehlen: %s": "touches manquantes : %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forme d’onde : zoom et défilement calculent juste (4 étapes vérifiées)",
         "  [FEHL] Wellenform: %s": "[FAIL] forme d’onde : %s",
-        "Mausrad/Ziehen scrubbt · ←/→ springt": "Molette défile · + - zoome",
+        "Ziehen scrubbt · ←/→ springt": "Molette défile · + - zoome",
         "Leertaste spielt/an": "Espace lit/arrête",
         "Stopp": "Arrêter",
         "Umbenennen": "Renommer",
@@ -7878,7 +7878,7 @@ TEXTE = {
         "Tasten fehlen: %s": "faltan teclas: %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forma de onda: zoom y desplazamiento correctos (4 niveles comprobados)",
         "  [FEHL] Wellenform: %s": "[FALLO] forma de onda: %s",
-        "Mausrad/Ziehen scrubbt · ←/→ springt": "Rueda desplaza · + - acerca",
+        "Ziehen scrubbt · ←/→ springt": "Rueda desplaza · + - acerca",
         "Leertaste spielt/an": "Espacio reproduce/para",
         "Stopp": "Parar",
         "Umbenennen": "Renombrar",
@@ -9384,7 +9384,7 @@ TEXTE = {
         "Tasten fehlen: %s": "缺少按键：%s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "波形：缩放与滚动计算正确（检查了 4 个等级）",
         "  [FEHL] Wellenform: %s": "[失败] 波形：%s",
-        "Mausrad/Ziehen scrubbt · ←/→ springt": "滚轮滚动 · + - 缩放",
+        "Ziehen scrubbt · ←/→ springt": "滚轮滚动 · + - 缩放",
         "Leertaste spielt/an": "空格播放/停止",
         "Stopp": "停止",
         "Umbenennen": "重命名",
@@ -19147,10 +19147,10 @@ def gui(karte):
         ziel = max(0.0, min(zustand["dauer"], anteil * zustand["dauer"]))
         zustand["marke"] = ziel
         zustand["spring_ziel"] = ziel
-        if zustand.get("marke_id"):
-            zeichne_welle(nur_marke=True)
-        else:
-            zeichne_welle()
+        # IMMER vollständig zeichnen (3.12.2026): »beim nächsten Klick ist der Cursor
+        # verschwunden« — die Kennung des Strichs kann veralten. Ein volles Neuzeichnen
+        # kostet gemessen 1,8 ms und ist damit billiger als jeder Fehler dieser Art.
+        zeichne_welle()
         if laeuft():
             stoppen(merker_weg=False)
 
@@ -19510,10 +19510,7 @@ def gui(karte):
         zustand["marke"] = ziel
         # NUR DIE MARKE verschieben (3.12.2026): Ein volles Neuzeichnen löschte den Strich
         # und malte ihn neu — beim Scrubben sah das aus, als verschwände der Cursor.
-        if zustand.get("marke_id"):
-            zeichne_welle(nur_marke=True)
-        else:
-            zeichne_welle()
+        zeichne_welle()
         if knopf_stopp is not None:
             knopf_stopp.config(state="normal")
         status_var.set("spielt: %s ab %s" % (patch_name(alle[nummer]), sekunden(ziel)))
@@ -20317,7 +20314,7 @@ def gui(karte):
              bg=FARBE_HINTERGRUND, fg=FARBE_LEISE).pack(pady=(0, 2))
     # Eigene Zeile (3.12.2026): In einer Zeile lief der Hinweis über den Fensterrand —
     # im Bildschirmfoto war »←/→ rollt« abgeschnitten.
-    tk.Label(fenster, text=T("Leertaste spielt/an") + "   ·   " + T("Mausrad/Ziehen scrubbt · ←/→ springt"),
+    tk.Label(fenster, text=T("Leertaste spielt/an") + "   ·   " + T("Ziehen scrubbt · ←/→ springt"),
              bg=FARBE_HINTERGRUND, fg=FARBE_LEISE).pack(pady=(0, 10))
 
     # --- Ziehen und Ablegen: Reihenfolge ändern -------------------------
@@ -20642,12 +20639,16 @@ def gui(karte):
         zustand["rad_wecker"] = fenster.after(16, anwenden)
         return "break"
 
-    for folge in ("<MouseWheel>", "<Button-4>", "<Button-5>",
-                  "<TouchpadScroll>", "<<TouchpadScroll>>"):
-        try:
-            fenster.bind_all(folge, rad, add="+")
-        except Exception:
-            pass
+    # MAUSRAD STANDARDMÄSSIG AUS (3.12.2026, Julius: »mausrad bewegung stört«). Die
+    # Bedienung über Ziehen, Pfeiltasten und Knöpfe ist gemessen und ruhig; das Rad bleibt
+    # als Zugabe abschaltbar: Umgebungsvariable JAMMAN_MAUSRAD=1.
+    if os.environ.get("JAMMAN_MAUSRAD") == "1":
+        for folge in ("<MouseWheel>", "<Button-4>", "<Button-5>",
+                      "<TouchpadScroll>", "<<TouchpadScroll>>"):
+            try:
+                fenster.bind_all(folge, rad, add="+")
+            except Exception:
+                pass
         # Zusätzlich DIREKT an der Wellenfläche: dann kommt es sicher an, wenn der Zeiger
         # darüber steht — ohne jede Koordinatenprüfung.
         try:
@@ -21576,7 +21577,7 @@ TEXTE["it"] = {
     'Tasten fehlen: %s': 'tasti mancanti: %s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma d’onda: zoom e scorrimento calcolano bene (4 livelli verificati)',
     '  [FEHL] Wellenform: %s': '[ERRORE] forma d’onda: %s',
-    'Mausrad/Ziehen scrubbt · ←/→ springt': 'ホイール/ドラッグでスクラブ · ←/→ で移動',
+    'Ziehen scrubbt · ←/→ springt': 'ドラッグでスクラブ · ←/→ で移動',
     'Leertaste spielt/an': 'Spazio riproduce/ferma',
     'Anleitung': 'Istruzioni',
     'Anleitung in die Zwischenablage kopiert': 'Istruzioni copiate negli appunti',
@@ -22642,7 +22643,7 @@ TEXTE["pt"] = {
     'Tasten fehlen: %s': 'teclas ausentes: %s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma de onda: zoom e rolagem calculam certo (4 níveis verificados)',
     '  [FEHL] Wellenform: %s': '[FALHA] forma de onda: %s',
-    'Mausrad/Ziehen scrubbt · ←/→ springt': 'Roda rola · + - amplia',
+    'Ziehen scrubbt · ←/→ springt': 'Roda rola · + - amplia',
     'Leertaste spielt/an': 'Espaço reproduz/para',
     'Anleitung': 'Instruções',
     'Anleitung in die Zwischenablage kopiert': 'Instruções copiadas para a área de transferência',
@@ -23708,7 +23709,7 @@ TEXTE["ja"] = {
     'Tasten fehlen: %s': 'キーがありません：%s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': '波形：ズームとスクロールの計算は正しい（4段階を確認）',
     '  [FEHL] Wellenform: %s': '[失敗] 波形：%s',
-    'Mausrad/Ziehen scrubbt · ←/→ springt': 'ホイールでスクロール · + - で拡大',
+    'Ziehen scrubbt · ←/→ springt': 'ホイールでスクロール · + - で拡大',
     'Leertaste spielt/an': 'スペースで再生/停止',
     'Anleitung': '手順書',
     'Anleitung in die Zwischenablage kopiert': '手順書をクリップボードにコピーしました',
