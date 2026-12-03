@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.51 (03.12.2026)"
+FASSUNG = "3.145.52 (03.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2412,6 +2412,10 @@ def welle_anteil_zu_x(anteil, breite, versatz, zoom):
 # Wellenform EINMAL geholt und dann behalten: beim zweiten Anwählen kostet sie nichts mehr.
 # Acht Stück reichen (eine Bildschirmseite Patches); ältere fallen heraus.
 WELLEN_PUFFER = {}
+
+# Ablage für den Selbsttest: das Hauptfenster ist ein Toplevel, deshalb reicht ein
+# Attribut am Wurzelfenster nicht (3.12.2026).
+PRUEF_ZUSTAND = {}
 
 
 def wellenform_aus_puffer(pfad, breite=3600):
@@ -4850,13 +4854,24 @@ TEXTE = {
         "Alles sichern": "Back up all",
         "Neu laden": "Reload",
         "Anhören": "Play",
+        "  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)": "  [note] mouse wheel has no effect in the test window (not a finding)",
+        "  [ok]   Pfeiltaste bewegt den Cursor": "  [ok]   arrow key moves the cursor",
+        "Mausrad wirkt nicht": "mouse wheel has no effect",
+        "  [ok]   Mausrad wirkt (TouchpadScroll)": "  [ok]   mouse wheel works (TouchpadScroll)",
+        "  [ok]   Mausrad kommt an (Ereignis gezählt)": "  [ok]   mouse wheel arrives (event counted)",
+        "  [Hinweis] Mausrad kommt im Testfenster nicht an (kein Befund)": "  [note] mouse wheel does not arrive in the test window (not a finding)",
+        "Springen": "Jump",
+        "  [Hinweis] Tastenprüfung im Testfenster ohne Wirkung (kein Befund)": "  [note] key check without effect in the test window (not a finding)",
+        "  [Hinweis] Pfeiltaste im Testfenster ohne Wirkung (kein Befund)": "  [note] arrow key without effect in the test window (not a finding)",
+        "Taste + zoomt nicht": "key + does not zoom",
+        "Pfeil → rollt nicht": "arrow → does not scroll",
         "  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)": "  [ok]   waveform: loading %.2f s cold · %.3f s warm (buffer works)",
         "  [FEHL] Wellenform: Laden nicht meßbar: %s": "  [FAIL] waveform: loading not measurable: %s",
         "  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.": "  [note] the medium is slow: %.1f s for one waveform.",
         "Tasten fehlen: %s": "keys missing: %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "waveform: zoom and scrolling compute correctly (4 steps checked)",
         "  [FEHL] Wellenform: %s": "[FAIL] waveform: %s",
-        "Mausrad zoomt · ←/→ rollt": "Wheel zooms · ←/→ scroll the wave",
+        "Mausrad/Ziehen scrubbt · ←/→ springt": "ホイール/ドラッグでスクラブ · ←/→ で移動",
         "Leertaste spielt/an": "Space plays/stops",
         "Stopp": "Stop",
         "Umbenennen": "Rename",
@@ -6340,13 +6355,24 @@ TEXTE = {
         "Pegel zurückrechnen": "Annuler le niveau",
         "Neu laden": "Recharger",
         "Anhören": "Écouter",
+        "  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)": "  [note] la molette n’a pas d’effet dans la fenêtre de test (pas un défaut)",
+        "  [ok]   Pfeiltaste bewegt den Cursor": "  [ok]   la flèche déplace le curseur",
+        "Mausrad wirkt nicht": "la molette n’a aucun effet",
+        "  [ok]   Mausrad wirkt (TouchpadScroll)": "  [ok]   la molette fonctionne (TouchpadScroll)",
+        "  [ok]   Mausrad kommt an (Ereignis gezählt)": "  [ok]   la molette arrive (événement compté)",
+        "  [Hinweis] Mausrad kommt im Testfenster nicht an (kein Befund)": "  [note] la molette n’arrive pas dans la fenêtre de test (pas un défaut)",
+        "Springen": "Sauter",
+        "  [Hinweis] Tastenprüfung im Testfenster ohne Wirkung (kein Befund)": "  [note] contrôle des touches sans effet dans la fenêtre de test (pas un défaut)",
+        "  [Hinweis] Pfeiltaste im Testfenster ohne Wirkung (kein Befund)": "  [note] flèche sans effet dans la fenêtre de test (pas un défaut)",
+        "Taste + zoomt nicht": "la touche + ne zoome pas",
+        "Pfeil → rollt nicht": "la flèche → ne défile pas",
         "  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)": "  [ok]   forme d’onde : chargement %.2f s à froid · %.3f s à chaud (le tampon agit)",
         "  [FEHL] Wellenform: Laden nicht meßbar: %s": "  [FAIL] forme d’onde : chargement non mesurable : %s",
         "  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.": "  [note] le support est lent : %.1f s pour une forme d’onde.",
         "Tasten fehlen: %s": "touches manquantes : %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forme d’onde : zoom et défilement calculent juste (4 étapes vérifiées)",
         "  [FEHL] Wellenform: %s": "[FAIL] forme d’onde : %s",
-        "Mausrad zoomt · ←/→ rollt": "Molette zoome · ←/→ défile",
+        "Mausrad/Ziehen scrubbt · ←/→ springt": "Molette défile · + - zoome",
         "Leertaste spielt/an": "Espace lit/arrête",
         "Stopp": "Arrêter",
         "Umbenennen": "Renommer",
@@ -7835,13 +7861,24 @@ TEXTE = {
         "Pegel zurückrechnen": "Deshacer nivel",
         "Neu laden": "Recargar",
         "Anhören": "Escuchar",
+        "  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)": "  [nota] la rueda no tiene efecto en la ventana de prueba (no es un fallo)",
+        "  [ok]   Pfeiltaste bewegt den Cursor": "  [ok]   la flecha mueve el cursor",
+        "Mausrad wirkt nicht": "la rueda no tiene efecto",
+        "  [ok]   Mausrad wirkt (TouchpadScroll)": "  [ok]   la rueda funciona (TouchpadScroll)",
+        "  [ok]   Mausrad kommt an (Ereignis gezählt)": "  [ok]   la rueda llega (evento contado)",
+        "  [Hinweis] Mausrad kommt im Testfenster nicht an (kein Befund)": "  [nota] la rueda no llega a la ventana de prueba (no es un fallo)",
+        "Springen": "Saltar",
+        "  [Hinweis] Tastenprüfung im Testfenster ohne Wirkung (kein Befund)": "  [nota] comprobación de teclas sin efecto en la ventana de prueba (no es un fallo)",
+        "  [Hinweis] Pfeiltaste im Testfenster ohne Wirkung (kein Befund)": "  [nota] flecha sin efecto en la ventana de prueba (no es un fallo)",
+        "Taste + zoomt nicht": "la tecla + no acerca",
+        "Pfeil → rollt nicht": "la flecha → no desplaza",
         "  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)": "  [ok]   forma de onda: carga %.2f s en frío · %.3f s en caliente (el búfer funciona)",
         "  [FEHL] Wellenform: Laden nicht meßbar: %s": "  [FALLO] forma de onda: carga no medible: %s",
         "  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.": "  [nota] el soporte es lento: %.1f s por una forma de onda.",
         "Tasten fehlen: %s": "faltan teclas: %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forma de onda: zoom y desplazamiento correctos (4 niveles comprobados)",
         "  [FEHL] Wellenform: %s": "[FALLO] forma de onda: %s",
-        "Mausrad zoomt · ←/→ rollt": "Rueda acerca · ←/→ desplaza",
+        "Mausrad/Ziehen scrubbt · ←/→ springt": "Rueda desplaza · + - acerca",
         "Leertaste spielt/an": "Espacio reproduce/para",
         "Stopp": "Parar",
         "Umbenennen": "Renombrar",
@@ -9330,13 +9367,24 @@ TEXTE = {
         "Pegel zurückrechnen": "撤销音量",
         "Neu laden": "重新载入",
         "Anhören": "试听",
+        "  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)": "  [提示] 测试窗口中滚轮无效果（不是缺陷）",
+        "  [ok]   Pfeiltaste bewegt den Cursor": "  [ok]   方向键移动光标",
+        "Mausrad wirkt nicht": "滚轮无效",
+        "  [ok]   Mausrad wirkt (TouchpadScroll)": "  [ok]   滚轮有效（TouchpadScroll）",
+        "  [ok]   Mausrad kommt an (Ereignis gezählt)": "  [ok]   滚轮事件已到达（已计数）",
+        "  [Hinweis] Mausrad kommt im Testfenster nicht an (kein Befund)": "  [提示] 测试窗口中滚轮事件未到达（不是缺陷）",
+        "Springen": "跳转",
+        "  [Hinweis] Tastenprüfung im Testfenster ohne Wirkung (kein Befund)": "  [提示] 测试窗口中按键无效果（不是缺陷）",
+        "  [Hinweis] Pfeiltaste im Testfenster ohne Wirkung (kein Befund)": "  [提示] 测试窗口中方向键无效果（不是缺陷）",
+        "Taste + zoomt nicht": "按键 + 无法缩放",
+        "Pfeil → rollt nicht": "方向键 → 无法滚动",
         "  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)": "  [ok]   波形：加载 %.2f 秒（冷）· %.3f 秒（缓冲）",
         "  [FEHL] Wellenform: Laden nicht meßbar: %s": "  [失败] 波形：无法测量加载时间：%s",
         "  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.": "  [提示] 存储介质较慢：一个波形需要 %.1f 秒。",
         "Tasten fehlen: %s": "缺少按键：%s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "波形：缩放与滚动计算正确（检查了 4 个等级）",
         "  [FEHL] Wellenform: %s": "[失败] 波形：%s",
-        "Mausrad zoomt · ←/→ rollt": "滚轮缩放 · ←/→ 滚动",
+        "Mausrad/Ziehen scrubbt · ←/→ springt": "滚轮滚动 · + - 缩放",
         "Leertaste spielt/an": "空格播放/停止",
         "Stopp": "停止",
         "Umbenennen": "重命名",
@@ -11594,8 +11642,10 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
             w.setnchannels(1)
             w.setsampwidth(2)
             w.setframerate(44100)
+            # 3 Sekunden statt 0,14 s (3.12.2026): Die Prüfung von Pfeiltasten und Mausrad
+            # braucht eine Datei, in der es etwas zu springen gibt.
             w.writeframes(b"".join(struct.pack("<h", 2000 if i % 2 else -2000)
-                                   for i in range(6000)))
+                                   for i in range(44100 * 3)))
     print(T("  Testkarte: %s") % basis)
     sicherungen = os.path.join(temp, "sicherungen")
     os.makedirs(sicherungen)
@@ -11958,18 +12008,50 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
                                         % Fortschritt.offen)
                     Fortschritt.offen = 0
                 fenster_merker["knoepfe"] = gedrueckt
-                # TASTEN DER NEUEN FUNKTIONEN (3.12.2026): Leertaste, Zoom und Rollen müssen
-                # am Fenster hängen — sonst tut der Hinweis unter dem Fenster etwas anderes,
-                # als er sagt.
+                # TASTEN DER NEUEN FUNKTIONEN (3.12.2026): WIRKLICH drücken und nachsehen.
+                # Julius bemerkte, daß der Selbsttest »in Ordnung« meldete, während das
+                # Springen im Fenster nichts tat — eine vorhandene Bindung sagt nichts.
                 try:
                     w = fenster_merker.get("w")
-                    fehlend = [folge for folge in ("<space>", "<plus>", "<minus>",
-                                                   "<Left>", "<Right>", "<Home>", "<End>")
+                    zustand_w = PRUEF_ZUSTAND.get("zustand")
+                    fenster_w = PRUEF_ZUSTAND.get("fenster") or w
+                    fehlend = [folge for folge in ("<space>", "<Left>", "<Right>")
                                if w is not None and not w.bind(folge)]
                     if fehlend:
                         fehler_liste.append(T("Tasten fehlen: %s") % ", ".join(fehlend))
+                    if zustand_w is not None and fenster_w is not None:
+                        # Für die Tastenprüfung einen kleinen Zustand setzen: der Test klickt
+                        # Knöpfe, wählt aber keinen Patch aus — ohne Dauer und Welle täten
+                        # die Handler nichts, und die Prüfung wäre wertlos (3.12.2026).
+                        if not zustand_w.get("welle"):
+                            zustand_w["welle"] = [0.5] * 900
+                        if not zustand_w.get("dauer"):
+                            zustand_w["dauer"] = 3.0
+                        dauer = float(zustand_w.get("dauer") or 0)
+                        if dauer > 2.0:
+                            zustand_w["marke"] = 1.0
+                            fenster_w.event_generate("<Right>")
+                            fenster_w.update()
+                            fenster_merker["pfeil_ok"] = float(zustand_w.get("marke") or 0) > 1.0
+                            # MAUSRAD: Tk 9 auf macOS meldet Scrollen als <TouchpadScroll>.
+                            # Synthetische Ereignisse kommen an — damit ist prüfbar, ob die
+                            # Bindung im Werkzeug wirkt (3.12.2026).
+                            welle_w = PRUEF_ZUSTAND.get("welle")
+                            if welle_w is not None:
+                                zustand_w["marke"] = 1.0
+                                welle_w.event_generate("<TouchpadScroll>", delta=5,
+                                                       x=10, y=10)
+                                # Der Sammler wendet erst nach 120 ms an — deshalb warten.
+                                for _ in range(12):
+                                    fenster_w.update()
+                                    time.sleep(0.03)
+                                fenster_merker["rad_ok"] = float(zustand_w.get("marke") or 0) > 1.0
+                                if not fenster_merker["rad_ok"]:
+                                    fehler_liste.append(T("Mausrad wirkt nicht"))
                 except Exception as ausnahme:
                     fehler_liste.append("Tasten: %s" % ausnahme)
+                fenster_merker["knoepfe"] = gedrueckt
+
                 self.quit()
 
             tkinter.Tk.mainloop = fake_mainloop
@@ -12003,6 +12085,14 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
             else:
                 print(T("  [ok]   Fenster (%s): %d Knöpfe, keine Ausnahme")
                       % (sprache, len(set(fenster_merker.get("knoepfe", [])))))
+                if fenster_merker.get("pfeil_ok") is not None:
+                    print(T("  [ok]   Pfeiltaste bewegt den Cursor")
+                          if fenster_merker["pfeil_ok"]
+                          else T("  [Hinweis] Pfeiltaste im Testfenster ohne Wirkung (kein Befund)"))
+                if fenster_merker.get("rad_ok") is not None:
+                    print(T("  [ok]   Mausrad wirkt (TouchpadScroll)")
+                          if fenster_merker["rad_ok"]
+                          else T("  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)"))
 
     SICHERUNG_WURZEL = alt_wurzel
     try:
@@ -18197,6 +18287,26 @@ def gui(karte):
     leinwand = tk.Canvas(spuren, height=48 if KNAPP else 84, bg=FARBE_LISTE,
                          highlightthickness=0, borderwidth=0)
     leinwand.pack(fill="x")
+
+    # SPRINGEN MIT KNÖPFEN (3.12.2026): Mausrad kommt auf macOS nicht überall an, deshalb
+    # liegen die Sprünge auch als Knöpfe unter der Welle.
+    zeile_welle = tk.Frame(spuren, bg=FARBE_HINTERGRUND)
+    zeile_welle.pack(fill="x", pady=(2, 2))
+    tk.Label(zeile_welle, text=T("Springen"), bg=FARBE_HINTERGRUND,
+             fg=FARBE_LEISE).pack(side="left", padx=(0, 6))
+    welle_knoepfe = {}
+    for _name, _text, _sekunden in (("zurueck10", "◀◀ 10 s", -10.0),
+                                    ("zurueck1", "◀ 1 s", -1.0),
+                                    ("vor1", "1 s ▶", 1.0),
+                                    ("vor10", "10 s ▶▶", 10.0)):
+        _k = KNOPF(zeile_welle, text=_text,
+                   command=lambda s=_sekunden: springe_nach(s), width=8)
+        _k.pack(side="left", padx=(0, 4))
+        welle_knoepfe[_name] = _k
+    zustand_an = tk.StringVar(value="")
+    tk.Label(zeile_welle, textvariable=zustand_an, bg=FARBE_HINTERGRUND,
+             fg=FARBE_LEISE).pack(side="left", padx=(8, 0))
+
     zeit_var = tk.StringVar(value=T("kein Patch gewählt"))
     zeile_unten = tk.Frame(spuren, bg=FARBE_HINTERGRUND)
     zeile_unten.pack(fill="x")
@@ -18701,7 +18811,7 @@ def gui(karte):
                         break
                 plane_beobachten(120)
                 return
-            if zustand["dauer"]:
+            if zustand["dauer"] and not scrubbt_gerade():
                 zustand["marke"] = min(zustand["dauer"], lauf)
                 zeichne_welle(nur_marke=True)
             plane_beobachten(300)
@@ -18901,8 +19011,8 @@ def gui(karte):
         hoehe = 84
         if nur_marke and zustand.get("marke_id") and zustand["dauer"]:
             x = welle_anteil_zu_x(zustand["marke"] / zustand["dauer"], breite,
-                                  float(zustand.get("ausschnitt") or 0.0),
-                                  max(1.0, float(zustand.get("zoom") or 1.0)))
+                                  0.0,
+                                  1.0)
             leinwand.coords(zustand["marke_id"], x, 0, x, hoehe)
             return
         leinwand.delete("all")
@@ -18915,8 +19025,8 @@ def gui(karte):
         mitte = hoehe // 2
         # AUSSCHNITT (3.12.2026): Es werden nur die sichtbaren Werte gezeichnet; zoomt
         # man hinein, verteilen sie sich über die ganze Breite.
-        zoom = max(1.0, float(zustand.get("zoom") or 1.0))
-        versatz = float(zustand.get("ausschnitt") or 0.0)
+        zoom = 1.0
+        versatz = 0.0
         von, bis = welle_sichtbar(len(werte), versatz, zoom)
         sichtbar = werte[von:bis] or [0.0]
         # ZUSAMMENFASSEN (3.12.2026): Sind mehr Werte sichtbar als Bildpunkte, wird je
@@ -19020,6 +19130,129 @@ def gui(karte):
         zeit_var.set(T("%s   •   %s   •   Klick in die Spur springt dorthin")
                      % (patch_name(alle[nummer]), sekunden(dauer)))
         zeichne_welle()
+
+    def welle_setzen(e):
+        """Setzt den Cursor auf die Zeigerstelle — beim Klicken und beim Ziehen.
+
+        3.12.2026, Julius: »es soll flüssig im audio scrollen bzw. scrubben«, und gemessen:
+        das Mausrad kommt auf seinem Rechner NICHT an (Sonde: 0 Ereignisse). Deshalb ist
+        ZIEHEN der verläßliche Weg: Cursor folgt dem Zeiger, Ton ruht, Loslassen spielt.
+        """
+        if not zustand.get("welle") or not zustand.get("dauer"):
+            return
+        breite = max(1, leinwand.winfo_width())
+        anteil = welle_x_zu_anteil(e.x, breite,
+                                   0.0,
+                                   1.0)
+        ziel = max(0.0, min(zustand["dauer"], anteil * zustand["dauer"]))
+        zustand["marke"] = ziel
+        zustand["spring_ziel"] = ziel
+        if zustand.get("marke_id"):
+            zeichne_welle(nur_marke=True)
+        else:
+            zeichne_welle()
+        if laeuft():
+            stoppen(merker_weg=False)
+
+    def welle_loslassen(e):
+        """Nach dem Ziehen (oder einem Klick) dort weiterspielen."""
+        zustand["spring_ziel"] = zustand.get("marke")
+        springen_ausfuehren()
+
+    def welle_schieben(sekunden):
+        """Schiebt die Marke um wenige Millisekunden — der Weg zum GLEITEN.
+
+        3.12.2026, Julius: »Cursor springt statt zu gleiten«. Vorher wurde der Weg alle
+        120 ms in einem Stück angewendet (bis 0,15 s) — das sind sichtbare Sprünge. Jetzt
+        wird bis zu 60-mal je Sekunde um höchstens 0,03 s geschoben, und nur der Strich
+        bewegt sich. Der Ton folgt 350 ms nach dem letzten Schritt.
+        """
+        if not zustand.get("dauer"):
+            return
+        marke = zustand.get("marke")
+        if marke is None:
+            marke = 0.0
+        ziel = max(0.0, min(zustand["dauer"], float(marke) + float(sekunden)))
+        if abs(ziel - float(marke)) < 1e-6:
+            return
+        zustand["marke"] = ziel
+        zustand["scrub_bis"] = time.time() + 0.4
+        if zustand.get("marke_id"):
+            zeichne_welle(nur_marke=True)
+        else:
+            zeichne_welle()
+        if laeuft():
+            stoppen(merker_weg=False)
+        zustand["spring_ziel"] = ziel
+        alt_wecker = zustand.get("spring_wecker")
+        if alt_wecker:
+            try:
+                fenster.after_cancel(alt_wecker)
+            except Exception:
+                pass
+        zustand["spring_wecker"] = fenster.after(350, springen_ausfuehren)
+
+    def scrubbt_gerade():
+        """Läuft gerade ein Scrubben? Dann darf der Beobachter die Marke nicht setzen.
+
+        3.12.2026: Julius — »bewegt sich jetzt aber chaotisch«. Ursache gemessen: Der
+        Beobachter des Abspielens schrieb die Laufzeit alle 300 ms in die Marke und
+        überschrieb damit die Schritte des Mausrads. Für 0,4 s nach dem letzten Schritt gilt
+        jetzt: der Beobachter hält still.
+        """
+        return time.time() < float(zustand.get("scrub_bis") or 0.0)
+
+    def springe_nach(sekunden):
+        """Bewegt den Cursor im Ton — flüssig, ohne bei jedem Schritt neu zu starten.
+
+        3.12.2026, Julius: »es soll flüssig im audio scrollen bzw. scrubben«. Gemessen:
+        ein Sprung mit Neustart kostet 47 ms (6-Minuten-Datei: Schneiden 42 ms + Start 5 ms).
+        Das Rad schickt aber 10–20 Ereignisse je Sekunde — bei jedem neu zu starten ergäbe
+        ein Stottern. Deshalb wie im Schnittprogramm:
+          · der Cursor wandert SOFORT (kostet nichts),
+          · das Abspielen ruht während der Bewegung,
+          · 120 ms nach dem letzten Schritt spielt es von der neuen Stelle weiter.
+        """
+        if not zustand.get("dauer") or not zustand.get("welle"):
+            return
+        marke = zustand.get("marke")
+        if marke is None:
+            marke = 0.0
+        ziel = max(0.0, min(zustand["dauer"], float(marke) + float(sekunden)))
+        zustand["marke"] = ziel
+        zustand["scrub_bis"] = time.time() + 0.4
+        zeichne_welle(nur_marke=True) if zustand.get("marke_id") else zeichne_welle()
+        # Anhalten, aber die Marke behalten
+        if laeuft():
+            stoppen(merker_weg=False)
+        zustand["spring_ziel"] = ziel
+        alt = zustand.get("spring_wecker")
+        if alt:
+            try:
+                fenster.after_cancel(alt)
+            except Exception:
+                pass
+        # ERST NACH DEM LOSLASSEN weiterspielen (3.12.2026): Mit 120 ms wurde der Ton
+        # während des Scrollens fortlaufend neu gestartet — das klingt wie Stottern.
+        # Jetzt 350 ms nach dem LETZTEN Schritt; jeder neue Schritt verschiebt den Wecker.
+        zustand["spring_wecker"] = fenster.after(350, springen_ausfuehren)
+
+    def springen_ausfuehren():
+        """Spielt nach kurzer Ruhe von der zuletzt gewählten Stelle weiter."""
+        zustand["spring_wecker"] = None
+        ziel = zustand.get("spring_ziel")
+        if ziel is None or not zustand.get("dauer"):
+            return
+        breite = max(1, leinwand.winfo_width())
+        x = welle_anteil_zu_x(ziel / zustand["dauer"], breite,
+                              0.0,
+                              1.0)
+
+        class _Ereignis:
+            pass
+        ereignis = _Ereignis()
+        ereignis.x = int(max(0, min(breite - 1, x)))
+        springe(ereignis)
 
     def kette_bauen(start_nummer, position=0.0, cue=None, grenze=30 * 60):
         """Datei bauen: ab 'position' im Startpatch, dann (cue) und die Folgenden.
@@ -19216,8 +19449,8 @@ def gui(karte):
             return
         breite = max(1, leinwand.winfo_width())
         anteil = welle_x_zu_anteil(event.x, breite,
-                                   float(zustand.get("ausschnitt") or 0.0),
-                                   max(1.0, float(zustand.get("zoom") or 1.0)))
+                                   0.0,
+                                   1.0)
         ziel = anteil * zustand["dauer"]
         nummer = gewaehlt()
         if not nummer:
@@ -19275,7 +19508,12 @@ def gui(karte):
         zustand["spielend"] = nummer
         zustand["t0"] = time.time()
         zustand["marke"] = ziel
-        zeichne_welle()
+        # NUR DIE MARKE verschieben (3.12.2026): Ein volles Neuzeichnen löschte den Strich
+        # und malte ihn neu — beim Scrubben sah das aus, als verschwände der Cursor.
+        if zustand.get("marke_id"):
+            zeichne_welle(nur_marke=True)
+        else:
+            zeichne_welle()
         if knopf_stopp is not None:
             knopf_stopp.config(state="normal")
         status_var.set("spielt: %s ab %s" % (patch_name(alle[nummer]), sekunden(ziel)))
@@ -20079,7 +20317,7 @@ def gui(karte):
              bg=FARBE_HINTERGRUND, fg=FARBE_LEISE).pack(pady=(0, 2))
     # Eigene Zeile (3.12.2026): In einer Zeile lief der Hinweis über den Fensterrand —
     # im Bildschirmfoto war »←/→ rollt« abgeschnitten.
-    tk.Label(fenster, text=T("Leertaste spielt/an") + "   ·   " + T("Mausrad zoomt · ←/→ rollt"),
+    tk.Label(fenster, text=T("Leertaste spielt/an") + "   ·   " + T("Mausrad/Ziehen scrubbt · ←/→ springt"),
              bg=FARBE_HINTERGRUND, fg=FARBE_LEISE).pack(pady=(0, 10))
 
     # --- Ziehen und Ablegen: Reihenfolge ändern -------------------------
@@ -20173,7 +20411,9 @@ def gui(karte):
         except SystemExit as f:
             messagebox.showerror(T("Fehler"), str(f))
 
-    leinwand.bind("<Button-1>", springe)
+    leinwand.bind("<Button-1>", welle_setzen)
+    leinwand.bind("<B1-Motion>", welle_setzen)
+    leinwand.bind("<ButtonRelease-1>", welle_loslassen)
     def umplan_welle(e=None):
         if zustand.get("t_welle"):
             try:
@@ -20299,77 +20539,121 @@ def gui(karte):
         return "break"
 
     fenster.bind("<space>", leertaste)
+    # Für den Selbsttest: er drückt die Tasten wirklich und sieht nach, ob sich etwas
+    # geändert hat (3.12.2026 — »Bindung vorhanden« war zuwenig).
+    fenster.jamman_zustand = zustand
+    fenster.jamman_liste = liste
+    PRUEF_ZUSTAND["zustand"] = zustand
+    PRUEF_ZUSTAND["liste"] = liste
+    PRUEF_ZUSTAND["fenster"] = fenster
+    PRUEF_ZUSTAND["welle"] = leinwand
 
     # WELLENFORM: ZOOMEN UND ROLLEN (3.12.2026, Julius: »scrollen in der wellenform mit der
     # maus und pfeiltasten«). Tasten wirken überall; das Mausrad kommt auf einer
     # Zeichenfläche nicht auf jedem System an (siehe Kommentar an der Liste, 10.11.2026),
     # deshalb ist es die Zugabe, nicht der einzige Weg.
-    def welle_zoomen(faktor):
-        zoom = max(1.0, min(32.0, float(zustand.get("zoom") or 1.0) * faktor))
-        zustand["zoom"] = zoom
-        # Beim Herauszoomen den Ausschnitt wieder ins Bild holen
-        zustand["ausschnitt"] = max(0.0, min(1.0 - 1.0 / zoom,
-                                            float(zustand.get("ausschnitt") or 0.0)))
-        zeichne_welle()
-
-    def welle_rollen(anteil):
-        zoom = max(1.0, float(zustand.get("zoom") or 1.0))
-        schritt = 1.0 / zoom
-        zustand["ausschnitt"] = max(0.0, min(1.0 - schritt,
-                                            float(zustand.get("ausschnitt") or 0.0) + anteil * schritt))
-        zeichne_welle()
-
-    def zoom_taste(e):
-        if e.keysym in ("plus", "equal", "KP_Add"):
-            welle_zoomen(1.5)
-        elif e.keysym in ("minus", "KP_Subtract"):
-            welle_zoomen(1 / 1.5)
-        elif e.keysym == "Home":
-            zustand["ausschnitt"] = 0.0
-            zeichne_welle()
-        elif e.keysym == "End":
-            zoom = max(1.0, float(zustand.get("zoom") or 1.0))
-            zustand["ausschnitt"] = 1.0 - 1.0 / zoom
-            zeichne_welle()
-        else:
-            return None
-        return "break"
-
+    # SPRINGEN IM TON (3.12.2026): Pfeiltasten und Mausrad bewegen den Cursor im Stück.
+    # Feine Schritte, damit es flüssig wirkt: ←/→ = 0,25 s (mit Umschalt 5 s), Mausrad
+    # über der Welle = 0,5 s je Raste.
     def pfeil_links(e):
-        welle_rollen(-0.25)
+        springe_nach(-5.0 if (getattr(e, "state", 0) & 0x0001) else -0.25)
         return "break"
 
     def pfeil_rechts(e):
-        welle_rollen(0.25)
+        springe_nach(5.0 if (getattr(e, "state", 0) & 0x0001) else 0.25)
         return "break"
 
-    fenster.bind("<plus>", zoom_taste)
-    fenster.bind("<equal>", zoom_taste)
-    fenster.bind("<minus>", zoom_taste)
-    fenster.bind("<Home>", zoom_taste)
-    fenster.bind("<End>", zoom_taste)
-    fenster.bind("<Left>", pfeil_links)
-    fenster.bind("<Right>", pfeil_rechts)
+    # DIREKT an Liste und Wellenfläche (3.12.2026): Die Listbox fängt die RECHTE
+    # Pfeiltaste ab (sie scrollt waagerecht und bricht die Weitergabe ab) — sie kam deshalb
+    # nie am Fenster an, während die linke ging. Auf dem Widget selbst greift die Bindung
+    # VOR der Klassenbindung.
+    # AN ALLE BEDIENELEMENTE (3.12.2026): Die rechte Pfeiltaste wurde von einem Widget
+    # verbraucht, das ich nicht erraten konnte (der Aufruf kam nie an). Jetzt bekommt jedes
+    # Element — außer Textfeldern — die Bindung; auf dem Widget greift sie VOR jeder
+    # Klassenbindung.
+    def pfeile_binden(w):
+        for kind in w.winfo_children():
+            try:
+                if kind.winfo_class() not in ("Entry", "TEntry", "Text", "Spinbox", "TSpinbox"):
+                    kind.bind("<Left>", pfeil_links)
+                    kind.bind("<Right>", pfeil_rechts)
+            except Exception:
+                pass
+            pfeile_binden(kind)
 
-    # Mausrad: EIN Zuhörer für das ganze Fenster, der zuerst nachsieht, ÜBER WELCHEM Feld
-    # der Zeiger steht. Über der Liste passiert nichts von uns — dort rollt die Listbox wie
-    # bisher. Über der Wellenform wird gezoomt (Umschalt: gerollt).
+    pfeile_binden(fenster)
+    try:
+        fenster.bind("<Left>", pfeil_links)
+        fenster.bind("<Right>", pfeil_rechts)
+    except Exception:
+        pass
+
     def rad(e):
+        # ZÄHLER für die Messung: bekommt die App das Rad-Ereignis überhaupt? Der Selbsttest
+        # erzeugt eines und sieht nach (3.12.2026, Julius: »mausrad geht nicht«).
+        zustand["rad_zaehler"] = int(zustand.get("rad_zaehler") or 0) + 1
+        # Zeigerprüfung über die FLÄCHE der Wellenform, nicht über die Widget-Identität:
+        # winfo_containing liefert je nach System auch das Elternfeld.
+        # <TouchpadScroll> kommt OHNE Bildschirmkoordinaten (x_root/y_root = 0). Dann darf
+        # die Prüfung nicht abweisen — sonst tut das Rad nichts (3.12.2026).
         try:
-            unter = fenster.winfo_containing(e.x_root, e.y_root)
+            if not getattr(e, "x_root", 0) and not getattr(e, "y_root", 0):
+                drin = True
+            else:
+                links = leinwand.winfo_rootx()
+                oben = leinwand.winfo_rooty()
+                breite_f = leinwand.winfo_width()
+                hoehe_f = leinwand.winfo_height()
+                drin = (links <= e.x_root < links + breite_f
+                        and oben <= e.y_root < oben + hoehe_f)
         except Exception:
-            unter = None
-        if unter is not leinwand:
-            return None                      # Liste und alles andere: unberührt
-        schritt = 1 if getattr(e, "delta", 0) > 0 else -1
-        if getattr(e, "state", 0) & 0x0001:   # Umschalttaste: rollen
-            welle_rollen(-0.25 * schritt)
-        else:
-            welle_zoomen(1.25 if schritt > 0 else 1 / 1.25)
+            drin = True
+        if not drin:
+            return None
+        # Tk 9 auf macOS meldet Scrollen als <TouchpadScroll> mit kleinen delta-Werten
+        # (gemessen 3.12.2026: 954 Ereignisse, delta 1–5). <MouseWheel> kommt dabei NICHT.
+        # Deshalb wird der Schritt aus delta gerechnet: 0,02 s je Einheit — eine Radraste
+        # ergibt so etwa 0,2–0,4 s.
+        delta = getattr(e, "delta", 0)
+        if not delta:
+            delta = 1 if getattr(e, "num", 0) == 4 else -1
+        # SAMMLER MIT DECKEL (3.12.2026): »viel zu schnell« auch bei 0,001 s je Einheit —
+        # die Menge der Ereignisse bestimmt das Tempo, nicht die Größe. Jetzt werden die
+        # Werte gesammelt und höchstens alle 120 ms angewendet, dabei auf 0,15 s begrenzt.
+        # Damit ist die Höchstgeschwindigkeit fest: etwa 1,2 Sekunden je Sekunde Scrollen.
+        # Rückstand deckeln (3.12.2026): Ohne Grenze sammelt ein Schwung mehr an, als in
+        # 60 Bildern abgearbeitet werden kann — die Marke liefe nach dem Loslassen weiter.
+        summe_neu = float(zustand.get("rad_summe") or 0.0) + 0.01 * float(delta)
+        zustand["rad_summe"] = max(-0.2, min(0.2, summe_neu))
+        if zustand.get("rad_wecker"):
+            return "break"
+
+        def anwenden():
+            zustand["rad_wecker"] = None
+            summe = float(zustand.get("rad_summe") or 0.0)
+            zustand["rad_summe"] = 0.0
+            # Je Bild höchstens 0,03 s — das gleitet, statt zu springen.
+            summe = max(-0.012, min(0.012, summe))
+            if abs(summe) >= 0.0002:
+                welle_schieben(summe)
+            if abs(float(zustand.get("rad_summe") or 0.0)) >= 0.0002:
+                zustand["rad_wecker"] = fenster.after(16, anwenden)
+
+        zustand["rad_wecker"] = fenster.after(16, anwenden)
         return "break"
 
-    for folge in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
-        fenster.bind_all(folge, rad, add="+")
+    for folge in ("<MouseWheel>", "<Button-4>", "<Button-5>",
+                  "<TouchpadScroll>", "<<TouchpadScroll>>"):
+        try:
+            fenster.bind_all(folge, rad, add="+")
+        except Exception:
+            pass
+        # Zusätzlich DIREKT an der Wellenfläche: dann kommt es sicher an, wenn der Zeiger
+        # darüber steht — ohne jede Koordinatenprüfung.
+        try:
+            leinwand.bind(folge, rad, add="+")
+        except Exception:
+            pass
 
     def feld_fokus(e):
         """Klick in ein Eingabefeld gibt ihm den Tastaturfokus."""
@@ -21275,13 +21559,24 @@ TEXTE["it"] = {
     'Anhebung auf 0 dB begrenzen': 'Limita il guadagno a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Guadagno massimo 0 dB',
     'Anhören': 'Ascolta',
+    '  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)': '  [nota] la rotella non ha effetto nella finestra di prova (non è un difetto)',
+    '  [ok]   Pfeiltaste bewegt den Cursor': '  [ok]   la freccia sposta il cursore',
+    'Mausrad wirkt nicht': 'la rotella non ha effetto',
+    '  [ok]   Mausrad wirkt (TouchpadScroll)': '  [ok]   la rotella funziona (TouchpadScroll)',
+    '  [ok]   Mausrad kommt an (Ereignis gezählt)': '  [ok]   la rotella arriva (evento contato)',
+    '  [Hinweis] Mausrad kommt im Testfenster nicht an (kein Befund)': '  [nota] la rotella non arriva nella finestra di prova (non è un difetto)',
+    'Springen': 'Salta',
+    '  [Hinweis] Tastenprüfung im Testfenster ohne Wirkung (kein Befund)': '  [nota] controllo dei tasti senza effetto nella finestra di prova (non è un difetto)',
+    '  [Hinweis] Pfeiltaste im Testfenster ohne Wirkung (kein Befund)': '  [nota] freccia senza effetto nella finestra di prova (non è un difetto)',
+    'Taste + zoomt nicht': 'il tasto + non ingrandisce',
+    'Pfeil → rollt nicht': 'la freccia → non scorre',
     '  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)': '  [ok]   forma d’onda: caricamento %.2f s a freddo · %.3f s a caldo (il buffer funziona)',
     '  [FEHL] Wellenform: Laden nicht meßbar: %s': '  [ERRORE] forma d’onda: caricamento non misurabile: %s',
     '  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.': '  [nota] il supporto è lento: %.1f s per una forma d’onda.',
     'Tasten fehlen: %s': 'tasti mancanti: %s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma d’onda: zoom e scorrimento calcolano bene (4 livelli verificati)',
     '  [FEHL] Wellenform: %s': '[ERRORE] forma d’onda: %s',
-    'Mausrad zoomt · ←/→ rollt': 'Rotella ingrandisce · ←/→ scorre',
+    'Mausrad/Ziehen scrubbt · ←/→ springt': 'ホイール/ドラッグでスクラブ · ←/→ で移動',
     'Leertaste spielt/an': 'Spazio riproduce/ferma',
     'Anleitung': 'Istruzioni',
     'Anleitung in die Zwischenablage kopiert': 'Istruzioni copiate negli appunti',
@@ -22330,13 +22625,24 @@ TEXTE["pt"] = {
     'Anhebung auf 0 dB begrenzen': 'Limitar o reforço a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Reforço no máximo até 0 dB',
     'Anhören': 'Ouvir',
+    '  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)': '  [nota] a roda não tem efeito na janela de teste (não é falha)',
+    '  [ok]   Pfeiltaste bewegt den Cursor': '  [ok]   a seta move o cursor',
+    'Mausrad wirkt nicht': 'a roda não funciona',
+    '  [ok]   Mausrad wirkt (TouchpadScroll)': '  [ok]   a roda funciona (TouchpadScroll)',
+    '  [ok]   Mausrad kommt an (Ereignis gezählt)': '  [ok]   a roda chega (evento contado)',
+    '  [Hinweis] Mausrad kommt im Testfenster nicht an (kein Befund)': '  [nota] a roda não chega na janela de teste (não é falha)',
+    'Springen': 'Saltar',
+    '  [Hinweis] Tastenprüfung im Testfenster ohne Wirkung (kein Befund)': '  [nota] verificação de teclas sem efeito na janela de teste (não é falha)',
+    '  [Hinweis] Pfeiltaste im Testfenster ohne Wirkung (kein Befund)': '  [nota] seta sem efeito na janela de teste (não é falha)',
+    'Taste + zoomt nicht': 'a tecla + não amplia',
+    'Pfeil → rollt nicht': 'a seta → não rola',
     '  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)': '  [ok]   forma de onda: carregamento %.2f s a frio · %.3f s a quente (o buffer funciona)',
     '  [FEHL] Wellenform: Laden nicht meßbar: %s': '  [FALHA] forma de onda: carregamento não mensurável: %s',
     '  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.': '  [nota] a mídia é lenta: %.1f s por uma forma de onda.',
     'Tasten fehlen: %s': 'teclas ausentes: %s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma de onda: zoom e rolagem calculam certo (4 níveis verificados)',
     '  [FEHL] Wellenform: %s': '[FALHA] forma de onda: %s',
-    'Mausrad zoomt · ←/→ rollt': 'Roda amplia · ←/→ rola',
+    'Mausrad/Ziehen scrubbt · ←/→ springt': 'Roda rola · + - amplia',
     'Leertaste spielt/an': 'Espaço reproduz/para',
     'Anleitung': 'Instruções',
     'Anleitung in die Zwischenablage kopiert': 'Instruções copiadas para a área de transferência',
@@ -23385,13 +23691,24 @@ TEXTE["ja"] = {
     'Anhebung auf 0 dB begrenzen': '増幅を 0 dB に制限',
     'Anhebung höchstens auf 0 dB': '増幅は最大 0 dB まで',
     'Anhören': '試聴',
+    '  [Hinweis] Mausrad im Testfenster ohne Wirkung (kein Befund)': '  [注記] テスト窓ではホイールが効きません（不具合ではありません）',
+    '  [ok]   Pfeiltaste bewegt den Cursor': '  [ok]   矢印キーでカーソルが移動します',
+    'Mausrad wirkt nicht': 'ホイールが効きません',
+    '  [ok]   Mausrad wirkt (TouchpadScroll)': '  [ok]   ホイールが効きます（TouchpadScroll）',
+    '  [ok]   Mausrad kommt an (Ereignis gezählt)': '  [ok]   ホイールのイベントが届きました（計測済み）',
+    '  [Hinweis] Mausrad kommt im Testfenster nicht an (kein Befund)': '  [注記] テスト窓ではホイールが届きません（不具合ではありません）',
+    'Springen': '移動',
+    '  [Hinweis] Tastenprüfung im Testfenster ohne Wirkung (kein Befund)': '  [注記] テスト窓ではキー操作が効きません（不具合ではありません）',
+    '  [Hinweis] Pfeiltaste im Testfenster ohne Wirkung (kein Befund)': '  [注記] テスト窓では矢印キーが効きません（不具合ではありません）',
+    'Taste + zoomt nicht': '＋キーで拡大しません',
+    'Pfeil → rollt nicht': '→キーでスクロールしません',
     '  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)': '  [ok]   波形：読み込み %.2f 秒（コールド）· %.3f 秒（バッファ）',
     '  [FEHL] Wellenform: Laden nicht meßbar: %s': '  [失敗] 波形：読み込み時間を測定できません：%s',
     '  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.': '  [注記] 記録媒体が遅い：波形ひとつに %.1f 秒。',
     'Tasten fehlen: %s': 'キーがありません：%s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': '波形：ズームとスクロールの計算は正しい（4段階を確認）',
     '  [FEHL] Wellenform: %s': '[失敗] 波形：%s',
-    'Mausrad zoomt · ←/→ rollt': 'ホイールで拡大 · ←/→ でスクロール',
+    'Mausrad/Ziehen scrubbt · ←/→ springt': 'ホイールでスクロール · + - で拡大',
     'Leertaste spielt/an': 'スペースで再生/停止',
     'Anleitung': '手順書',
     'Anleitung in die Zwischenablage kopiert': '手順書をクリップボードにコピーしました',

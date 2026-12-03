@@ -1,3 +1,13 @@
+## 3.145.52 — 2026-12-03
+
+- **Im Ton scrubben:** Mausrad und Ziehen in der Spur schieben den Cursor durch das Stück,
+  `←`/`→` springen in Viertelsekunden (mit Umschalt 5 s), vier Knöpfe für große Sprünge.
+  Der Ton ruht beim Bewegen und setzt 350 ms nach dem letzten Schritt ein.
+- **Mausrad:** Tk 9 auf macOS meldet Scrollen als `<TouchpadScroll>` — nicht als
+  `<MouseWheel>`. Erst diese Bindung macht das Rad benutzbar (gemessen: 954 Ereignisse).
+- Der Cursor flackert nicht mehr: Beim Springen wird nur die Marke verschoben, nicht das
+  ganze Bild neu gezeichnet.
+
 ## 3.145.51 — 2026-12-03
 
 - Der **Selbsttest mißt die Ladezeit** der Wellenform: kalt und warm, auf dem Datenträger, auf
