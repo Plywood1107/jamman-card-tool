@@ -26,7 +26,10 @@ jobs:
       - name: Paket bauen
         run: |
           sh tools/baue_deb.sh bau
-          dpkg-deb -c bau/*.deb | head -20
+          # sed statt head (3.12.2026): head bricht nach 20 Zeilen ab, dpkg-deb bekommt dabei
+          # ein Schreibfehler-Signal und schreibt »tar: stdout: write error« ins Protokoll —
+          # das sieht wie ein Baufehler aus, ist aber keiner. sed liest alles.
+          dpkg-deb -c bau/*.deb | sed -n '1,20p'
       - name: Einzeltests (pytest)
         # Anlaß 3.12.2026: reine Helfer (Pfad-Auflösung, Sprachwahl, Fassung) einzeln prüfen,
         # ohne Karte und ohne Fenster.
