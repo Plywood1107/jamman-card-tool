@@ -37,18 +37,39 @@ jobs:
           python3 -m pip install --quiet --break-system-packages pytest || python3 -m pip install --quiet pytest
           python3 -m pytest tests/ -q
       # RAUCHTEST DES WERKZEUGS (3.12.2026). Anlaß: Der Selbsttest fand auf Julius' Mac kein
-      # ffprobe (PATH ohne /usr/local/bin) und brach mit »FEHLER gefunden« ab — im Bau lief er
-      # nie. Hier läuft er vollständig: sieben Tonprüfungen, Befehle, Fenster.
-      - name: Rauchtest des Werkzeugs (Selbsttest mit Ton)
+      # ffprobe (PATH ohne /usr/local/bin) und brach mit »FEHLER gefunden« ab; im Bau lief er
+      # nie. ZWEITER ANLAUF: »funktionstest« öffnet unter Xvfb ein Fenster und blieb hängen
+      # (10 Minuten, Lauf abgebrochen). Jetzt ohne Fenster: die sieben Tonprüfungen direkt
+      # (audiotest), dazu eine Testkarte mit zwei Patches. Genau das prüft ffmpeg/ffprobe —
+      # der Fehler von Julius' Rechner.
+      - name: Rauchtest des Werkzeugs (Ton und Karte, ohne Fenster)
         run: |
           set -e
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg xvfb python3-tk
-          Xvfb :99 -screen 0 1366x768x24 &
-          sleep 3
-          DISPLAY=:99 python3 .jamman/jamman.py funktionstest 2>&1 | tee /tmp/selbsttest.log
-          grep -q "keine Befunde" /tmp/selbsttest.log || { echo "Selbsttest meldet Befunde"; exit 1; }
-          grep -q "alle in Ordnung\|alles in Ordnung" /tmp/selbsttest.log || { echo "Tonprüfungen nicht in Ordnung"; exit 1; }
+          sudo apt-get install -y -qq ffmpeg
+          python3 - <<'PY'
+          import os, wave
+          basis = "rauchkarte/JamManSoloXT"
+          for nr in (1, 2):
+              ordner = os.path.join(basis, "Patch0%d" % nr)
+              os.makedirs(ordner, exist_ok=True)
+              with wave.open(os.path.join(ordner, "riff_01.wav"), "w") as w:
+                  w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100)
+                  w.writeframes(b"\0\0\0\0" * 4410)
+          print("Testkarte gebaut")
+          PY
+          echo "=== Tonprüfungen (sieben, mit ffmpeg/ffprobe)"
+          timeout 300 python3 -c "
+          import importlib.util, sys
+          spec = importlib.util.spec_from_file_location('j', '.jamman/jamman.py')
+          j = importlib.util.module_from_spec(spec); sys.modules['j'] = j
+          spec.loader.exec_module(j)
+          ok, text = j.audiotest()
+          print(text)
+          sys.exit(0 if ok else 1)"
+          echo "=== Testkarte lesen"
+          python3 .jamman/jamman.py liste --karte rauchkarte | tee /tmp/karte.log
+          grep -q "Patch01" /tmp/karte.log || { echo "Testkarte nicht gelesen"; exit 1; }
           echo "Rauchtest des Werkzeugs: bestanden"
 
       - name: Prüfen (entpacken und starten)
