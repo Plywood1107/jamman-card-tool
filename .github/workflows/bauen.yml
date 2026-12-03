@@ -308,6 +308,12 @@ jobs:
           TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
         run: |
           set -e
+          if [ -z "${TAP_TOKEN}" ]; then
+            echo "FEHLER: TAP_TOKEN fehlt im Repository — der Homebrew-Cask kann nicht"
+            echo "fortgeschrieben werden. Ohne ihn zeigt der Cask nach dem Aufräumen auf"
+            echo "eine gelöschte Fassung und brew install läuft in einen 404."
+            exit 1
+          fi
           python3 tools/cask_aktualisieren.py --cask jamman-card-tool \
             --version "${GITHUB_REF_NAME#v}" \
             --url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/JamMan-Card-Tool-macos.dmg"
