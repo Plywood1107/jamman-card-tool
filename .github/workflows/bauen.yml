@@ -27,6 +27,12 @@ jobs:
         run: |
           sh tools/baue_deb.sh bau
           dpkg-deb -c bau/*.deb | head -20
+      - name: Einzeltests (pytest)
+        # Anlaß 3.12.2026: reine Helfer (Pfad-Auflösung, Sprachwahl, Fassung) einzeln prüfen,
+        # ohne Karte und ohne Fenster.
+        run: |
+          python3 -m pip install --quiet --break-system-packages pytest || python3 -m pip install --quiet pytest
+          python3 -m pytest tests/ -q
       - name: Prüfen (entpacken und starten)
         run: |
           set -e
