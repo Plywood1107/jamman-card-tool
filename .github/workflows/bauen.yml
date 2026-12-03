@@ -280,6 +280,17 @@ jobs:
             gh release upload "${{ github.ref_name }}" "$datei" --clobber \
               --repo "${{ github.repository }}"
           done
+      # CASK FORTSCHREIBEN (3.12.2026, Weg A): siehe Text-Repo — die Aufräumregel löscht die
+      # Vorgängerfassung, der Cask muß vorher auf die neue zeigen.
+      - name: Homebrew-Cask fortschreiben
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+        run: |
+          set -e
+          python3 tools/cask_aktualisieren.py --cask jamman-card-tool \
+            --version "${GITHUB_REF_NAME#v}" \
+            --url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/JamMan-Card-Tool-macos.dmg"
+
       - name: Alte Veröffentlichungen aufräumen
         # Regel (1.12.2026, Julius: »und immer release aufräumen, nur wichtiges behalten«):
         # Bleiben die neueste und die Meilensteine aus .github/meilensteine.txt; alles
