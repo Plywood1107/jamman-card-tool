@@ -11793,6 +11793,20 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
         # feste Liste »de, en, fr, es, zh« — it, pt und ja kamen später dazu und wurden nie
         # geprüft. Jetzt gilt die Sprachtabelle des Programms.
         sprachen = [eigene if eigene in SPRACHEN else "de"]
+    # ABBAU-ARTEFAKTE NICHT ALS FEHLER MELDEN (3.12.2026): Beim Programmende räumt Python
+    # Tcl-Variablen ab, nachdem Tk schon abgebaut ist — dann meldet Tkinter
+    # »main thread is not in main loop« für jede Variable (Julius sah eine Wand solcher
+    # Zeilen nach einem grünen Lauf). Das ist kein Befund, sondern ein Abbau-Artefakt.
+    # Alles ANDERE geht weiter an den normalen Melder.
+    _alter_unraisable = sys.unraisablehook
+
+    def _still_unraisable(ignoriert):
+        wert = getattr(ignoriert, "exc_value", None)
+        if isinstance(wert, RuntimeError) and "main thread is not in main loop" in str(wert):
+            return
+        _alter_unraisable(ignoriert)
+
+    sys.unraisablehook = _still_unraisable
     befunde = []
     print(T("  Funktionstest des JamMan Card Tool"))
     print(T("  System:  %s") % sys.platform)
@@ -12352,6 +12366,10 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
     # Gesamtprüfung schlug fehl, obwohl der Bericht »keine Befunde« sagte.
     try:
         PRUEF_ZUSTAND.clear()
+    except Exception:
+        pass
+    try:
+        sys.unraisablehook = _alter_unraisable
     except Exception:
         pass
     return 0
