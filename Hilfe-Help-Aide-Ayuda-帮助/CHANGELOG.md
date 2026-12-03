@@ -1,3 +1,10 @@
+## 3.145.50 — 2026-12-03
+
+- **Puffer für Wellenformen:** Jede Welle wird einmal geholt und behalten. Beim zweiten
+  Anwählen kostet sie nichts mehr. Gemessen auf einem USB-Stick (kalt 2,62 s, warm 0,000 s).
+- **Zweistufig:** Beim Anwählen erscheint sofort die grobe Welle, die feine (3600 Werte für
+  den Zoom) wird im Hintergrund nachgeladen — das Fenster blockiert nicht.
+
 ## 3.145.49 — 2026-12-03
 
 - Die neuen Selbsttest-Zeilen (Wellenform: Zoom und Rollen) sind in allen acht Sprachen

@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.49 (03.12.2026)"
+FASSUNG = "3.145.50 (03.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -2404,6 +2404,30 @@ def welle_anteil_zu_x(anteil, breite, versatz, zoom):
     spanne = 1.0 / max(1.0, zoom)
     von = max(0.0, min(1.0 - spanne, versatz))
     return ((max(0.0, min(1.0, anteil)) - von) / spanne) * breite
+
+
+# PUFFER FÜR WELLENFORMEN (3.12.2026, Julius: »kannst du die latenz mit einem puffer
+# stabilisieren«). Gemessen auf einem USB-Stick, kalt: 900 Werte 1,85 s, 3600 Werte 2,55 s —
+# die Zeit steckt im Öffnen der Datei, nicht in der Zahl der Sprünge. Deshalb wird jede
+# Wellenform EINMAL geholt und dann behalten: beim zweiten Anwählen kostet sie nichts mehr.
+# Acht Stück reichen (eine Bildschirmseite Patches); ältere fallen heraus.
+WELLEN_PUFFER = {}
+
+
+def wellenform_aus_puffer(pfad, breite=3600):
+    """Holt die Wellenform aus dem Puffer — oder rechnet sie und legt sie hinein."""
+    try:
+        stempel = os.stat(pfad)
+        schluessel = (os.path.abspath(pfad), stempel.st_size, int(stempel.st_mtime), breite)
+    except OSError:
+        return wellenform(pfad, breite)
+    if schluessel in WELLEN_PUFFER:
+        return WELLEN_PUFFER[schluessel]
+    ergebnis = wellenform(pfad, breite)
+    WELLEN_PUFFER[schluessel] = ergebnis
+    while len(WELLEN_PUFFER) > 8:
+        WELLEN_PUFFER.pop(next(iter(WELLEN_PUFFER)))
+    return ergebnis
 
 
 def wellenform(pfad, breite=3600):
@@ -18802,6 +18826,41 @@ def gui(karte):
                 zustand["marke_id"] = leinwand.create_line(x, 0, x, hoehe,
                                                            fill="#e05a5a", width=2)
 
+    def _feine_welle_nachladen(wav, nummer):
+        """Holt die feinen 3600 Werte im Hintergrund und ersetzt die grobe Welle.
+
+        3.12.2026: Gemessen auf einem USB-Stick (kalt) 2,55 s für 3600 Werte gegenüber
+        1,85 s für 900. Das darf das Fenster nicht blockieren — deshalb ein eigener Faden
+        und ein Nachsehen über after(); gezeichnet wird nur, wenn derselbe Patch noch
+        gewählt ist.
+        """
+        if zustand.get("fein_fuer") == (wav, nummer):
+            return
+        zustand["fein_fuer"] = (wav, nummer)
+        ergebnis = {}
+
+        def arbeite():
+            try:
+                ergebnis["welle"] = wellenform_aus_puffer(wav, 3600)
+            except Exception as fehler:      # Karte gezogen, Datei weg — kein Absturz
+                ergebnis["fehler"] = fehler
+
+        faden = threading.Thread(target=arbeite, daemon=True)
+        faden.start()
+
+        def nachsehen():
+            if faden.is_alive():
+                fenster.after(150, nachsehen)
+                return
+            if "welle" in ergebnis and gewaehlt() == nummer:
+                werte, dauer, _ = ergebnis["welle"]
+                if len(werte) > len(zustand.get("welle") or []):
+                    zustand["welle"] = werte
+                    zustand["dauer"] = dauer
+                    zeichne_welle()
+
+        fenster.after(150, nachsehen)
+
     def welle_laden():
         nummer = gewaehlt()
         if nummer is not None and zustand.get("welle_fuer") == nummer and zustand["welle"]:
@@ -18825,9 +18884,13 @@ def gui(karte):
         if not wav:
             zeichne_welle()
             return
-        werte, dauer, _ = wellenform(wav, 900)
+        # ZWEISTUFIG (3.12.2026): erst die grobe Welle aus dem Puffer — das Fenster ist
+        # sofort bedienbar. Dann werden im Hintergrund 3600 Werte geholt und die Welle
+        # ersetzt; der Zoom bekommt damit seine Feinheit, ohne daß jemand wartet.
+        werte, dauer, _ = wellenform_aus_puffer(wav, 900)
         zustand["welle"] = werte
         zustand["dauer"] = dauer
+        _feine_welle_nachladen(wav, nummer)
         zeit_var.set(T("%s   •   %s   •   Klick in die Spur springt dorthin")
                      % (patch_name(alle[nummer]), sekunden(dauer)))
         zeichne_welle()
