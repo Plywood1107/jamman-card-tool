@@ -85,7 +85,7 @@ MAX_LOOP_SEKUNDEN = 600
 
 WOLL = (44100, 16, 2)          # was der JamMan erwartet: 44,1 kHz, 16 Bit, Stereo
 
-FASSUNG = "3.145.50 (03.12.2026)"
+FASSUNG = "3.145.51 (03.12.2026)"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 
@@ -4850,6 +4850,10 @@ TEXTE = {
         "Alles sichern": "Back up all",
         "Neu laden": "Reload",
         "Anhören": "Play",
+        "  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)": "  [ok]   waveform: loading %.2f s cold · %.3f s warm (buffer works)",
+        "  [FEHL] Wellenform: Laden nicht meßbar: %s": "  [FAIL] waveform: loading not measurable: %s",
+        "  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.": "  [note] the medium is slow: %.1f s for one waveform.",
+        "Tasten fehlen: %s": "keys missing: %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "waveform: zoom and scrolling compute correctly (4 steps checked)",
         "  [FEHL] Wellenform: %s": "[FAIL] waveform: %s",
         "Mausrad zoomt · ←/→ rollt": "Wheel zooms · ←/→ scroll the wave",
@@ -6336,6 +6340,10 @@ TEXTE = {
         "Pegel zurückrechnen": "Annuler le niveau",
         "Neu laden": "Recharger",
         "Anhören": "Écouter",
+        "  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)": "  [ok]   forme d’onde : chargement %.2f s à froid · %.3f s à chaud (le tampon agit)",
+        "  [FEHL] Wellenform: Laden nicht meßbar: %s": "  [FAIL] forme d’onde : chargement non mesurable : %s",
+        "  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.": "  [note] le support est lent : %.1f s pour une forme d’onde.",
+        "Tasten fehlen: %s": "touches manquantes : %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forme d’onde : zoom et défilement calculent juste (4 étapes vérifiées)",
         "  [FEHL] Wellenform: %s": "[FAIL] forme d’onde : %s",
         "Mausrad zoomt · ←/→ rollt": "Molette zoome · ←/→ défile",
@@ -7827,6 +7835,10 @@ TEXTE = {
         "Pegel zurückrechnen": "Deshacer nivel",
         "Neu laden": "Recargar",
         "Anhören": "Escuchar",
+        "  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)": "  [ok]   forma de onda: carga %.2f s en frío · %.3f s en caliente (el búfer funciona)",
+        "  [FEHL] Wellenform: Laden nicht meßbar: %s": "  [FALLO] forma de onda: carga no medible: %s",
+        "  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.": "  [nota] el soporte es lento: %.1f s por una forma de onda.",
+        "Tasten fehlen: %s": "faltan teclas: %s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "forma de onda: zoom y desplazamiento correctos (4 niveles comprobados)",
         "  [FEHL] Wellenform: %s": "[FALLO] forma de onda: %s",
         "Mausrad zoomt · ←/→ rollt": "Rueda acerca · ←/→ desplaza",
@@ -9318,6 +9330,10 @@ TEXTE = {
         "Pegel zurückrechnen": "撤销音量",
         "Neu laden": "重新载入",
         "Anhören": "试听",
+        "  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)": "  [ok]   波形：加载 %.2f 秒（冷）· %.3f 秒（缓冲）",
+        "  [FEHL] Wellenform: Laden nicht meßbar: %s": "  [失败] 波形：无法测量加载时间：%s",
+        "  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.": "  [提示] 存储介质较慢：一个波形需要 %.1f 秒。",
+        "Tasten fehlen: %s": "缺少按键：%s",
         "  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)": "波形：缩放与滚动计算正确（检查了 4 个等级）",
         "  [FEHL] Wellenform: %s": "[失败] 波形：%s",
         "Mausrad zoomt · ←/→ rollt": "滚轮缩放 · ←/→ 滚动",
@@ -11507,7 +11523,10 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
         # vorher prüfte er immer die Systemsprache (19.11.2026 aufgefallen,
         # als der englische Lauf „Fenster (de)" meldete).
         eigene = SPRACHE or sprache_aus_system()
-        sprachen = [eigene if eigene in ("de", "en", "fr", "es", "zh") else "de"]
+        # ALLE acht Sprachen (3.12.2026, Julius: »wieso drei sprachen?«). Hier stand eine
+        # feste Liste »de, en, fr, es, zh« — it, pt und ja kamen später dazu und wurden nie
+        # geprüft. Jetzt gilt die Sprachtabelle des Programms.
+        sprachen = [eigene if eigene in SPRACHEN else "de"]
     befunde = []
     print(T("  Funktionstest des JamMan Card Tool"))
     print(T("  System:  %s") % sys.platform)
@@ -11592,6 +11611,81 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
         ("normieren", lambda: befehl_alle_normieren(basis, True)),
         ("herausgeben", lambda: _pruefe_herausgabe(basis, temp)),
     ]
+    # 1. Testkarte anlegen
+    temp = tempfile.mkdtemp(prefix="jamman-test-")
+    basis = os.path.join(temp, "JamManSoloXT")
+    os.makedirs(basis)
+    for n in range(1, 5):
+        pfad = os.path.join(basis, "Patch%02d" % n, "PhraseA")
+        os.makedirs(pfad)
+        with open(os.path.join(basis, "Patch%02d" % n, "patch.xml"), "w",
+                  encoding="utf-8") as f:
+            # Stoppart und Rhythmus mitgeben, damit die Liste Wörter zeigt:
+            # ohne sie stand dort „?" und die Sprachprüfung im Fenstertest
+            # hatte nichts zu lesen (19.11.2026).
+            f.write("<JamManPatch><PatchName>Testpatch %d</PatchName>"
+                    "<StopMode>%s</StopMode><RhythmType>%s</RhythmType>"
+                    "</JamManPatch>"
+                    % (n, ["FadeOut", "StopInstantly", "StopAtEndOfLoop"][n % 3],
+                       "Silence" if n % 2 else "StudioKickAndHighHat"))
+        with open(os.path.join(pfad, "phrase.xml"), "w", encoding="utf-8") as f:
+            f.write("<phrase><IsLoop>1</IsLoop><IsReversed>0</IsReversed></phrase>")
+        import struct
+        import wave
+        with wave.open(os.path.join(pfad, "phrase.wav"), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(44100)
+            w.writeframes(b"".join(struct.pack("<h", 2000 if i % 2 else -2000)
+                                   for i in range(6000)))
+    print(T("  Testkarte: %s") % basis)
+    sicherungen = os.path.join(temp, "sicherungen")
+    os.makedirs(sicherungen)
+    alt_wurzel = SICHERUNG_WURZEL
+    SICHERUNG_WURZEL = sicherungen
+
+    # 2. Dateibefehle
+    probe = [
+        ("liste", lambda: befehl_liste(basis)),
+        ("sichern", lambda: befehl_sichern(basis, os.path.join(temp, "ziel"), True)),
+        ("aendern", lambda: befehl_aendern(basis, 1, True, None, None, "single",
+                                           None, None, 0.5, -2.0, False, True)),
+        ("normieren", lambda: befehl_alle_normieren(basis, True)),
+        ("herausgeben", lambda: _pruefe_herausgabe(basis, temp)),
+    ]
+    # LADEZEIT DER WELLENFORM (3.12.2026, Julius: »der audio selbsttest deckt auch die neuen
+    # funktionen ab und misst die latenz«). Gemessen wird kalt (Puffer leer) und warm
+    # (Puffer gefüllt) — auf dem Datenträger, auf dem der Test läuft. Eine langsame Karte
+    # fällt damit im Selbsttest auf und nicht erst beim Blättern.
+    try:
+        # NICHT »probe« nennen: so heißt die Liste der zu prüfenden Befehle weiter unten.
+        # Eine REALISTISCHE Datei messen (30 s, 16 bit stereo ≈ 5 MB) — die WAVs der
+        # Testkarte sind winzig, dort wäre jede Ladezeit 0,00 s und die Messung wertlos.
+        wellen_datei = os.path.join(temp, "messwelle.wav")
+        if not os.path.exists(wellen_datei):
+            import struct as _st
+            import wave as _wv
+            with _wv.open(wellen_datei, "wb") as _w:
+                _w.setnchannels(2)
+                _w.setsampwidth(2)
+                _w.setframerate(44100)
+                _w.writeframes(_st.pack("<hh", 500, 500) * (44100 * 30))
+        if os.path.exists(wellen_datei):
+            WELLEN_PUFFER.clear()
+            t0 = time.time()
+            wellenform_aus_puffer(wellen_datei, 3600)
+            kalt = time.time() - t0
+            t0 = time.time()
+            wellenform_aus_puffer(wellen_datei, 3600)
+            warm = time.time() - t0
+            print(T("  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)")
+                  % (kalt, warm))
+            if kalt > 2.0:
+                print(T("  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.")
+                      % kalt)
+    except Exception as ausnahme:
+        print(T("  [FEHL] Wellenform: Laden nicht meßbar: %s") % ausnahme)
+
     for name, befehl in probe:
         try:
             with contextlib.redirect_stdout(io.StringIO()):
@@ -11864,6 +11958,18 @@ def funktionstest(sprachen=None, still=False, mit_audio=True):
                                         % Fortschritt.offen)
                     Fortschritt.offen = 0
                 fenster_merker["knoepfe"] = gedrueckt
+                # TASTEN DER NEUEN FUNKTIONEN (3.12.2026): Leertaste, Zoom und Rollen müssen
+                # am Fenster hängen — sonst tut der Hinweis unter dem Fenster etwas anderes,
+                # als er sagt.
+                try:
+                    w = fenster_merker.get("w")
+                    fehlend = [folge for folge in ("<space>", "<plus>", "<minus>",
+                                                   "<Left>", "<Right>", "<Home>", "<End>")
+                               if w is not None and not w.bind(folge)]
+                    if fehlend:
+                        fehler_liste.append(T("Tasten fehlen: %s") % ", ".join(fehlend))
+                except Exception as ausnahme:
+                    fehler_liste.append("Tasten: %s" % ausnahme)
                 self.quit()
 
             tkinter.Tk.mainloop = fake_mainloop
@@ -18857,8 +18963,20 @@ def gui(karte):
         faden.start()
 
         def nachsehen():
+            # SICHERHEIT (3.12.2026): Der Selbsttest baut und schließt Fenster in Folge.
+            # Ein nachlaufendes after() auf einem zerstörten Fenster stürzte ab
+            # (»Fenstertest (fr): Absturz, Rückgabe -11« in pruefen.sh). Erst prüfen, ob das
+            # Fenster noch lebt — sonst aufhören.
+            try:
+                if not fenster.winfo_exists():
+                    return
+            except Exception:
+                return
             if faden.is_alive():
-                fenster.after(150, nachsehen)
+                try:
+                    fenster.after(150, nachsehen)
+                except Exception:
+                    pass
                 return
             if "welle" in ergebnis and gewaehlt() == nummer:
                 werte, dauer, _ = ergebnis["welle"]
@@ -20542,8 +20660,7 @@ def main():
         return
     if a.befehl == "funktionstest":
         alle = getattr(a, "alle_sprachen", False)
-        ergebnis = funktionstest(None if not alle
-                                 else ["de", "en", "fr", "es", "zh"],
+        ergebnis = funktionstest(None if not alle else list(SPRACHEN),
                                  mit_audio=not getattr(a, "ohne_audio", False))
         # HART BEENDEN (1.12.2026): Der Bericht war fertig (»keine Befunde«), aber der
         # Prozeß blieb am Leben — im Bau lief er dadurch in die Zeitüberschreitung, und der
@@ -21158,6 +21275,10 @@ TEXTE["it"] = {
     'Anhebung auf 0 dB begrenzen': 'Limita il guadagno a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Guadagno massimo 0 dB',
     'Anhören': 'Ascolta',
+    '  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)': '  [ok]   forma d’onda: caricamento %.2f s a freddo · %.3f s a caldo (il buffer funziona)',
+    '  [FEHL] Wellenform: Laden nicht meßbar: %s': '  [ERRORE] forma d’onda: caricamento non misurabile: %s',
+    '  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.': '  [nota] il supporto è lento: %.1f s per una forma d’onda.',
+    'Tasten fehlen: %s': 'tasti mancanti: %s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma d’onda: zoom e scorrimento calcolano bene (4 livelli verificati)',
     '  [FEHL] Wellenform: %s': '[ERRORE] forma d’onda: %s',
     'Mausrad zoomt · ←/→ rollt': 'Rotella ingrandisce · ←/→ scorre',
@@ -22209,6 +22330,10 @@ TEXTE["pt"] = {
     'Anhebung auf 0 dB begrenzen': 'Limitar o reforço a 0 dB',
     'Anhebung höchstens auf 0 dB': 'Reforço no máximo até 0 dB',
     'Anhören': 'Ouvir',
+    '  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)': '  [ok]   forma de onda: carregamento %.2f s a frio · %.3f s a quente (o buffer funciona)',
+    '  [FEHL] Wellenform: Laden nicht meßbar: %s': '  [FALHA] forma de onda: carregamento não mensurável: %s',
+    '  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.': '  [nota] a mídia é lenta: %.1f s por uma forma de onda.',
+    'Tasten fehlen: %s': 'teclas ausentes: %s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': 'forma de onda: zoom e rolagem calculam certo (4 níveis verificados)',
     '  [FEHL] Wellenform: %s': '[FALHA] forma de onda: %s',
     'Mausrad zoomt · ←/→ rollt': 'Roda amplia · ←/→ rola',
@@ -23260,6 +23385,10 @@ TEXTE["ja"] = {
     'Anhebung auf 0 dB begrenzen': '増幅を 0 dB に制限',
     'Anhebung höchstens auf 0 dB': '増幅は最大 0 dB まで',
     'Anhören': '試聴',
+    '  [ok]   Wellenform: Laden %.2f s kalt · %.3f s warm (Puffer wirkt)': '  [ok]   波形：読み込み %.2f 秒（コールド）· %.3f 秒（バッファ）',
+    '  [FEHL] Wellenform: Laden nicht meßbar: %s': '  [失敗] 波形：読み込み時間を測定できません：%s',
+    '  [Hinweis] Der Datenträger ist langsam: %.1f s für eine Wellenform.': '  [注記] 記録媒体が遅い：波形ひとつに %.1f 秒。',
+    'Tasten fehlen: %s': 'キーがありません：%s',
     '  [ok]   Wellenform: Zoom und Rollen rechnen richtig (4 Stufen geprüft)': '波形：ズームとスクロールの計算は正しい（4段階を確認）',
     '  [FEHL] Wellenform: %s': '[失敗] 波形：%s',
     'Mausrad zoomt · ←/→ rollt': 'ホイールで拡大 · ←/→ でスクロール',

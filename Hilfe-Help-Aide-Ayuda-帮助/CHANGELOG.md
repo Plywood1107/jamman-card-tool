@@ -1,3 +1,12 @@
+## 3.145.51 — 2026-12-03
+
+- Der **Selbsttest mißt die Ladezeit** der Wellenform: kalt und warm, auf dem Datenträger, auf
+  dem gearbeitet wird. Ist er langsam, steht dort ein Hinweis.
+- Der Selbsttest prüft außerdem, ob die **Tasten** der neuen Funktionen am Fenster hängen
+  (Leertaste, `+`/`-`, `←`/`→`, `Home`/`End`).
+- Die Welle wird je Bildpunkt zusammengefaßt (größter Ausschlag), damit das Rollen bei jedem
+  Zoom gleich schnell bleibt.
+
 ## 3.145.50 — 2026-12-03
 
 - **Puffer für Wellenformen:** Jede Welle wird einmal geholt und behalten. Beim zweiten
