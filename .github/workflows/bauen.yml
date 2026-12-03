@@ -36,6 +36,21 @@ jobs:
         run: |
           python3 -m pip install --quiet --break-system-packages pytest || python3 -m pip install --quiet pytest
           python3 -m pytest tests/ -q
+      # RAUCHTEST DES WERKZEUGS (3.12.2026). Anlaß: Der Selbsttest fand auf Julius' Mac kein
+      # ffprobe (PATH ohne /usr/local/bin) und brach mit »FEHLER gefunden« ab — im Bau lief er
+      # nie. Hier läuft er vollständig: sieben Tonprüfungen, Befehle, Fenster.
+      - name: Rauchtest des Werkzeugs (Selbsttest mit Ton)
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg xvfb python3-tk
+          Xvfb :99 -screen 0 1366x768x24 &
+          sleep 3
+          DISPLAY=:99 python3 .jamman/jamman.py funktionstest 2>&1 | tee /tmp/selbsttest.log
+          grep -q "keine Befunde" /tmp/selbsttest.log || { echo "Selbsttest meldet Befunde"; exit 1; }
+          grep -q "alle in Ordnung\|alles in Ordnung" /tmp/selbsttest.log || { echo "Tonprüfungen nicht in Ordnung"; exit 1; }
+          echo "Rauchtest des Werkzeugs: bestanden"
+
       - name: Prüfen (entpacken und starten)
         run: |
           set -e
